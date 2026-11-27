@@ -24,8 +24,8 @@ class InstitutionLogoPicker {
       builder: (ctx) => Directionality(
         textDirection: TextDirection.rtl,
         child: Container(
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
+          decoration: BoxDecoration(
+            color: AppColors.surfaceOf(context),
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
@@ -48,12 +48,12 @@ class InstitutionLogoPicker {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
+                  Text(
                     'تحديد شعار المنشأة',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
+                      color: AppColors.textPrimaryOf(context),
                     ),
                   ),
                 ],
@@ -75,10 +75,10 @@ class InstitutionLogoPicker {
                   'اختيار من المعرض (Gallery)',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'تصفح صور الجهاز واختيار شعار المنشأة',
                   style:
-                      TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -102,10 +102,10 @@ class InstitutionLogoPicker {
                   'التقاط صورة بالكاميرا (Camera)',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'تصوير الشعار أو الختم مباشرة بواسطة الكاميرا',
                   style:
-                      TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

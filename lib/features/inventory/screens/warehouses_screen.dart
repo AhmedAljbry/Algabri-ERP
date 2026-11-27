@@ -147,7 +147,6 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('إدارة المستودعات والمخازن'),
           actions: [
@@ -171,24 +170,24 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.warehouse_outlined,
                           size: 64,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                         ),
                         const SizedBox(height: 16),
-                        const Text(
+                        Text(
                           'لا توجد مستودعات مسجلة حتى الآن',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
+                        Text(
                           'أضف مستودعك الرئيسي لبدء إدارة وتخزين البضائع',
-                          style: TextStyle(color: AppColors.textSecondary),
+                          style: TextStyle(color: AppColors.textSecondaryOf(context)),
                         ),
                         const SizedBox(height: 20),
                         ElevatedButton.icon(
@@ -207,9 +206,9 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: Padding(
@@ -232,7 +231,7 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                                       Icons.warehouse_rounded,
                                       color: wh.isActive
                                           ? AppColors.primary
-                                          : AppColors.textSecondary,
+                                          : AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                   const SizedBox(width: 12),
@@ -245,10 +244,10 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                                           children: [
                                             Text(
                                               wh.name,
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold,
-                                                color: AppColors.darkNavy,
+                                                color: AppColors.textPrimaryOf(context),
                                               ),
                                             ),
                                             const SizedBox(width: 8),
@@ -277,18 +276,18 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                                           const SizedBox(height: 4),
                                           Row(
                                             children: [
-                                              const Icon(
+                                              Icon(
                                                 Icons.location_on_outlined,
                                                 size: 14,
-                                                color: AppColors.textSecondary,
+                                                color: AppColors.textSecondaryOf(context),
                                               ),
                                               const SizedBox(width: 4),
                                               Text(
                                                 wh.location!,
-                                                style: const TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 12,
                                                   color:
-                                                      AppColors.textSecondary,
+                                                      AppColors.textSecondaryOf(context),
                                                 ),
                                               ),
                                             ],
@@ -325,9 +324,9 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                                 const SizedBox(height: 10),
                                 Text(
                                   'المسؤول: ${wh.responsiblePerson}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.textSecondaryOf(context),
                                   ),
                                 ),
                               ],

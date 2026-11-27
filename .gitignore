@@ -1,5 +1,6 @@
 # Build and tool directories
 /build/
+/android/build/
 /.dart_tool/
 .dart_tool/
 .pub/

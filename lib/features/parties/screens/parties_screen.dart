@@ -224,7 +224,6 @@ class _PartiesScreenState extends State<PartiesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           leading: widget.onBackToDashboard != null
               ? IconButton(
@@ -235,20 +234,20 @@ class _PartiesScreenState extends State<PartiesScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'العملاء والموردون',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               if (_activeOrg != null)
                 Text(
                   _activeOrg!.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                 ),
             ],
@@ -276,7 +275,7 @@ class _PartiesScreenState extends State<PartiesScreen> {
           children: [
             // Filter Pills & Search
             Container(
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Column(
                 children: [
@@ -289,8 +288,8 @@ class _PartiesScreenState extends State<PartiesScreen> {
                     },
                     decoration: InputDecoration(
                       hintText: 'البحث بالاسم، الرمز، أو الهاتف...',
-                      prefixIcon: const Icon(Icons.search_rounded,
-                          color: AppColors.textSecondary),
+                      prefixIcon: Icon(Icons.search_rounded,
+                          color: AppColors.textSecondaryOf(context)),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.clear_rounded, size: 18),
@@ -316,9 +315,9 @@ class _PartiesScreenState extends State<PartiesScreen> {
                       const Spacer(),
                       Text(
                         '${_parties.length} سجل',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -327,7 +326,7 @@ class _PartiesScreenState extends State<PartiesScreen> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.borderOf(context)),
 
             // Content List
             Expanded(
@@ -388,10 +387,10 @@ class _PartiesScreenState extends State<PartiesScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.background,
+          color: isSelected ? AppColors.primary : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -399,7 +398,7 @@ class _PartiesScreenState extends State<PartiesScreen> {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -427,21 +426,21 @@ class _PartiesScreenState extends State<PartiesScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
+            Text(
               'لا يوجد عملاء أو موردون بعد',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
-                color: AppColors.darkNavy,
+                color: AppColors.textPrimaryOf(context),
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'أضف العملاء والموردين لإدارة الأرصدة، الفواتير، وسندات الصرف والقبض.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.textSecondary,
+                color: AppColors.textSecondaryOf(context),
               ),
             ),
             const SizedBox(height: 20),

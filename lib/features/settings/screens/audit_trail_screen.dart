@@ -47,14 +47,13 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text(
+          title: Text(
             'سجل التدقيق والرقابة (Audit Trail)',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           actions: [
@@ -68,10 +67,10 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
             ? const Center(
                 child: CircularProgressIndicator(color: AppColors.primary))
             : _logs.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       'لا توجد سجلات تدقيق مسجلة حتى الآن.',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColors.textSecondaryOf(context)),
                     ),
                   )
                 : ListView.builder(
@@ -117,9 +116,9 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: Column(
@@ -149,9 +148,9 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
                                       .replaceFirst('T', ' ')
                                       .split('.')
                                       .first,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.textSecondaryOf(context),
                                   ),
                                 ),
                               ],
@@ -159,19 +158,19 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
                             const SizedBox(height: 8),
                             Text(
                               'الجدول: $table • المعرف: $recordId',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                             if (newVals.isNotEmpty) ...[
                               const SizedBox(height: 4),
                               Text(
                                 newVals,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.5,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondaryOf(context),
                                   fontFamily: 'monospace',
                                 ),
                                 maxLines: 2,

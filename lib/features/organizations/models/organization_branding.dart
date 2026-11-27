@@ -82,7 +82,7 @@ class OrganizationBranding {
           settings['tax_number']?.toString(),
       documentFooter: settings['branding_document_footer']?.toString() ??
           settings['document_footer']?.toString() ??
-          'تم استخراج هذا التقرير آلياً من نظام أبو علي للمحاسبة • وثيقة رسمية معتمدة',
+          'تم استخراج هذا التقرير آلياً من نظام الجبري للمحاسبة وإدارة الأعمال • وثيقة رسمية معتمدة',
       additionalInfo: settings['branding_additional_info']?.toString() ??
           settings['additional_info']?.toString(),
       showLogo: settings['branding_show_logo'] != null

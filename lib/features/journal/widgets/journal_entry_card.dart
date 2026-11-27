@@ -40,9 +40,9 @@ class JournalEntryCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Material(
@@ -80,19 +80,19 @@ class JournalEntryCard extends StatelessWidget {
                           children: [
                             Text(
                               entry.entryNumber,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                                 fontFamily: 'monospace',
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               '${entry.entryDate} • ${entry.typeLabel}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -124,16 +124,16 @@ class JournalEntryCard extends StatelessWidget {
                 // Narration
                 Text(
                   entry.narration,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
-                    color: AppColors.textPrimary,
+                    color: AppColors.textPrimaryOf(context),
                     fontWeight: FontWeight.w500,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 12),
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.borderOf(context)),
                 const SizedBox(height: 10),
 
                 // Footer: Total Base Amount & Reference
@@ -143,17 +143,17 @@ class JournalEntryCard extends StatelessWidget {
                     if (entry.reference != null && entry.reference!.isNotEmpty)
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.link_rounded,
                             size: 14,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             entry.reference!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -162,11 +162,11 @@ class JournalEntryCard extends StatelessWidget {
                       const SizedBox.shrink(),
                     Row(
                       children: [
-                        const Text(
+                        Text(
                           'الإجمالي: ',
                           style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                         Text(
@@ -180,9 +180,9 @@ class JournalEntryCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           baseCurrencyCode,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       ],

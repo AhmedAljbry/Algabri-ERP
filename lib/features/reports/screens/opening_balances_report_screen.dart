@@ -137,7 +137,6 @@ class _OpeningBalancesReportScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('تقرير الأرصدة الافتتاحية',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -187,9 +186,9 @@ class _OpeningBalancesReportScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -253,9 +252,9 @@ class _OpeningBalancesReportScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('إجمالي المدين الافتتاحي',
+                    Text('إجمالي المدين الافتتاحي',
                         style: TextStyle(
-                            fontSize: 11, color: AppColors.textSecondary)),
+                            fontSize: 11, color: AppColors.textSecondaryOf(context))),
                     const SizedBox(height: 4),
                     Text(
                       '${_formatMoney(totalDebit)} ${widget.baseCurrencyCode}',
@@ -272,9 +271,9 @@ class _OpeningBalancesReportScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('إجمالي الدائن الافتتاحي',
+                    Text('إجمالي الدائن الافتتاحي',
                         style: TextStyle(
-                            fontSize: 11, color: AppColors.textSecondary)),
+                            fontSize: 11, color: AppColors.textSecondaryOf(context))),
                     const SizedBox(height: 4),
                     Text(
                       '${_formatMoney(totalCredit)} ${widget.baseCurrencyCode}',
@@ -301,9 +300,9 @@ class _OpeningBalancesReportScreenState
       return Container(
         padding: const EdgeInsets.all(32),
         alignment: Alignment.center,
-        child: const Text(
+        child: Text(
           'لم يتم ترحيل أرصدة افتتاحية لهذه المؤسسة بعد',
-          style: TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColors.textSecondaryOf(context)),
         ),
       );
     }
@@ -332,7 +331,7 @@ class _OpeningBalancesReportScreenState
             margin: const EdgeInsets.only(bottom: 10),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.borderOf(context)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -351,14 +350,14 @@ class _OpeningBalancesReportScreenState
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         child: Text(
                           map['account_type']?.toString() ?? '',
-                          style: const TextStyle(
-                              fontSize: 11, color: AppColors.textSecondary),
+                          style: TextStyle(
+                              fontSize: 11, color: AppColors.textSecondaryOf(context)),
                         ),
                       ),
                     ],
@@ -366,8 +365,8 @@ class _OpeningBalancesReportScreenState
                   const SizedBox(height: 6),
                   Text(
                     'سند رقم: ${map['entry_number']} • تاريخ: ${map['entry_date']}',
-                    style: const TextStyle(
-                        fontSize: 11, color: AppColors.textSecondary),
+                    style: TextStyle(
+                        fontSize: 11, color: AppColors.textSecondaryOf(context)),
                   ),
                   const Divider(height: 16),
                   Row(

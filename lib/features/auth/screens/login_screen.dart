@@ -219,7 +219,6 @@ class _LoginScreenState extends State<LoginScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -237,12 +236,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: 90,
                           height: 90,
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
                                 color:
-                                    AppColors.darkNavy.withValues(alpha: 0.1),
+                                    AppColors.textPrimaryOf(context).withValues(alpha: 0.1),
                                 blurRadius: 20,
                                 offset: const Offset(0, 6),
                               ),
@@ -265,22 +264,22 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 18),
 
                       // Title
-                      const Text(
-                        'نظام أبو علي المحاسبي',
+                      Text(
+                        'الجبري للمحاسبة وإدارة الأعمال',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'تسجيل الدخول المحلي الآمن',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 28),
@@ -328,7 +327,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12)),
                           filled: true,
-                          fillColor: AppColors.surface,
+                          fillColor: AppColors.surfaceOf(context),
                         ),
                         validator: (val) {
                           if (val == null || val.trim().isEmpty) {
@@ -352,7 +351,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               _obscurePassword
                                   ? Icons.visibility_off_rounded
                                   : Icons.visibility_rounded,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                             onPressed: () => setState(
                                 () => _obscurePassword = !_obscurePassword),
@@ -360,7 +359,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12)),
                           filled: true,
-                          fillColor: AppColors.surface,
+                          fillColor: AppColors.surfaceOf(context),
                         ),
                         validator: (val) {
                           if (val == null || val.isEmpty) {

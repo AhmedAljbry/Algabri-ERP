@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/responsive_layout.dart';
 import '../../accounts/screens/accounts_screen.dart';
 import '../../accounts/screens/bank_transfer_screen.dart';
 import '../../invoices/screens/create_invoice_screen.dart';
@@ -136,9 +139,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
       );
 
       final items = entries.map((entry) {
-        final isIncome = entry.entryType == 'RECEIPT' || entry.entryType == 'SALES';
+        final isIncome =
+            entry.entryType == 'RECEIPT' || entry.entryType == 'SALES';
         final amountPrefix = isIncome ? '+ ' : '- ';
-        final amountFormatted = (entry.totalBaseDebit / 100.0).toStringAsFixed(2);
+        final amountFormatted =
+            (entry.totalBaseDebit / 100.0).toStringAsFixed(2);
 
         IconData iconData = Icons.receipt_long_rounded;
         if (entry.entryType == 'SALES') {
@@ -235,8 +240,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       isScrollControlled: true,
       builder: (sheetContext) {
         return Container(
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
+          decoration: BoxDecoration(
+            color: AppColors.surfaceOf(context),
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
@@ -249,7 +254,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.border,
+                    color: AppColors.borderOf(context),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -258,47 +263,42 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'تبديل المؤسسة',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
+                      color: AppColors.textPrimaryOf(context),
                     ),
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(sheetContext),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
-                      color: AppColors.textSecondary,
+                      color: AppColors.textSecondaryOf(context),
                     ),
                     visualDensity: VisualDensity.compact,
                   ),
                 ],
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'اختر المؤسسة النشطة للوصول إلى دفاترها المحاسبية',
                 style: TextStyle(
                   fontSize: 13,
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryOf(context),
                 ),
               ),
               const SizedBox(height: 16),
               ...orgs.map((org) {
                 final isSelected = org.name == _selectedOrganization;
-                return Container(
+                final primaryAction = AppColors.primaryActionOf(context);
+                return AppCard(
                   margin: const EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primaryLight
-                        : AppColors.background,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: isSelected ? AppColors.primary : AppColors.border,
-                      width: isSelected ? 1.5 : 1,
-                    ),
-                  ),
+                  padding: EdgeInsets.zero,
+                  color:
+                      isSelected ? primaryAction.withValues(alpha: 0.08) : null,
+                  borderColor: isSelected ? primaryAction : null,
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,
@@ -308,40 +308,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color:
-                            isSelected ? AppColors.primary : AppColors.surface,
+                        color: isSelected
+                            ? primaryAction
+                            : AppColors.elevatedSurfaceOf(context),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
                         Icons.domain_rounded,
-                        color:
-                            isSelected ? Colors.white : AppColors.textSecondary,
+                        color: isSelected
+                            ? Colors.white
+                            : AppColors.textSecondaryOf(context),
                         size: 20,
                       ),
                     ),
                     title: Text(
                       org.name,
-                      style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight:
-                            isSelected ? FontWeight.bold : FontWeight.w600,
-                        color:
-                            isSelected ? AppColors.primary : AppColors.darkNavy,
-                      ),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight:
+                                isSelected ? FontWeight.bold : FontWeight.w600,
+                            color: isSelected ? primaryAction : null,
+                          ),
                     ),
                     subtitle: Text(
                       '${org.code} • ${org.currencyLabel}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isSelected
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: isSelected ? primaryAction : null,
+                          ),
                     ),
                     trailing: isSelected
-                        ? const Icon(
+                        ? Icon(
                             Icons.check_circle_rounded,
-                            color: AppColors.primary,
+                            color: primaryAction,
                             size: 22,
                           )
                         : null,
@@ -401,7 +398,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
       );
       _loadActiveOrganization();
-    } else if (actionTitle == 'فاتورة مبيعات' || actionTitle == 'فاتورة جديدة') {
+    } else if (actionTitle == 'فاتورة مبيعات' ||
+        actionTitle == 'فاتورة جديدة') {
       await Navigator.push(
         context,
         MaterialPageRoute(
@@ -479,6 +477,43 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final activeId = _activeOrg?.id ?? 'none';
 
+    final indexedContent = IndexedStack(
+      index: _currentNavIndex,
+      children: [
+        // Index 0: Main Dashboard
+        _buildDashboardContent(),
+        // Index 1: Organizations Management
+        OrganizationsScreen(
+          key: ValueKey('orgs_$activeId'),
+          onBackToDashboard: () => setState(() => _currentNavIndex = 0),
+          onOrganizationSelected: (org) async {
+            await _orgRepo.setActiveOrganizationId(org.id);
+            if (mounted) {
+              await _loadActiveOrganization();
+            }
+          },
+        ),
+        // Index 2: Chart of Accounts
+        AccountsScreen(
+          key: ValueKey('accounts_$activeId'),
+          organizationId: _activeOrg?.id,
+          onBackToDashboard: () => setState(() => _currentNavIndex = 0),
+        ),
+        // Index 3: Financial Reports Hub
+        ReportsHubScreen(
+          key: ValueKey('reports_$activeId'),
+          onBackToDashboard: () => setState(() => _currentNavIndex = 0),
+        ),
+        // Index 4: System Settings
+        SettingsScreen(
+          key: ValueKey('settings_$activeId'),
+          onBackToDashboard: () => setState(() => _currentNavIndex = 0),
+        ),
+      ],
+    );
+
+    final isMobile = ResponsiveLayout.isMobile(context);
+
     return PopScope(
       canPop: _currentNavIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -488,45 +523,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
-        body: IndexedStack(
-          index: _currentNavIndex,
-          children: [
-            // Index 0: Main Dashboard
-            _buildDashboardContent(),
-            // Index 1: Organizations Management
-            OrganizationsScreen(
-              key: ValueKey('orgs_$activeId'),
-              onBackToDashboard: () => setState(() => _currentNavIndex = 0),
-              onOrganizationSelected: (org) async {
-                await _orgRepo.setActiveOrganizationId(org.id);
-                if (mounted) {
-                  await _loadActiveOrganization();
-                }
-              },
-            ),
-            // Index 2: Chart of Accounts
-            AccountsScreen(
-              key: ValueKey('accounts_$activeId'),
-              organizationId: _activeOrg?.id,
-              onBackToDashboard: () => setState(() => _currentNavIndex = 0),
-            ),
-            // Index 3: Financial Reports Hub
-            ReportsHubScreen(
-              key: ValueKey('reports_$activeId'),
-              onBackToDashboard: () => setState(() => _currentNavIndex = 0),
-            ),
-            // Index 4: System Settings
-            SettingsScreen(
-              key: ValueKey('settings_$activeId'),
-              onBackToDashboard: () => setState(() => _currentNavIndex = 0),
-            ),
-          ],
-        ),
-        bottomNavigationBar: DashboardBottomNav(
-          currentIndex: _currentNavIndex,
-          onTap: _onBottomNavTapped,
-        ),
+        body: isMobile
+            ? indexedContent
+            : Row(
+                children: [
+                  DashboardNavigationRail(
+                    currentIndex: _currentNavIndex,
+                    onTap: _onBottomNavTapped,
+                    extended: ResponsiveLayout.isDesktop(context),
+                  ),
+                  Expanded(child: indexedContent),
+                ],
+              ),
+        bottomNavigationBar: isMobile
+            ? DashboardBottomNav(
+                currentIndex: _currentNavIndex,
+                onTap: _onBottomNavTapped,
+              )
+            : null,
       ),
     );
   }
@@ -596,7 +610,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 16),
 
               // Inventory & Warehouses Banner Card
-              InkWell(
+              AppCard(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 onTap: () async {
                   if (!mounted) return;
                   Navigator.push(
@@ -608,75 +624,60 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ).then((_) => _loadActiveOrganization());
                 },
-                borderRadius: BorderRadius.circular(16),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.border),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.06),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryActionOf(context)
+                            .withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Icon(
-                          Icons.warehouse_rounded,
-                          color: AppColors.primary,
-                          size: 24,
-                        ),
+                      child: Icon(
+                        Icons.warehouse_rounded,
+                        color: AppColors.primaryActionOf(context),
+                        size: 24,
                       ),
-                      const SizedBox(width: 14),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppStrings.t(
+                              context,
                               'إدارة المخزون والمستودعات',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
-                              ),
+                              'Inventory & Warehouses',
                             ),
-                            SizedBox(height: 2),
-                            Text(
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            AppStrings.t(
+                              context,
                               'الأصناف، المستودعات، السندات، والجرد والتقارير الـ 12',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: AppColors.textSecondary,
-                              ),
+                              'Items, warehouses, stock movements & 12 reports',
                             ),
-                          ],
-                        ),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
                       ),
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: AppColors.background,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Icon(
-                          Icons.chevron_left_rounded,
-                          color: AppColors.primary,
-                          size: 20,
-                        ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: AppColors.elevatedSurfaceOf(context),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                    ],
-                  ),
+                      child: Icon(
+                        Icons.chevron_left_rounded,
+                        color: AppColors.primaryActionOf(context),
+                        size: 20,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 20),

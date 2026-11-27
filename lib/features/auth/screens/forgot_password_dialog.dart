@@ -89,11 +89,11 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
+                  Text(
                     'أدخل رمز الاستعادة للطوارئ الذي قمت بحفظه عند إنشاء الحساب لأول مرة:',
                     style: TextStyle(
                         fontSize: 12.5,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                         height: 1.3),
                   ),
                   const SizedBox(height: 14),
@@ -104,8 +104,8 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
                     textDirection: TextDirection.ltr,
                     textAlign: TextAlign.center,
                     decoration: InputDecoration(
-                      labelText: 'رمز الاستعادة (ABU-ALI-XXXX-XXXX)',
-                      hintText: 'ABU-ALI-XXXX-XXXX',
+                      labelText: 'رمز الاستعادة (ALGABRI-XXXX-XXXX)',
+                      hintText: 'ALGABRI-XXXX-XXXX',
                       prefixIcon: const Icon(Icons.vpn_key_rounded,
                           color: AppColors.primary),
                       border: OutlineInputBorder(

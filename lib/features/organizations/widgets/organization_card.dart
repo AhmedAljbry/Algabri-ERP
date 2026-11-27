@@ -31,10 +31,10 @@ class OrganizationCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: AppColors.surfaceOf(context),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: AppTheme.cardShadow,
@@ -54,17 +54,17 @@ class OrganizationCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.primaryLight
-                        : AppColors.background,
+                        : AppColors.backgroundOf(context),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: isSelected
                           ? AppColors.primary.withValues(alpha: 0.3)
-                          : AppColors.border,
+                          : AppColors.borderOf(context),
                     ),
                   ),
                   child: Icon(
                     Icons.domain_rounded,
-                    color: isSelected ? AppColors.primary : AppColors.darkNavy,
+                    color: isSelected ? AppColors.primary : AppColors.textPrimaryOf(context),
                     size: 24,
                   ),
                 ),
@@ -80,10 +80,10 @@ class OrganizationCard extends StatelessWidget {
                           Flexible(
                             child: Text(
                               organization.name,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -126,9 +126,9 @@ class OrganizationCard extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         'الكود: ${organization.code}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -157,7 +157,7 @@ class OrganizationCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: organization.isActive
                               ? AppColors.success
-                              : AppColors.textSecondary,
+                              : AppColors.textSecondaryOf(context),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -169,7 +169,7 @@ class OrganizationCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           color: organization.isActive
                               ? AppColors.success
-                              : AppColors.textSecondary,
+                              : AppColors.textSecondaryOf(context),
                         ),
                       ),
                     ],
@@ -178,10 +178,10 @@ class OrganizationCard extends StatelessWidget {
 
                 // Popup Actions Menu
                 PopupMenuButton<String>(
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.more_vert_rounded,
                     size: 20,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -218,14 +218,14 @@ class OrganizationCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                    const PopupMenuItem(
+                    PopupMenuItem(
                       value: 'edit',
                       child: Row(
                         children: [
                           Icon(
                             Icons.edit_outlined,
                             size: 18,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                           SizedBox(width: 10),
                           Text('تعديل البيانات'),
@@ -283,26 +283,26 @@ class OrganizationCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppColors.background,
+                    color: AppColors.backgroundOf(context),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.storefront_outlined,
                         size: 14,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                       ),
                       const SizedBox(width: 5),
                       Text(
                         organization.businessType?.isNotEmpty == true
                             ? organization.businessType!
                             : 'نشاط تجاري عام',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
-                          color: AppColors.textPrimary,
+                          color: AppColors.textPrimaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -315,9 +315,9 @@ class OrganizationCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppColors.background,
+                    color: AppColors.backgroundOf(context),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -330,9 +330,9 @@ class OrganizationCard extends StatelessWidget {
                       const SizedBox(width: 5),
                       Text(
                         organization.currencyLabel,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
-                          color: AppColors.textPrimary,
+                          color: AppColors.textPrimaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -346,24 +346,24 @@ class OrganizationCard extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                     decoration: BoxDecoration(
-                      color: AppColors.background,
+                      color: AppColors.backgroundOf(context),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.phone_outlined,
                           size: 13,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                         ),
                         const SizedBox(width: 5),
                         Text(
                           organization.phone!,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
-                            color: AppColors.textPrimary,
+                            color: AppColors.textPrimaryOf(context),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -387,9 +387,9 @@ class OrganizationCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       organization.address!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

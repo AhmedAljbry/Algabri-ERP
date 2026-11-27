@@ -125,7 +125,6 @@ class _ReportDocumentPreviewScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(
             widget.title,
@@ -159,7 +158,7 @@ class _ReportDocumentPreviewScreenState
           scrollViewDecoration: const BoxDecoration(
             color: Color(0xFFF1F5F9),
           ),
-          loadingWidget: const Center(
+          loadingWidget: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -169,7 +168,7 @@ class _ReportDocumentPreviewScreenState
                   'جاري إعداد المستند وطباعة الخط العربي...',
                   style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.darkNavy,
+                    color: AppColors.textPrimaryOf(context),
                     fontWeight: FontWeight.w600,
                   ),
                 ),

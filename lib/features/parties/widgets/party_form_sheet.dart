@@ -191,8 +191,8 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
       textDirection: TextDirection.rtl,
       child: Container(
         height: MediaQuery.of(context).size.height * 0.88,
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceOf(context),
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(
@@ -204,7 +204,7 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: AppColors.borderOf(context),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -229,22 +229,22 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
                   const SizedBox(width: 12),
                   Text(
                     isEditing ? 'تعديل بيانات الطرف' : 'إضافة طرف جديد',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
+                      color: AppColors.textPrimaryOf(context),
                     ),
                   ),
                   const Spacer(),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close_rounded,
-                        color: AppColors.textSecondary),
+                    icon: Icon(Icons.close_rounded,
+                        color: AppColors.textSecondaryOf(context)),
                   ),
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.borderOf(context)),
             // Form body
             Expanded(
               child: SingleChildScrollView(
@@ -255,12 +255,12 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 1. Party Type Segmented
-                      const Text(
+                      Text(
                         'نوع الطرف المحاسبي *',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -449,9 +449,9 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
             // Bottom Action Button
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
-                border: Border(top: BorderSide(color: AppColors.border)),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceOf(context),
+                border: Border(top: BorderSide(color: AppColors.borderOf(context))),
               ),
               child: SizedBox(
                 width: double.infinity,
@@ -493,10 +493,10 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primaryLight : AppColors.background,
+            color: isSelected ? AppColors.primaryLight : AppColors.backgroundOf(context),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: isSelected ? AppColors.primary : AppColors.border,
+              color: isSelected ? AppColors.primary : AppColors.borderOf(context),
               width: isSelected ? 1.5 : 1,
             ),
           ),
@@ -504,7 +504,7 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
             children: [
               Icon(
                 icon,
-                color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                color: isSelected ? AppColors.primary : AppColors.textSecondaryOf(context),
                 size: 20,
               ),
               const SizedBox(height: 4),
@@ -514,7 +514,7 @@ class _PartyFormSheetState extends State<PartyFormSheet> {
                   fontSize: 12,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                   color:
-                      isSelected ? AppColors.primary : AppColors.textSecondary,
+                      isSelected ? AppColors.primary : AppColors.textSecondaryOf(context),
                 ),
               ),
             ],

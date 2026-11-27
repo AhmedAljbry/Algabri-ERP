@@ -1,13 +1,14 @@
-# 🏢 نظام أبو علي المحاسبي — Abu‑Ali ERP
+# 🏢 الجبري للمحاسبة وإدارة الأعمال — Algabri ERP
 
 <p align="center">
-  <img src="screenshots/dashboard.jpg" alt="Abu-Ali ERP Dashboard" width="48%" />
-  <img src="screenshots/accounting.jpg" alt="Abu-Ali ERP Accounting" width="48%" />
+  <img src="screenshots/dashboard.jpg" alt="Algabri ERP Dashboard" width="48%" />
+  <img src="screenshots/accounting.jpg" alt="Algabri ERP Accounting" width="48%" />
 </p>
 
 <p align="center">
+  <b>محاسبة ذكية، أعمال أفضل • Smart Accounting. Better Business.</b><br>
   <b>نظام محاسبي وإدارة مخزون متكامل مبني بتقنية Flutter للأجهزة الذكية</b><br>
-  <b>Comprehensive Accounting & Inventory Management System Built with Flutter</b>
+  <b>Comprehensive Accounting, Finance, Inventory & ERP Software Built with Flutter</b>
 </p>
 
 ---
@@ -22,7 +23,7 @@
 ## 🇸🇦 عربي
 
 ### 📖 نبذة عن المشروع
-**نظام أبو علي المحاسبي (Abu-Ali ERP)** هو تطبيق محاسبي وإداري متكامل مصمم للشركات والمؤسسات المتوسطة والصغيرة. يتميز النظام بالعمل بالكامل محلياً (Offline-First) مع قاعدة بيانات SQLite مشفرة ومؤمنة، ويدعم تعدد المؤسسات المستقلة، شجرة الحسابات، قيود اليومية، الفواتير، سندات القبض والصرف، إدارة المخزون، والتقارير المالية الختامية وتوليد تقارير PDF باللغة العربية.
+**الجبري للمحاسبة وإدارة الأعمال (Algabri ERP)** هو تطبيق محاسبي وإداري متكامل مصمم للشركات والمؤسسات المتوسطة والصغيرة. يتميز النظام بالعمل بالكامل محلياً (Offline-First) مع قاعدة بيانات SQLite مشفرة ومؤمنة، ويدعم تعدد المؤسسات المستقلة، شجرة الحسابات، قيود اليومية، الفواتير، سندات القبض والصرف، إدارة المخزون، والتقارير المالية الختامية وتوليد تقارير PDF باللغة العربية.
 
 ### 📸 واجهات التطبيق
 | شاشة تسجيل الدخول واللوحة الرئيسية | دليل الحسابات والتقارير المالية |
@@ -59,7 +60,7 @@
 ## 🇬🇧 English
 
 ### 📖 Overview
-**Abu-Ali ERP** is a professional, offline-first accounting and ERP solution tailored for small and medium enterprises. Built from the ground up using Flutter, it features full multi-tenancy (multi-organization), standard double-entry bookkeeping, invoicing, inventory tracking, financial statements, and native Arabic PDF generation.
+**Algabri ERP** is a professional, offline-first accounting, finance, inventory, and ERP solution tailored for small and medium enterprises. Built from the ground up using Flutter, it features full multi-tenancy (multi-organization), standard double-entry bookkeeping, invoicing, inventory tracking, financial statements, and native Arabic PDF generation.
 
 ### 🌟 Key Capabilities & Feature Matrix
 

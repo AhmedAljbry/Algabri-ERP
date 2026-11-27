@@ -373,7 +373,6 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text(
             'إنشاء قيد محاسبي',
@@ -418,12 +417,12 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
                                     ),
                                   ),
                                   const SizedBox(width: 8),
-                                  const Text(
+                                  Text(
                                     'أسطر القيد (المدين والدائن)',
                                     style: TextStyle(
                                       fontSize: 15.5,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.darkNavy,
+                                      color: AppColors.textPrimaryOf(context),
                                     ),
                                   ),
                                 ],
@@ -459,9 +458,9 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -550,12 +549,12 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isDebitActive
               ? AppColors.primaryLight
-              : (isCreditActive ? const Color(0xFFD1FAE5) : AppColors.border),
+              : (isCreditActive ? Color(0xFFD1FAE5) : AppColors.borderOf(context)),
           width: (isDebitActive || isCreditActive) ? 1.5 : 1,
         ),
       ),
@@ -568,10 +567,10 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
             children: [
               Text(
                 'السطر #${index + 1}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               IconButton(
@@ -705,7 +704,7 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
             Text(
               'سعر الصرف المعتمد: ${(line.exchangeRateScaled / 1000000.0).toStringAsFixed(4)} (المعادل الأساس: ${((line.baseDebit > 0 ? line.baseDebit : line.baseCredit) / 100.0).toStringAsFixed(2)} ${widget.baseCurrencyCode})',
               style:
-                  const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
             ),
           ],
         ],
@@ -720,8 +719,8 @@ class _CreateJournalEntryScreenState extends State<CreateJournalEntryScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: const Border(top: BorderSide(color: AppColors.border)),
+        color: AppColors.surfaceOf(context),
+        border: Border(top: BorderSide(color: AppColors.borderOf(context))),
         boxShadow: AppTheme.cardShadow,
       ),
       child: SafeArea(

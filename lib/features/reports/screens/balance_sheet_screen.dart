@@ -160,7 +160,6 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('الميزانية العمومية',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -190,14 +189,14 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Row(
+                          Row(
                             children: [
                               Icon(Icons.calendar_today_rounded,
                                   size: 18, color: AppColors.primary),
@@ -206,7 +205,7 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
                                   style: TextStyle(
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.darkNavy)),
+                                      color: AppColors.textPrimaryOf(context))),
                             ],
                           ),
                           InkWell(
@@ -250,7 +249,7 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: isBalanced
@@ -299,10 +298,10 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
                             children: [
                               Column(
                                 children: [
-                                  const Text('إجمالي الأصول',
+                                  Text('إجمالي الأصول',
                                       style: TextStyle(
                                           fontSize: 11.5,
-                                          color: AppColors.textSecondary)),
+                                          color: AppColors.textSecondaryOf(context))),
                                   const SizedBox(height: 4),
                                   Text(
                                     '${_formatMoney(totalAssets)} ${widget.baseCurrencyCode}',
@@ -313,17 +312,17 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
                                   ),
                                 ],
                               ),
-                              const Text('=',
+                              Text('=',
                                   style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.textSecondary)),
+                                      color: AppColors.textSecondaryOf(context))),
                               Column(
                                 children: [
-                                  const Text('الخصوم + حقوق الملكية',
+                                  Text('الخصوم + حقوق الملكية',
                                       style: TextStyle(
                                           fontSize: 11.5,
-                                          color: AppColors.textSecondary)),
+                                          color: AppColors.textSecondaryOf(context))),
                                   const SizedBox(height: 4),
                                   Text(
                                     '${_formatMoney(totalLiabilities + totalEquity)} ${widget.baseCurrencyCode}',
@@ -393,10 +392,10 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkNavy,
+            color: AppColors.textPrimaryOf(context),
           ),
         ),
       ],
@@ -409,14 +408,14 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: AppColors.surfaceOf(context),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: AppColors.borderOf(context)),
         ),
-        child: const Center(
+        child: Center(
           child: Text(
             'لا توجد حسابات بأرصدة في هذا القسم',
-            style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+            style: TextStyle(fontSize: 12.5, color: AppColors.textSecondaryOf(context)),
           ),
         ),
       );
@@ -428,19 +427,19 @@ class _BalanceSheetScreenState extends State<BalanceSheetScreen> {
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppColors.surfaceOf(context),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.borderOf(context)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 '${it['name']} (${it['code']})',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.darkNavy),
+                    color: AppColors.textPrimaryOf(context)),
               ),
               Text(
                 '${_formatMoney(it['amount'] as int)} ${widget.baseCurrencyCode}',

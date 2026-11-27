@@ -101,7 +101,6 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(
             _currentParty.nameAr,
@@ -135,7 +134,7 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                         gradient: LinearGradient(
                           colors: isCustomer
                               ? [
-                                  AppColors.darkNavy,
+                                  AppColors.textPrimaryOf(context),
                                   const Color(0xFF1E3A8A),
                                 ]
                               : [
@@ -249,9 +248,9 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       child: Column(
@@ -264,21 +263,21 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                           ),
                           if (_currentParty.nameEn != null &&
                               _currentParty.nameEn!.isNotEmpty) ...[
-                            const Divider(height: 16, color: AppColors.border),
+                            Divider(height: 16, color: AppColors.borderOf(context)),
                             _buildDetailRow(
                               icon: Icons.translate_rounded,
                               label: 'الاسم اللاتيني',
                               value: _currentParty.nameEn!,
                             ),
                           ],
-                          const Divider(height: 16, color: AppColors.border),
+                          Divider(height: 16, color: AppColors.borderOf(context)),
                           _buildDetailRow(
                             icon: Icons.phone_outlined,
                             label: 'رقم الهاتف',
                             value: _currentParty.phone ?? 'غير محدد',
                             isLtr: true,
                           ),
-                          const Divider(height: 16, color: AppColors.border),
+                          Divider(height: 16, color: AppColors.borderOf(context)),
                           _buildDetailRow(
                             icon: Icons.credit_card_rounded,
                             label: 'سقف الائتمان',
@@ -308,10 +307,10 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                             const SizedBox(width: 8),
                             Text(
                               'الفواتير المستحقة (${_outstandingInvoices.length})',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                           ],
@@ -350,11 +349,11 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
-                        child: const Row(
+                        child: Row(
                           children: [
                             Icon(Icons.check_circle_outline_rounded,
                                 color: AppColors.success, size: 20),
@@ -363,7 +362,7 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                               'لا توجد فواتير غير مسددة لهذا الطرف حالياً',
                               style: TextStyle(
                                   fontSize: 12.5,
-                                  color: AppColors.textSecondary),
+                                  color: AppColors.textSecondaryOf(context)),
                             ),
                           ],
                         ),
@@ -373,9 +372,9 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 8),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(
@@ -392,8 +391,8 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                             ),
                             subtitle: Text(
                               'تاريخ: ${inv.issueDate} • استحقاق: ${inv.dueDate}',
-                              style: const TextStyle(
-                                  fontSize: 11, color: AppColors.textSecondary),
+                              style: TextStyle(
+                                  fontSize: 11, color: AppColors.textSecondaryOf(context)),
                             ),
                             trailing: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -409,9 +408,9 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                                 ),
                                 Text(
                                   'الإجمالي: ${_formatMoney(inv.totalAmount)}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 10.5,
-                                      color: AppColors.textSecondary),
+                                      color: AppColors.textSecondaryOf(context)),
                                 ),
                               ],
                             ),
@@ -444,12 +443,12 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text(
+                        Text(
                           'كشف الحساب والعمليات المرحّلة',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                       ],
@@ -461,16 +460,16 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                       Container(
                         padding: const EdgeInsets.all(28),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
-                        child: const Column(
+                        child: Column(
                           children: [
                             Icon(
                               Icons.receipt_long_outlined,
                               size: 44,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                             SizedBox(height: 10),
                             Text(
@@ -478,7 +477,7 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                             SizedBox(height: 4),
@@ -486,7 +485,7 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                               'ستظهر الفواتير والقيود اليومية والدفعات المرحّلة هنا تلقائياً',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -504,9 +503,9 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                           ),
                           child: Row(
                             children: [
@@ -540,18 +539,18 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                                                   .isNotEmpty
                                           ? tx['description']
                                           : 'قيد محاسبي رقم ${tx['entry_number']}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 13.5,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.darkNavy,
+                                        color: AppColors.textPrimaryOf(context),
                                       ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       '${tx['entry_date']} • ${tx['entry_number']}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11.5,
-                                        color: AppColors.textSecondary,
+                                        color: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                   ],
@@ -573,9 +572,9 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
                                   const SizedBox(height: 2),
                                   Text(
                                     isDebit ? 'مدين' : 'دائن',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
-                                      color: AppColors.textSecondary,
+                                      color: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                 ],
@@ -600,13 +599,13 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
   }) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: AppColors.textSecondary),
+        Icon(icon, size: 18, color: AppColors.textSecondaryOf(context)),
         const SizedBox(width: 10),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
-            color: AppColors.textSecondary,
+            color: AppColors.textSecondaryOf(context),
           ),
         ),
         const Spacer(),
@@ -617,7 +616,7 @@ class _PartyDetailsScreenState extends State<PartyDetailsScreen> {
             style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w600,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
               fontFamily: isMonospace ? 'monospace' : null,
             ),
           ),

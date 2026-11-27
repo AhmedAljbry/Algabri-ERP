@@ -97,9 +97,9 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'القيود المرحلة لا يمكن حذفها للحفاظ على التسلسل المحاسبي والرقابي. سيتم إنشاء قيد عكسي تلقائياً وإلغاء أثر هذا القيد.',
-              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+              style: TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context)),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -216,7 +216,6 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Scaffold(
-        backgroundColor: AppColors.background,
         body: Center(
           child: CircularProgressIndicator(color: AppColors.primary),
         ),
@@ -235,7 +234,6 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(
             entry.entryNumber,
@@ -257,9 +255,9 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: AppColors.surfaceOf(context),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: AppColors.borderOf(context)),
                 boxShadow: AppTheme.cardShadow,
               ),
               child: Column(
@@ -272,18 +270,18 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                         children: [
                           Text(
                             entry.typeLabel,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             'تاريخ القيد: ${entry.entryDate}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -315,19 +313,19 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  const Divider(height: 1, color: AppColors.border),
+                  Divider(height: 1, color: AppColors.borderOf(context)),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Icon(Icons.description_outlined,
-                          size: 16, color: AppColors.textSecondary),
+                      Icon(Icons.description_outlined,
+                          size: 16, color: AppColors.textSecondaryOf(context)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           entry.narration,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13.5,
-                            color: AppColors.textPrimary,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                       ),
@@ -338,14 +336,14 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.link_rounded,
-                            size: 16, color: AppColors.textSecondary),
+                        Icon(Icons.link_rounded,
+                            size: 16, color: AppColors.textSecondaryOf(context)),
                         const SizedBox(width: 8),
                         Text(
                           'المرجع: ${entry.reference!}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       ],
@@ -370,10 +368,10 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                 const SizedBox(width: 8),
                 Text(
                   'أسطر القيد المحاسبي (${entry.lines.length})',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15.5,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy,
+                    color: AppColors.textPrimaryOf(context),
                   ),
                 ),
               ],
@@ -390,9 +388,9 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: AppColors.surfaceOf(context),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: AppColors.borderOf(context)),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,18 +423,18 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                         children: [
                           Text(
                             line.accountNameAr ?? 'حساب',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             'رمز الحساب: ${line.accountCode ?? "-"}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                               fontFamily: 'monospace',
                             ),
                           ),
@@ -456,9 +454,9 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                             const SizedBox(height: 2),
                             Text(
                               line.description!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -480,18 +478,18 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                         ),
                         Text(
                           widget.baseCurrencyCode,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                         if (isForeign) ...[
                           const SizedBox(height: 2),
                           Text(
                             '${_formatMoney(isDebit ? line.foreignDebit : line.foreignCredit)} ${line.currencyCode}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -507,7 +505,7 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: AppColors.surfaceOf(context),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color:
@@ -519,9 +517,9 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('إجمالي المدين:',
+                      Text('إجمالي المدين:',
                           style: TextStyle(
-                              fontSize: 13, color: AppColors.textSecondary)),
+                              fontSize: 13, color: AppColors.textSecondaryOf(context))),
                       Text(
                         '${_formatMoney(entry.totalBaseDebit)} ${widget.baseCurrencyCode}',
                         style: const TextStyle(
@@ -533,9 +531,9 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('إجمالي الدائن:',
+                      Text('إجمالي الدائن:',
                           style: TextStyle(
-                              fontSize: 13, color: AppColors.textSecondary)),
+                              fontSize: 13, color: AppColors.textSecondaryOf(context))),
                       Text(
                         '${_formatMoney(entry.totalBaseCredit)} ${widget.baseCurrencyCode}',
                         style: const TextStyle(
@@ -578,7 +576,7 @@ class _JournalEntryDetailsScreenState extends State<JournalEntryDetailsScreen> {
                         style: TextStyle(
                           fontSize: 12,
                           color: entry.isBalanced
-                              ? AppColors.textSecondary
+                              ? AppColors.textSecondaryOf(context)
                               : AppColors.danger,
                           fontWeight: FontWeight.bold,
                         ),

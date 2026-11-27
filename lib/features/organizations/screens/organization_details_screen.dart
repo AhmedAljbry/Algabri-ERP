@@ -114,7 +114,6 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(_org.name),
         actions: [
@@ -156,9 +155,9 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                     // Organization Header Card
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       padding: const EdgeInsets.all(18),
@@ -170,7 +169,7 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                                 width: 56,
                                 height: 56,
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface,
+                                  color: AppColors.surfaceOf(context),
                                   gradient: _logoPath == null
                                       ? const LinearGradient(
                                           colors: [
@@ -182,7 +181,7 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                                   borderRadius: BorderRadius.circular(16),
                                   border: Border.all(
                                     color: _logoPath != null
-                                        ? AppColors.border
+                                        ? AppColors.borderOf(context)
                                         : Colors.transparent,
                                   ),
                                 ),
@@ -213,18 +212,18 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                                   children: [
                                     Text(
                                       _org.name,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold,
-                                        color: AppColors.darkNavy,
+                                        color: AppColors.textPrimaryOf(context),
                                       ),
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
                                       'كود المؤسسة: ${_org.code}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 13,
-                                        color: AppColors.textSecondary,
+                                        color: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                   ],
@@ -248,7 +247,7 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                                     fontWeight: FontWeight.bold,
                                     color: _org.isActive
                                         ? AppColors.success
-                                        : AppColors.textSecondary,
+                                        : AppColors.textSecondaryOf(context),
                                   ),
                                 ),
                               ),
@@ -283,20 +282,20 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                     const SizedBox(height: 18),
 
                     // Contact & Location Card
-                    const Text(
+                    Text(
                       'بيانات التواصل والمقر',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       padding: const EdgeInsets.all(16),
@@ -331,20 +330,20 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                     const SizedBox(height: 18),
 
                     // Financial Setup Shortcuts
-                    const Text(
+                    Text(
                       'الدليل والبيانات المالية',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       child: Column(
@@ -506,20 +505,20 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                     const SizedBox(height: 18),
 
                     // Accounting Operations Shortcuts
-                    const Text(
+                    Text(
                       'العمليات المحاسبية والدفاتر',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       child: Column(
@@ -716,20 +715,20 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
                     const SizedBox(height: 18),
 
                     // Operations & Security Controls Card
-                    const Text(
+                    Text(
                       'الإجراءات الإدارية والمحاسبية',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       child: Column(
@@ -791,15 +790,15 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
         const SizedBox(height: 4),
         Text(
           title,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkNavy,
+            color: AppColors.textPrimaryOf(context),
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -811,15 +810,15 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
   Widget _contactRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.textSecondary),
+        Icon(icon, size: 20, color: AppColors.textSecondaryOf(context)),
         const SizedBox(width: 12),
         SizedBox(
           width: 90,
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondaryOf(context),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -827,10 +826,10 @@ class _OrganizationDetailsScreenState extends State<OrganizationDetailsScreen> {
         Expanded(
           child: Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w600,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
             textDirection: TextDirection.rtl,
           ),

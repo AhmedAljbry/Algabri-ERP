@@ -121,7 +121,6 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           leading: widget.onBackToDashboard != null
               ? IconButton(
@@ -132,20 +131,20 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'دفتر اليومية العامة',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               if (_activeOrg != null)
                 Text(
                   _activeOrg!.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                 ),
             ],
@@ -173,7 +172,7 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
           children: [
             // Filter Pills & Search
             Container(
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Column(
                 children: [
@@ -185,8 +184,8 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
                     },
                     decoration: InputDecoration(
                       hintText: 'البحث برقم القيد، البيان، أو المرجع...',
-                      prefixIcon: const Icon(Icons.search_rounded,
-                          color: AppColors.textSecondary),
+                      prefixIcon: Icon(Icons.search_rounded,
+                          color: AppColors.textSecondaryOf(context)),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.clear_rounded, size: 18),
@@ -213,9 +212,9 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
                       const Spacer(),
                       Text(
                         '${_entries.length} قيد',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -224,7 +223,7 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.borderOf(context)),
 
             // Entries List
             Expanded(
@@ -283,10 +282,10 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.background,
+          color: isSelected ? AppColors.primary : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -294,7 +293,7 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
           style: TextStyle(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -322,21 +321,21 @@ class _JournalEntriesScreenState extends State<JournalEntriesScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
+            Text(
               'لا توجد قيود يومية مسجلة بعد',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
-                color: AppColors.darkNavy,
+                color: AppColors.textPrimaryOf(context),
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'سجل قيودك المحاسبية وفق نظام القيد المزدوج. يمكنك إنشاء قيود عامة، افتتاحية، أو تسويات.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.textSecondary,
+                color: AppColors.textSecondaryOf(context),
               ),
             ),
             const SizedBox(height: 20),

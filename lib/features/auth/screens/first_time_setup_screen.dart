@@ -29,7 +29,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
   @override
   void initState() {
     super.initState();
-    _usernameController = TextEditingController(text: 'أبو علي');
+    _usernameController = TextEditingController(text: 'الجبري');
     _recoveryCode = _auth.generateRecoveryCode();
   }
 
@@ -66,7 +66,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('تم إعداد الحساب بنجاح. أهلاً بك يا أبو علي!'),
+            content: Text('تم إعداد الحساب بنجاح. أهلاً بك في الجبري للمحاسبة!'),
             backgroundColor: AppColors.success,
           ),
         );
@@ -104,15 +104,14 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text(
+          title: Text(
             'إعداد حساب المحاسب',
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           centerTitle: true,
@@ -134,7 +133,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                           width: 84,
                           height: 84,
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(22),
                             boxShadow: [
                               BoxShadow(
@@ -159,22 +158,22 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
-                        'مرحباً بك في نظام أبو علي للمحاسبة',
+                      Text(
+                        'مرحباً بك في الجبري للمحاسبة وإدارة الأعمال',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
-                      const Text(
+                      Text(
                         'يرجى إنشاء بيانات تسجيل الدخول المحلية الخاصة بك لحماية بياناتك المالية أوفلاين.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           height: 1.4,
                         ),
                       ),
@@ -191,7 +190,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12)),
                           filled: true,
-                          fillColor: AppColors.surface,
+                          fillColor: AppColors.surfaceOf(context),
                         ),
                         validator: (val) {
                           if (val == null || val.trim().isEmpty) {
@@ -215,7 +214,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                               _obscurePassword
                                   ? Icons.visibility_off_rounded
                                   : Icons.visibility_rounded,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                             onPressed: () => setState(
                                 () => _obscurePassword = !_obscurePassword),
@@ -223,7 +222,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12)),
                           filled: true,
-                          fillColor: AppColors.surface,
+                          fillColor: AppColors.surfaceOf(context),
                         ),
                         validator: (val) {
                           if (val == null || val.length < 4) {
@@ -247,7 +246,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                               _obscureConfirm
                                   ? Icons.visibility_off_rounded
                                   : Icons.visibility_rounded,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                             onPressed: () => setState(
                                 () => _obscureConfirm = !_obscureConfirm),
@@ -255,7 +254,7 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12)),
                           filled: true,
-                          fillColor: AppColors.surface,
+                          fillColor: AppColors.surfaceOf(context),
                         ),
                         validator: (val) {
                           if (val != _passwordController.text) {
@@ -307,9 +306,9 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 14, vertical: 10),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                               ),
                               child: Row(
                                 mainAxisAlignment:
@@ -317,12 +316,12 @@ class _FirstTimeSetupScreenState extends State<FirstTimeSetupScreen> {
                                 children: [
                                   SelectableText(
                                     _recoveryCode,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: 'monospace',
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 1.2,
-                                      color: AppColors.darkNavy,
+                                      color: AppColors.textPrimaryOf(context),
                                     ),
                                   ),
                                   IconButton(

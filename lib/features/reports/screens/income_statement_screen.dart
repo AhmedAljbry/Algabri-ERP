@@ -149,7 +149,6 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('قائمة الدخل',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -179,9 +178,9 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                       ),
                       child: Row(
                         children: [
@@ -203,22 +202,22 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('من تاريخ:',
+                                  Text('من تاريخ:',
                                       style: TextStyle(
                                           fontSize: 11,
-                                          color: AppColors.textSecondary)),
+                                          color: AppColors.textSecondaryOf(context))),
                                   const SizedBox(height: 2),
                                   Text(_fromDate,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
-                                          color: AppColors.darkNavy)),
+                                          color: AppColors.textPrimaryOf(context))),
                                 ],
                               ),
                             ),
                           ),
                           Container(
-                              height: 28, width: 1, color: AppColors.border),
+                              height: 28, width: 1, color: AppColors.borderOf(context)),
                           const SizedBox(width: 14),
                           Expanded(
                             child: InkWell(
@@ -238,16 +237,16 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('إلى تاريخ:',
+                                  Text('إلى تاريخ:',
                                       style: TextStyle(
                                           fontSize: 11,
-                                          color: AppColors.textSecondary)),
+                                          color: AppColors.textSecondaryOf(context))),
                                   const SizedBox(height: 2),
                                   Text(_toDate,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
-                                          color: AppColors.darkNavy)),
+                                          color: AppColors.textPrimaryOf(context))),
                                 ],
                               ),
                             ),
@@ -392,10 +391,10 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkNavy,
+            color: AppColors.textPrimaryOf(context),
           ),
         ),
       ],
@@ -408,15 +407,15 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: AppColors.surfaceOf(context),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: AppColors.borderOf(context)),
         ),
         child: Center(
           child: Text(
             isRevenue ? 'لا توجد إيرادات مسجلة' : 'لا توجد مصروفات مسجلة',
             style:
-                const TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                TextStyle(fontSize: 12.5, color: AppColors.textSecondaryOf(context)),
           ),
         ),
       );
@@ -428,19 +427,19 @@ class _IncomeStatementScreenState extends State<IncomeStatementScreen> {
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppColors.surfaceOf(context),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.borderOf(context)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 '${it['name']} (${it['code']})',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.darkNavy),
+                    color: AppColors.textPrimaryOf(context)),
               ),
               Text(
                 '${_formatMoney(it['amount'] as int)} ${widget.baseCurrencyCode}',

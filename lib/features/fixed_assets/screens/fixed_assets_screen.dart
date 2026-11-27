@@ -106,8 +106,8 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                 20,
                 MediaQuery.of(ctx).viewInsets.bottom + 24,
               ),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
+              decoration: BoxDecoration(
+                color: AppColors.surfaceOf(context),
                 borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
               child: SingleChildScrollView(
@@ -122,10 +122,10 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                         children: [
                           Text(
                             'إضافة أصل ثابت جديد ($code)',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           IconButton(
@@ -414,11 +414,11 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
               children: [
                 Text(
                   'قسط الإهلاك الشهري المقترح: $defaultMonthlyMajor ${widget.baseCurrencyCode}',
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context)),
                 ),
                 Text(
                   'القيمة القابلة للإهلاك المتبقية: ${AppFormatters.formatCurrency(asset.remainingDepreciation, currencySymbol: widget.baseCurrencyCode)}',
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                 ),
                 const SizedBox(height: 14),
                 TextFormField(
@@ -520,7 +520,6 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text(
             'سجل الأصول الثابتة والإهلاك',
@@ -548,9 +547,9 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: Row(
@@ -561,13 +560,13 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                               _totalPurchaseCost,
                               AppColors.primary,
                             ),
-                            Container(width: 1, height: 40, color: AppColors.border),
+                            Container(width: 1, height: 40, color: AppColors.borderOf(context)),
                             _buildSummaryCol(
                               'مجمع الإهلاك المتراكم',
                               _totalAccumulatedDepreciation,
                               AppColors.warning,
                             ),
-                            Container(width: 1, height: 40, color: AppColors.border),
+                            Container(width: 1, height: 40, color: AppColors.borderOf(context)),
                             _buildSummaryCol(
                               'صافي القيمة الدفترية',
                               _totalNetBookValue,
@@ -583,10 +582,10 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                         children: [
                           Text(
                             'قائمة الأصول الثابتة (${_assets.length} أصل)',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                         ],
@@ -598,33 +597,33 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 36, horizontal: 16),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                           ),
                           child: Column(
                             children: [
                               Icon(
                                 Icons.domain_disabled_rounded,
                                 size: 40,
-                                color: AppColors.textSecondary
+                                color: AppColors.textSecondaryOf(context)
                                     .withValues(alpha: 0.5),
                               ),
                               const SizedBox(height: 10),
-                              const Text(
+                              Text(
                                 'لا توجد أصول ثابتة مسجلة لهذه المؤسسة',
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondaryOf(context),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 6),
-                              const Text(
+                              Text(
                                 'انقر على زر الإضافة أدناه لتسجيل السيارات، العقارات، الأجهزة، والأثاث',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondaryOf(context),
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -645,9 +644,9 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                             return Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                                 boxShadow: AppTheme.cardShadow,
                               ),
                               child: Column(
@@ -679,10 +678,10 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                                           const SizedBox(width: 8),
                                           Text(
                                             asset.assetNameAr,
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontSize: 14.5,
                                               fontWeight: FontWeight.bold,
-                                              color: AppColors.darkNavy,
+                                              color: AppColors.textPrimaryOf(context),
                                             ),
                                           ),
                                         ],
@@ -707,7 +706,6 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                                     child: LinearProgressIndicator(
                                       value: ratio,
                                       minHeight: 6,
-                                      backgroundColor: AppColors.background,
                                       color: ratio >= 1.0
                                           ? AppColors.danger
                                           : AppColors.primary,
@@ -728,9 +726,9 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                                       ),
                                       Text(
                                         'المستهلك: ${(ratio * 100).toStringAsFixed(1)}%',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
-                                          color: AppColors.textSecondary,
+                                          color: AppColors.textSecondaryOf(context),
                                         ),
                                       ),
                                     ],
@@ -742,9 +740,9 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                                     children: [
                                       Text(
                                         'قسط شهري: ${AppFormatters.formatCurrency(asset.monthlyDepreciation, currencySymbol: widget.baseCurrencyCode)}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
-                                          color: AppColors.textSecondary,
+                                          color: AppColors.textSecondaryOf(context),
                                         ),
                                       ),
                                       ElevatedButton.icon(
@@ -803,7 +801,7 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
       children: [
         Text(
           title,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
         ),
         const SizedBox(height: 4),
         Text(

@@ -177,8 +177,8 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + bottomInset),
@@ -196,7 +196,7 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: AppColors.borderOf(context),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -225,18 +225,18 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                     const SizedBox(width: 10),
                     Text(
                       isEditing ? 'تعديل بيانات الحساب' : 'إضافة حساب جديد',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                   ],
                 ),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close_rounded,
-                      color: AppColors.textSecondary),
+                  icon: Icon(Icons.close_rounded,
+                      color: AppColors.textSecondaryOf(context)),
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -262,12 +262,12 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'رقم الحساب *',
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.darkNavy,
+                                    color: AppColors.textPrimaryOf(context),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -294,12 +294,12 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'اسم الحساب (بالعربية) *',
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.darkNavy,
+                                    color: AppColors.textPrimaryOf(context),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -325,12 +325,12 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                       const SizedBox(height: 14),
 
                       // 2. Account Classification / Type
-                      const Text(
+                      Text(
                         'تصنيف الحساب الرئيسي *',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -352,12 +352,12 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                       const SizedBox(height: 14),
 
                       // 3. Normal Accounting Nature (Debit vs Credit)
-                      const Text(
+                      Text(
                         'طبيعة الرصيد المحاسبي *',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -392,12 +392,12 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                       const SizedBox(height: 14),
 
                       // 4. Parent Account (Optional)
-                      const Text(
+                      Text(
                         'الحساب الأب (الحساب الرئيسي)',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -431,12 +431,12 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                       const SizedBox(height: 14),
 
                       // 5. Account Currency
-                      const Text(
+                      Text(
                         'عملة الحساب',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -476,9 +476,9 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                       // 6. Cash / Bank Account Toggle
                       Container(
                         decoration: BoxDecoration(
-                          color: AppColors.background,
+                          color: AppColors.backgroundOf(context),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         child: SwitchListTile(
                           title: const Text(
@@ -486,10 +486,10 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
                             style: TextStyle(
                                 fontSize: 13.5, fontWeight: FontWeight.bold),
                           ),
-                          subtitle: const Text(
+                          subtitle: Text(
                             'يتيح استخدام الحساب في سندات القبض والصرف والدفعات',
                             style: TextStyle(
-                                fontSize: 11.5, color: AppColors.textSecondary),
+                                fontSize: 11.5, color: AppColors.textSecondaryOf(context)),
                           ),
                           value: _isCashBank,
                           activeColor: AppColors.primary,
@@ -570,17 +570,17 @@ class _AccountFormSheetState extends State<AccountFormSheet> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
-      prefixIcon: Icon(icon, size: 19, color: AppColors.textSecondary),
+      prefixIcon: Icon(icon, size: 19, color: AppColors.textSecondaryOf(context)),
       filled: true,
-      fillColor: AppColors.background,
+      fillColor: AppColors.backgroundOf(context),
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: AppColors.borderOf(context)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: AppColors.borderOf(context)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),

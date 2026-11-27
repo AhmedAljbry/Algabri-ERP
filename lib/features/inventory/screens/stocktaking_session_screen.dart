@@ -212,7 +212,6 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text('جرد: ${s.sessionNumber}'),
           actions: [
@@ -227,7 +226,7 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
         bottomNavigationBar: !s.isPosted
             ? Container(
                 padding: const EdgeInsets.all(16),
-                color: AppColors.surface,
+                color: AppColors.surfaceOf(context),
                 child: Row(
                   children: [
                     if (s.isInProgress) ...[
@@ -262,9 +261,9 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: AppColors.surfaceOf(context),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: AppColors.borderOf(context)),
                 boxShadow: AppTheme.cardShadow,
               ),
               child: Column(
@@ -277,18 +276,18 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
                         children: [
                           Text(
                             s.sessionNumber,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'المستودع: ${s.warehouseName ?? "الكل"}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -351,12 +350,12 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.surfaceOf(context),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: l.hasVariance
                             ? const Color(0xFFFCA5A5)
-                            : AppColors.border,
+                            : AppColors.borderOf(context),
                       ),
                     ),
                     child: Column(
@@ -374,9 +373,9 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
                             ),
                             Text(
                               l.itemCode ?? '',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -388,10 +387,10 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('رصيد النظام',
+                                  Text('رصيد النظام',
                                       style: TextStyle(
                                           fontSize: 11,
-                                          color: AppColors.textSecondary)),
+                                          color: AppColors.textSecondaryOf(context))),
                                   Text(
                                     '${sysQty.toStringAsFixed(1)} ${l.unitSymbol ?? ""}',
                                     style: const TextStyle(
@@ -423,10 +422,10 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  const Text('الفرق (عجز/فائض)',
+                                  Text('الفرق (عجز/فائض)',
                                       style: TextStyle(
                                           fontSize: 11,
-                                          color: AppColors.textSecondary)),
+                                          color: AppColors.textSecondaryOf(context))),
                                   Text(
                                     diffQty != null
                                         ? '${diffQty > 0 ? "+" : ""}${diffQty.toStringAsFixed(1)}'
@@ -435,7 +434,7 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14,
                                       color: diffQty == null
-                                          ? AppColors.textSecondary
+                                          ? AppColors.textSecondaryOf(context)
                                           : diffQty == 0
                                               ? AppColors.success
                                               : (diffQty > 0
@@ -468,13 +467,13 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: color ?? AppColors.darkNavy,
+            color: color ?? AppColors.textPrimaryOf(context),
           ),
         ),
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(fontSize: 11.5, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11.5, color: AppColors.textSecondaryOf(context)),
         ),
       ],
     );

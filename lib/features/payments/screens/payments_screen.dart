@@ -127,7 +127,6 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           leading: widget.onBackToDashboard != null
               ? IconButton(
@@ -138,20 +137,20 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'سندات القبض والصرف',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               if (_activeOrg != null)
                 Text(
                   _activeOrg!.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                 ),
             ],
@@ -179,7 +178,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           children: [
             // Filter Pills & Search
             Container(
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Column(
                 children: [
@@ -191,8 +190,8 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                     },
                     decoration: InputDecoration(
                       hintText: 'البحث برقم السند، الطرف، أو المرجع...',
-                      prefixIcon: const Icon(Icons.search_rounded,
-                          color: AppColors.textSecondary),
+                      prefixIcon: Icon(Icons.search_rounded,
+                          color: AppColors.textSecondaryOf(context)),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.clear_rounded, size: 18),
@@ -218,9 +217,9 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                       const Spacer(),
                       Text(
                         '${_payments.length} سند',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -242,7 +241,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.borderOf(context)),
 
             // Payments List
             Expanded(
@@ -299,10 +298,10 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.background,
+          color: isSelected ? AppColors.primary : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -310,7 +309,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -328,10 +327,10 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.darkNavy : AppColors.background,
+          color: isSelected ? AppColors.textPrimaryOf(context) : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.darkNavy : AppColors.border,
+            color: isSelected ? AppColors.textPrimaryOf(context) : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -339,7 +338,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           style: TextStyle(
             fontSize: 11,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -367,21 +366,21 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
+            Text(
               'لا توجد سندات قبض أو صرف بعد',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
-                color: AppColors.darkNavy,
+                color: AppColors.textPrimaryOf(context),
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'سجل مقبوضات العملاء ومصروفات الموردين وخصصها للفواتير غير المسددة مع الترحيل التلقائي.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.textSecondary,
+                color: AppColors.textSecondaryOf(context),
               ),
             ),
             const SizedBox(height: 20),

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/financial_colors.dart';
+import '../../../core/widgets/app_card.dart';
 
 /// Card displaying the active organization with quick switching and management actions.
 class OrganizationSelectorCard extends StatelessWidget {
@@ -19,37 +22,32 @@ class OrganizationSelectorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-        boxShadow: AppTheme.cardShadow,
-      ),
+    final primaryAction = AppColors.primaryActionOf(context);
+    final successFg =
+        FinancialColors.foreground(context, FinancialColors.success);
+
+    return AppCard(
       padding: const EdgeInsets.all(14),
       child: Row(
         children: [
-          // Organization icon badge
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppColors.primaryLight,
-              borderRadius: BorderRadius.circular(12),
+              color: primaryAction.withValues(alpha: 0.12),
+              borderRadius: AppRadius.mdAll,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.domain_rounded,
-              color: AppColors.primary,
+              color: primaryAction,
               size: 24,
             ),
           ),
           const SizedBox(width: 12),
-
-          // Organization info & switcher tap
           Expanded(
             child: InkWell(
               onTap: onSwitchTap,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: AppRadius.smAll,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
                 child: Column(
@@ -61,20 +59,16 @@ class OrganizationSelectorCard extends StatelessWidget {
                         Flexible(
                           child: Text(
                             organizationName,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
-                            ),
+                            style: Theme.of(context).textTheme.titleMedium,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 4),
-                        const Icon(
+                        Icon(
                           Icons.keyboard_arrow_down_rounded,
                           size: 20,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                         ),
                       ],
                     ),
@@ -82,20 +76,20 @@ class OrganizationSelectorCard extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          width: 6,
-                          height: 6,
-                          decoration: const BoxDecoration(
-                            color: AppColors.success,
+                          width: 7,
+                          height: 7,
+                          decoration: BoxDecoration(
+                            color: successFg,
                             shape: BoxShape.circle,
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Text(
-                          baseCurrency,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textSecondary,
-                            fontWeight: FontWeight.w400,
+                        Flexible(
+                          child: Text(
+                            baseCurrency,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
                       ],
@@ -105,37 +99,18 @@ class OrganizationSelectorCard extends StatelessWidget {
               ),
             ),
           ),
-
-          // Manage Organizations Action
-          InkWell(
-            onTap: onManageTap,
-            borderRadius: BorderRadius.circular(10),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.settings_outlined,
-                    size: 15,
-                    color: AppColors.textSecondary,
-                  ),
-                  SizedBox(width: 5),
-                  Text(
-                    'إدارة',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
+          const SizedBox(width: 8),
+          OutlinedButton.icon(
+            onPressed: onManageTap,
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            icon: const Icon(Icons.tune_rounded, size: 16),
+            label: Text(
+              AppStrings.t(context, 'إدارة', 'Manage'),
+              style: const TextStyle(fontSize: 12.5),
             ),
           ),
         ],

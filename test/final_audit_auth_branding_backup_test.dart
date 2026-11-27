@@ -15,10 +15,10 @@ void main() {
 
     test('1. Offline recovery code generator creates compliant format', () {
       final code = auth.generateRecoveryCode();
-      expect(code, startsWith('ABU-ALI-'));
-      expect(code.split('-').length, equals(4));
-      // Base32 characters length check
-      expect(code.replaceAll('-', '').length, equals(14));
+      expect(code, startsWith('ALGABRI-'));
+      expect(code.split('-').length, equals(3));
+      // Base32 characters length check (ALGABRI + 8 chars = 15)
+      expect(code.replaceAll('-', '').length, equals(15));
     });
 
     test(

@@ -199,7 +199,6 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('دفتر الأستاذ العام',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -221,7 +220,7 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
             // 1. Selector Bar
             Container(
               padding: const EdgeInsets.all(16),
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               child: Column(
                 children: [
                   DropdownButtonFormField<String>(
@@ -248,8 +247,8 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
                     children: [
                       Text(
                         'الفترة: من $_fromDate إلى $_toDate',
-                        style: const TextStyle(
-                            fontSize: 12.5, color: AppColors.textSecondary),
+                        style: TextStyle(
+                            fontSize: 12.5, color: AppColors.textSecondaryOf(context)),
                       ),
                       TextButton.icon(
                         icon:
@@ -284,7 +283,7 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.borderOf(context)),
 
             // 2. Ledger Content
             Expanded(
@@ -320,9 +319,9 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
                                 margin: const EdgeInsets.only(bottom: 8),
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface,
+                                  color: AppColors.surfaceOf(context),
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: AppColors.border),
+                                  border: Border.all(color: AppColors.borderOf(context)),
                                 ),
                                 child: Column(
                                   children: [
@@ -332,9 +331,9 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
                                       children: [
                                         Text(
                                           '${line['entry_date']} • قيد رقم ${line['entry_number']}',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 12,
-                                              color: AppColors.textSecondary,
+                                              color: AppColors.textSecondaryOf(context),
                                               fontFamily: 'monospace'),
                                         ),
                                         Container(
@@ -398,9 +397,9 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
                                       children: [
                                         Text(
                                           'الرصيد التراكمي: ${_formatMoney(runningBal.abs())} ${selectedAcc?.accountNature == "DEBIT" ? (runningBal >= 0 ? "مدين" : "دائن") : (runningBal <= 0 ? "دائن" : "مدين")}',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 11,
-                                              color: AppColors.textSecondary),
+                                              color: AppColors.textSecondaryOf(context)),
                                         ),
                                       ],
                                     ),
@@ -430,11 +429,11 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: isOpening ? AppColors.surface : AppColors.primaryLight,
+        color: isOpening ? AppColors.surfaceOf(context) : AppColors.primaryLight,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
             color: isOpening
-                ? AppColors.border
+                ? AppColors.borderOf(context)
                 : AppColors.primary.withValues(alpha: 0.3)),
       ),
       child: Row(
@@ -445,7 +444,7 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.bold,
-              color: isOpening ? AppColors.darkNavy : AppColors.primary,
+              color: isOpening ? AppColors.textPrimaryOf(context) : AppColors.primary,
             ),
           ),
           Text(
@@ -453,7 +452,7 @@ class _GeneralLedgerScreenState extends State<GeneralLedgerScreen> {
             style: TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.bold,
-              color: isOpening ? AppColors.darkNavy : AppColors.primary,
+              color: isOpening ? AppColors.textPrimaryOf(context) : AppColors.primary,
             ),
           ),
         ],

@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/app_typography.dart';
+import '../../../core/theme/financial_colors.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_states.dart';
+import '../../../core/widgets/status_badge.dart';
 
 /// Representation of a display transaction on the dashboard.
 class TransactionItemData {
@@ -9,7 +15,7 @@ class TransactionItemData {
   final String subtitle;
   final String amount;
   final String currency;
-  final bool isIncome; // true for credit/income (+), false for debit/expense (-)
+  final bool isIncome;
   final String badgeText;
   final IconData icon;
   final String? entryType;
@@ -56,99 +62,44 @@ class RecentTransactionsSection extends StatelessWidget {
                   width: 4,
                   height: 18,
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
+                    color: AppColors.primaryActionOf(context),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'آخر العمليات',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy,
-                  ),
+                Text(
+                  AppStrings.recentTransactions(context),
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ],
             ),
-            TextButton(
+            TextButton.icon(
               onPressed: onViewAllTap,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'عرض الكل',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(width: 2),
-                  Icon(Icons.arrow_back_ios_new_rounded, size: 12),
-                ],
-              ),
+              icon: const Icon(Icons.arrow_forward_ios_rounded, size: 12),
+              label: Text(AppStrings.t(context, 'عرض الكل', 'View All')),
             ),
           ],
         ),
         const SizedBox(height: 8),
         if (isLoading)
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: const Center(
-              child: SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
+          const AppCard(
+            padding: EdgeInsets.all(24),
+            child: AppLoadingIndicator(),
+          )
+        else if (transactions.isEmpty)
+          AppCard(
+            child: AppEmptyState(
+              icon: Icons.receipt_long_outlined,
+              title: AppStrings.t(
+                context,
+                'لا توجد حركات مسجلة حديثاً في هذه المؤسسة',
+                'No recent transactions recorded in this company',
               ),
             ),
           )
-        else if (transactions.isEmpty)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
-              boxShadow: AppTheme.cardShadow,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.receipt_long_outlined,
-                  size: 36,
-                  color: AppColors.textSecondary.withValues(alpha: 0.5),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'لا توجد حركات مسجلة حديثاً في هذه المؤسسة',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          )
         else
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
-              boxShadow: AppTheme.cardShadow,
-            ),
+          AppCard(
+            padding: EdgeInsets.zero,
             child: ListView.separated(
               itemCount: transactions.length,
               shrinkWrap: true,
@@ -157,15 +108,14 @@ class RecentTransactionsSection extends StatelessWidget {
               separatorBuilder: (context, index) => const Divider(height: 1),
               itemBuilder: (context, index) {
                 final tx = transactions[index];
+                final baseColor = tx.isIncome
+                    ? FinancialColors.revenue
+                    : FinancialColors.expense;
+                final fgColor = FinancialColors.foreground(context, baseColor);
+                final bgColor = FinancialColors.tint(context, baseColor);
+
                 return InkWell(
                   onTap: () => onTransactionTap(tx),
-                  borderRadius: index == 0
-                      ? const BorderRadius.vertical(top: Radius.circular(16))
-                      : index == transactions.length - 1
-                          ? const BorderRadius.vertical(
-                              bottom: Radius.circular(16),
-                            )
-                          : BorderRadius.zero,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,
@@ -173,48 +123,30 @@ class RecentTransactionsSection extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        // Transaction icon
                         Container(
                           width: 42,
                           height: 42,
                           decoration: BoxDecoration(
-                            color: tx.isIncome
-                                ? AppColors.successLight
-                                : AppColors.dangerLight,
-                            borderRadius: BorderRadius.circular(12),
+                            color: bgColor,
+                            borderRadius: AppRadius.mdAll,
                           ),
-                          child: Icon(
-                            tx.icon,
-                            color: tx.isIncome
-                                ? AppColors.success
-                                : AppColors.danger,
-                            size: 20,
-                          ),
+                          child: Icon(tx.icon, color: fgColor, size: 20),
                         ),
                         const SizedBox(width: 12),
-
-                        // Description and Subtitle
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 tx.title,
-                                style: const TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleSmall,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 3),
                               Text(
                                 tx.subtitle,
-                                style: const TextStyle(
-                                  fontSize: 11.5,
-                                  color: AppColors.textSecondary,
-                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -222,44 +154,25 @@ class RecentTransactionsSection extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 8),
-
-                        // Amount and Badge
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
                               '${tx.amount} ${tx.currency}',
-                              style: TextStyle(
+                              style: AppTypography.financialFigure(
+                                context,
                                 fontSize: 13.5,
-                                fontWeight: FontWeight.bold,
-                                color: tx.isIncome
-                                    ? AppColors.success
-                                    : AppColors.danger,
-                                letterSpacing: -0.3,
+                                color: fgColor,
                               ),
                             ),
                             const SizedBox(height: 4),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: tx.isIncome
-                                    ? AppColors.successLight
-                                    : AppColors.dangerLight,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                tx.badgeText,
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  color: tx.isIncome
-                                      ? AppColors.success
-                                      : AppColors.danger,
-                                ),
-                              ),
+                            StatusBadge(
+                              label: tx.badgeText,
+                              color: baseColor,
+                              icon: tx.isIncome
+                                  ? Icons.arrow_upward_rounded
+                                  : Icons.arrow_downward_rounded,
+                              compact: true,
                             ),
                           ],
                         ),

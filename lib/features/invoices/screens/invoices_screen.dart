@@ -129,7 +129,6 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           leading: widget.onBackToDashboard != null
               ? IconButton(
@@ -140,20 +139,20 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'إدارة الفواتير',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               if (_activeOrg != null)
                 Text(
                   _activeOrg!.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                 ),
             ],
@@ -181,7 +180,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
           children: [
             // Filter Pills & Search
             Container(
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Column(
                 children: [
@@ -193,8 +192,8 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     },
                     decoration: InputDecoration(
                       hintText: 'البحث برقم الفاتورة، الطرف، أو الملاحظات...',
-                      prefixIcon: const Icon(Icons.search_rounded,
-                          color: AppColors.textSecondary),
+                      prefixIcon: Icon(Icons.search_rounded,
+                          color: AppColors.textSecondaryOf(context)),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.clear_rounded, size: 18),
@@ -220,9 +219,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                       const Spacer(),
                       Text(
                         '${_invoices.length} فاتورة',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -248,7 +247,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.borderOf(context)),
 
             // Invoices List
             Expanded(
@@ -305,10 +304,10 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.background,
+          color: isSelected ? AppColors.primary : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -316,7 +315,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -334,10 +333,10 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.darkNavy : AppColors.background,
+          color: isSelected ? AppColors.textPrimaryOf(context) : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.darkNavy : AppColors.border,
+            color: isSelected ? AppColors.textPrimaryOf(context) : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -345,7 +344,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
           style: TextStyle(
             fontSize: 11,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -373,21 +372,21 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
+            Text(
               'لا توجد فواتير مسجلة بعد',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
-                color: AppColors.darkNavy,
+                color: AppColors.textPrimaryOf(context),
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'أنشئ فواتير المبيعات للعملاء وفواتير المشتريات من الموردين مع الترحيل التلقائي لدفتر الأستاذ.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.textSecondary,
+                color: AppColors.textSecondaryOf(context),
               ),
             ),
             const SizedBox(height: 20),

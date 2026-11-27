@@ -5,7 +5,7 @@ import '../../../core/database/database_helper.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/services/security_service.dart';
 
-/// Central authentication service for the Abu-Ali offline accounting system.
+/// Central authentication service for the Algabri ERP offline accounting system.
 /// Implements salted FIPS 180-4 SHA-256 credential hashing, failed-attempt rate limiting,
 /// and offline recovery verification with zero cloud dependencies.
 class AuthService {
@@ -46,8 +46,8 @@ class AuthService {
     return await _settingsRepo.getAppSetting(keyUsername);
   }
 
-  /// Generates a human-friendly, cryptographically secure 16-character offline recovery code.
-  /// Formatted as: ABU-ALI-XXXX-XXXX
+  /// Generates a human-friendly, cryptographically secure offline recovery code.
+  /// Formatted as: ALGABRI-XXXX-XXXX
   String generateRecoveryCode() {
     const chars =
         '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // base32 without ambiguous 0/O, 1/I
@@ -56,7 +56,7 @@ class AuthService {
         List.generate(4, (_) => chars[rand.nextInt(chars.length)]).join();
     final p2 =
         List.generate(4, (_) => chars[rand.nextInt(chars.length)]).join();
-    return 'ABU-ALI-$p1-$p2';
+    return 'ALGABRI-$p1-$p2';
   }
 
   /// Sets up the accountant account for the first time.
@@ -139,6 +139,8 @@ class AuthService {
     // Constant-time-like validation without revealing which part is wrong
     final bool userMatches =
         cleanInputUser.toLowerCase() == storedUser.trim().toLowerCase() ||
+        (storedUser.trim() == 'الجبري' &&
+            cleanInputUser.toLowerCase() == 'algabri') ||
         (storedUser.trim() == 'أبو علي' &&
             (cleanInputUser.toLowerCase() == 'abu-ali' ||
                 cleanInputUser.toLowerCase() == 'abu ali' ||

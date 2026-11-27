@@ -65,14 +65,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text(
+          title: Text(
             'مركز التنبيهات والإشعارات',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           actions: [
@@ -105,21 +104,21 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 size: 44),
                           ),
                           const SizedBox(height: 18),
-                          const Text(
+                          Text(
                             'لا توجد تنبيهات نشطة',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           const SizedBox(height: 8),
-                          const Text(
+                          Text(
                             'جميع الحسابات، الفواتير، والفترات المحاسبية منتظمة ومحدثة.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -156,9 +155,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: InkWell(
@@ -178,10 +177,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                     Expanded(
                                       child: Text(
                                         a.title,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 14.5,
                                           fontWeight: FontWeight.bold,
-                                          color: AppColors.darkNavy,
+                                          color: AppColors.textPrimaryOf(context),
                                         ),
                                       ),
                                     ),
@@ -206,9 +205,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 const SizedBox(height: 8),
                                 Text(
                                   a.message,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13,
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.textSecondaryOf(context),
                                     height: 1.4,
                                   ),
                                 ),

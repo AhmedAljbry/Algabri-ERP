@@ -107,7 +107,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Brand & title
-      expect(find.text('أبو علي للمحاسبة'), findsOneWidget);
+      expect(find.text('الجبري للمحاسبة وإدارة الأعمال'), findsOneWidget);
       expect(find.text('أدخل رمز PIN لإلغاء قفل النظام'), findsOneWidget);
 
       // All digits 0-9 present on keypad

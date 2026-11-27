@@ -190,7 +190,6 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('حركة الحساب والعمليات',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -243,9 +242,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         children: [
@@ -285,9 +284,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         children: [
@@ -311,9 +310,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('من تاريخ',
+                      Text('من تاريخ',
                           style: TextStyle(
-                              fontSize: 11, color: AppColors.textSecondary)),
+                              fontSize: 11, color: AppColors.textSecondaryOf(context))),
                       const SizedBox(height: 4),
                       Row(
                         children: [
@@ -329,7 +328,7 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                   ),
                 ),
               ),
-              Container(height: 30, width: 1, color: AppColors.border),
+              Container(height: 30, width: 1, color: AppColors.borderOf(context)),
               const SizedBox(width: 12),
               Expanded(
                 child: InkWell(
@@ -349,9 +348,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('إلى تاريخ',
+                      Text('إلى تاريخ',
                           style: TextStyle(
-                              fontSize: 11, color: AppColors.textSecondary)),
+                              fontSize: 11, color: AppColors.textSecondaryOf(context))),
                       const SizedBox(height: 4),
                       Row(
                         children: [
@@ -372,9 +371,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
           const Divider(height: 16),
           Row(
             children: [
-              const Text('نوع السند:',
+              Text('نوع السند:',
                   style:
-                      TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                      TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context))),
               const SizedBox(width: 12),
               Expanded(
                 child: DropdownButtonHideUnderline(
@@ -421,9 +420,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -456,9 +455,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('إجمالي المدين',
+                    Text('إجمالي المدين',
                         style: TextStyle(
-                            fontSize: 11, color: AppColors.textSecondary)),
+                            fontSize: 11, color: AppColors.textSecondaryOf(context))),
                     const SizedBox(height: 4),
                     Text(
                       _formatMoney(debit),
@@ -475,9 +474,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('إجمالي الدائن',
+                    Text('إجمالي الدائن',
                         style: TextStyle(
-                            fontSize: 11, color: AppColors.textSecondary)),
+                            fontSize: 11, color: AppColors.textSecondaryOf(context))),
                     const SizedBox(height: 4),
                     Text(
                       _formatMoney(credit),
@@ -504,9 +503,9 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
       return Container(
         padding: const EdgeInsets.all(32),
         alignment: Alignment.center,
-        child: const Text(
+        child: Text(
           'لا توجد عمليات مسجلة تطابق الشروط المحددة',
-          style: TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColors.textSecondaryOf(context)),
         ),
       );
     }
@@ -535,7 +534,7 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
             margin: const EdgeInsets.only(bottom: 10),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.borderOf(context)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -552,16 +551,16 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                       ),
                       Text(
                         map['entry_date']?.toString() ?? '',
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.textSecondary),
+                        style: TextStyle(
+                            fontSize: 12, color: AppColors.textSecondaryOf(context)),
                       ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
                     '${map['entry_number']} • نوع السند: ${map['entry_type']}',
-                    style: const TextStyle(
-                        fontSize: 11, color: AppColors.textSecondary),
+                    style: TextStyle(
+                        fontSize: 11, color: AppColors.textSecondaryOf(context)),
                   ),
                   if (map['party_name_ar'] != null) ...[
                     const SizedBox(height: 2),
@@ -576,8 +575,8 @@ class _AccountActivityScreenState extends State<AccountActivityScreen> {
                     const SizedBox(height: 4),
                     Text(
                       map['description'].toString(),
-                      style: const TextStyle(
-                          fontSize: 12, color: AppColors.textPrimary),
+                      style: TextStyle(
+                          fontSize: 12, color: AppColors.textPrimaryOf(context)),
                     ),
                   ],
                   const Divider(height: 16),

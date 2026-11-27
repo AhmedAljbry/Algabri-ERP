@@ -52,7 +52,7 @@ class _AccountantProfileScreenState extends State<AccountantProfileScreen> {
     try {
       _nameController.text = await _settingsRepo
               .getAppSetting('accountant_name', organizationId: orgId) ??
-          'أبو علي';
+          'الجبري';
       _titleController.text = await _settingsRepo
               .getAppSetting('accountant_title', organizationId: orgId) ??
           'المحاسب المعتمد';
@@ -126,14 +126,13 @@ class _AccountantProfileScreenState extends State<AccountantProfileScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text(
+          title: Text(
             'الملف المهني للمحاسب',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           actions: [
@@ -164,9 +163,9 @@ class _AccountantProfileScreenState extends State<AccountantProfileScreen> {
                       Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: Row(
@@ -189,10 +188,10 @@ class _AccountantProfileScreenState extends State<AccountantProfileScreen> {
                                     _nameController.text.isNotEmpty
                                         ? _nameController.text
                                         : 'المحاسب المسؤول',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.darkNavy,
+                                      color: AppColors.textPrimaryOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -200,9 +199,9 @@ class _AccountantProfileScreenState extends State<AccountantProfileScreen> {
                                     _titleController.text.isNotEmpty
                                         ? _titleController.text
                                         : 'محاسب عام معتمد',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 13,
-                                      color: AppColors.textSecondary,
+                                      color: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 6),
@@ -234,20 +233,20 @@ class _AccountantProfileScreenState extends State<AccountantProfileScreen> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'البيانات المهنية والتواصل',
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                             const SizedBox(height: 16),

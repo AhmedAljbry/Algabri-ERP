@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Geometric letter A -->
+    <path
+        android:pathData="M30,78 L54,28 L78,78"
+        android:strokeWidth="9.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Financial growth motif -->
+    <path
+        android:pathData="M36,63 L52,55 L65,60 L80,40"
+        android:strokeWidth="8.5"
+        android:strokeColor="#10B981"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Apex accent dot -->
+    <path
+        android:pathData="M80,35 A5,5 0 1,1 79.9,35 Z"
+        android:fillColor="#60A5FA" />
+</vector>

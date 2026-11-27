@@ -219,12 +219,12 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'سيقوم النظام بتصفير كافة حسابات الإيرادات والمصروفات، '
                     'وترحيل صافي الربح أو الخسارة إلى حساب الأرباح المحتجزة، وقفل جميع الفترات.',
                     style: TextStyle(
                         fontSize: 13,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                         height: 1.4),
                   ),
                   const SizedBox(height: 16),
@@ -325,10 +325,10 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'سيتم إلغاء قيد الإقفال السنوي وإعادة فتح الفترات المالية لتسجيل القيود.',
                   style:
-                      TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                      TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context)),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -403,7 +403,6 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('السنوات والفترات المالية',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -438,14 +437,14 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.calendar_month_rounded,
-                              size: 48, color: AppColors.textSecondary),
+                          Icon(Icons.calendar_month_rounded,
+                              size: 48, color: AppColors.textSecondaryOf(context)),
                           const SizedBox(height: 12),
-                          const Text(
+                          Text(
                             'لا توجد سنوات مالية مسجلة بعد.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                fontSize: 14, color: AppColors.textSecondary),
+                                fontSize: 14, color: AppColors.textSecondaryOf(context)),
                           ),
                           const SizedBox(height: 16),
                           ElevatedButton.icon(
@@ -476,9 +475,9 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 16),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                             boxShadow: AppTheme.cardShadow,
                           ),
                           child: Theme(
@@ -512,13 +511,13 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
                               ),
                               subtitle: Text(
                                 'من ${fy['start_date']} إلى ${fy['end_date']} • ${isClosed ? "سنة مقفلة" : "سنة نشطة"}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.textSecondary),
+                                    color: AppColors.textSecondaryOf(context)),
                               ),
                               children: [
-                                const Divider(
-                                    height: 1, color: AppColors.border),
+                                Divider(
+                                    height: 1, color: AppColors.borderOf(context)),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16, vertical: 8),
@@ -528,10 +527,10 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
                                     children: [
                                       Text(
                                         'الفترات الشهرية (${periods.length})',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 12.5,
                                             fontWeight: FontWeight.bold,
-                                            color: AppColors.darkNavy),
+                                            color: AppColors.textPrimaryOf(context)),
                                       ),
                                       if (!isClosed)
                                         OutlinedButton.icon(
@@ -595,9 +594,9 @@ class _FiscalPeriodsScreenState extends State<FiscalPeriodsScreen> {
                                     ),
                                     subtitle: Text(
                                       '${p['start_date']} إلى ${p['end_date']}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontSize: 11.5,
-                                          color: AppColors.textSecondary),
+                                          color: AppColors.textSecondaryOf(context)),
                                     ),
                                     trailing: Switch(
                                       value: isLocked,

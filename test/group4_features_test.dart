@@ -30,7 +30,12 @@ void main() {
       expect(find.text('فحص سلامة قاعدة البيانات والنسخ الاحتياطي'),
           findsOneWidget);
       expect(find.text('أسعار صرف العملات الأجنبية'), findsOneWidget);
-      expect(find.text('حول تطبيق أبو علي للمحاسبة'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('حول تطبيق الجبري للمحاسبة'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('حول تطبيق الجبري للمحاسبة'), findsOneWidget);
     });
   });
 }

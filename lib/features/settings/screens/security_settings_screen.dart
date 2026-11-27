@@ -63,10 +63,10 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
+                  Text(
                     'اختر رمز PIN مكوّن من 4 أرقام لحماية سجلاتك المالية عند فتح التطبيق.',
                     style:
-                        TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                        TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context)),
                   ),
                   const SizedBox(height: 16),
                   TextField(
@@ -169,10 +169,10 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'يرجى إدخال رمز PIN الحالي لإلغاء القفل وحماية البيانات.',
                   style:
-                      TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                      TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context)),
                 ),
                 const SizedBox(height: 16),
                 TextField(
@@ -223,9 +223,9 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
 
                   if (mounted) {
                     messenger.showSnackBar(
-                      const SnackBar(
+                      SnackBar(
                         content: Text('تم إلغاء رمز قفل التطبيق'),
-                        backgroundColor: AppColors.textSecondary,
+                        backgroundColor: AppColors.textSecondaryOf(context),
                       ),
                     );
                   }
@@ -245,14 +245,13 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text(
+          title: Text(
             'الأمان وقفل التطبيق',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
         ),
@@ -265,9 +264,9 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                   // PIN Status Card
                   Container(
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.surfaceOf(context),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                       boxShadow: AppTheme.cardShadow,
                     ),
                     child: Column(
@@ -293,20 +292,20 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                                   : const Color(0xFF2563EB),
                             ),
                           ),
-                          title: const Text(
+                          title: Text(
                             'رمز قفل التطبيق (PIN)',
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           subtitle: Text(
                             _isPinEnabled
                                 ? 'رمز PIN مفعل ومحمي بتشفير SHA-256 + Salt'
                                 : 'التطبيق غير مقفل برمز PIN',
-                            style: const TextStyle(
-                                fontSize: 12, color: AppColors.textSecondary),
+                            style: TextStyle(
+                                fontSize: 12, color: AppColors.textSecondaryOf(context)),
                           ),
                           trailing: Switch(
                             value: _isPinEnabled,
@@ -325,15 +324,15 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                           ListTile(
                             leading: const Icon(Icons.password_rounded,
                                 color: AppColors.primary),
-                            title: const Text(
+                            title: Text(
                               'تغيير رمز PIN الحالي',
                               style: TextStyle(
-                                  fontSize: 14, color: AppColors.darkNavy),
+                                  fontSize: 14, color: AppColors.textPrimaryOf(context)),
                             ),
-                            trailing: const Icon(
+                            trailing: Icon(
                                 Icons.arrow_forward_ios_rounded,
                                 size: 14,
-                                color: AppColors.textSecondary),
+                                color: AppColors.textSecondaryOf(context)),
                             onTap: _showSetPinDialog,
                           ),
                         ],
@@ -345,9 +344,9 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                   // Biometrics & Timeout Card
                   Container(
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.surfaceOf(context),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                       boxShadow: AppTheme.cardShadow,
                     ),
                     child: Column(
@@ -365,18 +364,18 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                             child: const Icon(Icons.fingerprint_rounded,
                                 color: Color(0xFFD97706)),
                           ),
-                          title: const Text(
+                          title: Text(
                             'بصمة الإصبع / المصادقة الحيوية',
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
-                          subtitle: const Text(
+                          subtitle: Text(
                             'السماح بفتح التطبيق سريعاً بواسطة بصمة الإصبع',
                             style: TextStyle(
-                                fontSize: 12, color: AppColors.textSecondary),
+                                fontSize: 12, color: AppColors.textSecondaryOf(context)),
                           ),
                           value: _isBiometricEnabled,
                           activeColor: AppColors.primary,
@@ -402,20 +401,20 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                             child: const Icon(Icons.timer_outlined,
                                 color: Color(0xFF7C3AED)),
                           ),
-                          title: const Text(
+                          title: Text(
                             'مهلة القفل التلقائي',
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           subtitle: Text(
                             _lockTimeoutMinutes == 0
                                 ? 'فور الخروج من التطبيق'
                                 : 'بعد $_lockTimeoutMinutes دقائق في الخلفية',
-                            style: const TextStyle(
-                                fontSize: 12, color: AppColors.textSecondary),
+                            style: TextStyle(
+                                fontSize: 12, color: AppColors.textSecondaryOf(context)),
                           ),
                           trailing: DropdownButton<int>(
                             value: _lockTimeoutMinutes,

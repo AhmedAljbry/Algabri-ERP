@@ -124,7 +124,7 @@ class PdfReportService {
             branding.documentFooter != null &&
             branding.documentFooter!.isNotEmpty)
         ? branding.documentFooter!
-        : 'نظام أبو علي المحاسبي — وثيقة رسمية معتمدة';
+        : 'نظام الجبري للمحاسبة وإدارة الأعمال — وثيقة رسمية معتمدة';
 
     doc.addPage(
       pw.MultiPage(
@@ -553,7 +553,7 @@ class PdfReportService {
             branding.documentFooter != null &&
             branding.documentFooter!.isNotEmpty)
         ? branding.documentFooter!
-        : "Abu-Ali Accounting System | Generated: ${DateTime.now().toIso8601String().substring(0, 19).replaceAll('T', ' ')}";
+        : "Algabri ERP | Generated: ${DateTime.now().toIso8601String().substring(0, 19).replaceAll('T', ' ')}";
 
     contentStream.write('BT\n/F2 8 Tf\n0.4 0.45 0.5 rg\n$margin 38 Td\n');
     contentStream.write('(${_sanitizePdfText(footerMsg)}) Tj\nET\n');
@@ -621,7 +621,7 @@ class PdfReportService {
             branding.documentFooter != null &&
             branding.documentFooter!.isNotEmpty)
         ? branding.documentFooter!
-        : 'نظام أبو علي المحاسبي — وثيقة رسمية معتمدة';
+        : 'نظام الجبري للمحاسبة وإدارة الأعمال — وثيقة رسمية معتمدة';
 
     buffer.write('''
 <!DOCTYPE html>

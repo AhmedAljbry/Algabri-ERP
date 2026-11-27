@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'core/theme/app_branding.dart';
+import 'core/theme/app_settings_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/screens/splash_screen.dart';
 import 'features/dashboard/screens/dashboard_screen.dart';
@@ -7,6 +9,7 @@ import 'features/settings/services/security_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AppSettingsController.instance.load();
 
   runApp(const MyApp(home: SplashScreen()));
 }
@@ -38,7 +41,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
       _pausedAt = DateTime.now();
     } else if (state == AppLifecycleState.resumed) {
       _checkLockRequirement();
@@ -75,30 +79,43 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'أبو علي',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      builder: (context, child) {
-        final content = Directionality(
-          textDirection: TextDirection.rtl,
-          child: child ?? const SizedBox.shrink(),
+    final settings = AppSettingsController.instance;
+
+    return AnimatedBuilder(
+      animation: settings,
+      builder: (context, _) {
+        return MaterialApp(
+          title: settings.isArabic
+              ? AppBranding.arabicProductName
+              : AppBranding.englishProductName,
+          debugShowCheckedModeBanner: false,
+          themeMode: settings.themeMode,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          locale: settings.locale,
+          builder: (context, child) {
+            final content = Directionality(
+              textDirection:
+                  settings.isArabic ? TextDirection.rtl : TextDirection.ltr,
+              child: child ?? const SizedBox.shrink(),
+            );
+
+            if (_isLocked) {
+              return AppLockScreen(
+                onUnlocked: () {
+                  setState(() {
+                    _isLocked = false;
+                    _pausedAt = null;
+                  });
+                },
+              );
+            }
+
+            return SafeArea(top: true, child: content);
+          },
+          home: widget.home ?? const DashboardScreen(),
         );
-
-        if (_isLocked) {
-          return AppLockScreen(
-            onUnlocked: () {
-              setState(() {
-                _isLocked = false;
-                _pausedAt = null;
-              });
-            },
-          );
-        }
-
-        return SafeArea(top: true, child: content);
       },
-      home: widget.home ?? const DashboardScreen(),
     );
   }
 }

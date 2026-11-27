@@ -158,7 +158,6 @@ class _OutstandingInvoicesReportScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title:
               Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -207,9 +206,9 @@ class _OutstandingInvoicesReportScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -267,9 +266,9 @@ class _OutstandingInvoicesReportScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -319,8 +318,8 @@ class _OutstandingInvoicesReportScreenState
       child: Column(
         children: [
           Text(label,
-              style: const TextStyle(
-                  fontSize: 11, color: AppColors.textSecondary)),
+              style: TextStyle(
+                  fontSize: 11, color: AppColors.textSecondaryOf(context))),
           const SizedBox(height: 4),
           Text(
             _formatMoney(amount),
@@ -343,7 +342,7 @@ class _OutstandingInvoicesReportScreenState
           widget.isReceivable
               ? 'لا توجد فواتير مبيعات آجلة غير مسددة حتى هذا التاريخ'
               : 'لا توجد فواتير مشتريات آجلة غير مسددة حتى هذا التاريخ',
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColors.textSecondaryOf(context)),
         ),
       );
     }
@@ -383,7 +382,7 @@ class _OutstandingInvoicesReportScreenState
             margin: const EdgeInsets.only(bottom: 10),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.borderOf(context)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -421,14 +420,14 @@ class _OutstandingInvoicesReportScreenState
                   const SizedBox(height: 6),
                   Text(
                     'الطرف: ${map['party_name']} (${map['party_code']})',
-                    style: const TextStyle(
-                        fontSize: 12, color: AppColors.textSecondary),
+                    style: TextStyle(
+                        fontSize: 12, color: AppColors.textSecondaryOf(context)),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'تاريخ الإصدار: ${map['issue_date']} • الاستحقاق: ${map['due_date']}',
-                    style: const TextStyle(
-                        fontSize: 11, color: AppColors.textSecondary),
+                    style: TextStyle(
+                        fontSize: 11, color: AppColors.textSecondaryOf(context)),
                   ),
                   const Divider(height: 16),
                   Row(
@@ -436,8 +435,8 @@ class _OutstandingInvoicesReportScreenState
                     children: [
                       Text(
                         'الإجمالي: ${_formatMoney(total)}',
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.textSecondary),
+                        style: TextStyle(
+                            fontSize: 12, color: AppColors.textSecondaryOf(context)),
                       ),
                       Text(
                         'المتبقي المستحق: ${_formatMoney(remaining)} ${widget.baseCurrencyCode}',

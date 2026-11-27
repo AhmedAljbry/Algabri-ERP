@@ -533,7 +533,6 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(
             _appBarTitle,
@@ -581,12 +580,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                                     ),
                                   ),
                                   const SizedBox(width: 8),
-                                  const Text(
+                                  Text(
                                     'بنود الفاتورة',
                                     style: TextStyle(
                                       fontSize: 15.5,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.darkNavy,
+                                      color: AppColors.textPrimaryOf(context),
                                     ),
                                   ),
                                 ],
@@ -630,10 +629,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
           const Icon(Icons.account_tree_outlined,
               color: AppColors.primary, size: 22),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Text(
               'شجرة الحسابات غير مهيأة لهذه المؤسسة. قم بتهيئتها لربط بنود الفاتورة بحسابات الإيراد والمصروف.',
-              style: TextStyle(fontSize: 12, color: AppColors.darkNavy),
+              style: TextStyle(fontSize: 12, color: AppColors.textPrimaryOf(context)),
             ),
           ),
           const SizedBox(width: 8),
@@ -657,9 +656,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -699,9 +698,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
           Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: AppColors.backgroundOf(context),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.borderOf(context)),
             ),
             child: Row(
               children: [
@@ -713,7 +712,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color:
-                            !_isCash ? AppColors.surface : Colors.transparent,
+                            !_isCash ? AppColors.surfaceOf(context) : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                         boxShadow: !_isCash ? AppTheme.cardShadow : null,
                       ),
@@ -725,7 +724,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             size: 16,
                             color: !_isCash
                                 ? AppColors.primary
-                                : AppColors.textSecondary,
+                                : AppColors.textSecondaryOf(context),
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -737,7 +736,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                                   : FontWeight.normal,
                               color: !_isCash
                                   ? AppColors.primary
-                                  : AppColors.textSecondary,
+                                  : AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -752,7 +751,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
-                        color: _isCash ? AppColors.surface : Colors.transparent,
+                        color: _isCash ? AppColors.surfaceOf(context) : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                         boxShadow: _isCash ? AppTheme.cardShadow : null,
                       ),
@@ -764,7 +763,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             size: 16,
                             color: _isCash
                                 ? AppColors.primary
-                                : AppColors.textSecondary,
+                                : AppColors.textSecondaryOf(context),
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -775,7 +774,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                                   _isCash ? FontWeight.bold : FontWeight.normal,
                               color: _isCash
                                   ? AppColors.primary
-                                  : AppColors.textSecondary,
+                                  : AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -816,10 +815,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             children: [
               Text(
                 _isSalesKind ? 'العميل *' : 'المورد *',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               TextButton.icon(
@@ -984,10 +983,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryLight : AppColors.background,
+          color: isSelected ? AppColors.primaryLight : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -997,7 +996,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             Icon(
               icon,
               size: 18,
-              color: isSelected ? AppColors.primary : AppColors.textSecondary,
+              color: isSelected ? AppColors.primary : AppColors.textSecondaryOf(context),
             ),
             const SizedBox(width: 6),
             Text(
@@ -1005,7 +1004,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                color: isSelected ? AppColors.primary : AppColors.textSecondaryOf(context),
               ),
             ),
           ],
@@ -1021,9 +1020,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1033,10 +1032,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             children: [
               Text(
                 'البند #${index + 1}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               IconButton(
@@ -1159,8 +1158,8 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             children: [
               Text(
                 'إجمالي البند (شامل الضريبة والخصم):',
-                style: const TextStyle(
-                    fontSize: 12, color: AppColors.textSecondary),
+                style: TextStyle(
+                    fontSize: 12, color: AppColors.textSecondaryOf(context)),
               ),
               Text(
                 '${(line.lineTotalMinor / 100.0).toStringAsFixed(2)} $_currencyCode',
@@ -1181,8 +1180,8 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: const Border(top: BorderSide(color: AppColors.border)),
+        color: AppColors.surfaceOf(context),
+        border: Border(top: BorderSide(color: AppColors.borderOf(context))),
         boxShadow: AppTheme.cardShadow,
       ),
       child: SafeArea(
@@ -1192,10 +1191,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'المجموع قبل الضريبة والخصم:',
                   style:
-                      TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                 ),
                 Text(
                   '${(_subtotalGrossMinor / 100.0).toStringAsFixed(2)} $_currencyCode',
@@ -1209,10 +1208,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'إجمالي الخصم:',
                     style:
-                        TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                   ),
                   Text(
                     '-${(_totalDiscountMinor / 100.0).toStringAsFixed(2)} $_currencyCode',
@@ -1229,10 +1228,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'إجمالي الضريبة:',
                     style:
-                        TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                   ),
                   Text(
                     '+${(_totalTaxMinor / 100.0).toStringAsFixed(2)} $_currencyCode',
@@ -1248,12 +1247,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'إجمالي الفاتورة الصافي:',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy,
+                    color: AppColors.textPrimaryOf(context),
                   ),
                 ),
                 Text(

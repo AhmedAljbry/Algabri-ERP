@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/app_branding.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/algabri_logo.dart';
+import '../../../core/widgets/app_card.dart';
 
 /// Screen presenting system details, architecture guarantees, and version information.
 class AboutScreen extends StatelessWidget {
@@ -8,75 +11,46 @@ class AboutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: const Text('حول التطبيق والنظام',
-              style: TextStyle(fontWeight: FontWeight.bold)),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          AppBranding.isArabic(context)
+              ? 'حول الجبري للمحاسبة'
+              : 'About Algabri ERP',
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        body: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            // Branding Card
-            Center(
-              child: Column(
-                children: [
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: AppColors.darkNavy,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: AppTheme.cardShadow,
-                    ),
-                    child: const Icon(
-                      Icons.account_balance_rounded,
-                      color: Colors.white,
-                      size: 44,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  const Text(
-                    'أبو علي للمحاسبة المالية',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Abu-Ali Accounting Application • الإصدار 1.0 (قاعدة V3)',
-                    style: TextStyle(
-                        fontSize: 12.5, color: AppColors.textSecondary),
-                  ),
-                ],
-              ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        children: [
+          // Branding Card
+          Center(
+            child: Column(
+              children: [
+                const AlgabriBrandLockup(
+                  markSize: 80,
+                  darkBackground: false,
+                  showSlogan: true,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${AppBranding.productName(context)} • v${AppBranding.appVersion}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
             ),
-            const SizedBox(height: 24),
+          ),
+          const SizedBox(height: 24),
 
-            // Accounting Architecture Pillars
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-                boxShadow: AppTheme.cardShadow,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'المعايير الهندسية والمحاسبية للنظام',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
-                    ),
-                  ),
+          // Accounting Architecture Pillars
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'المعايير الهندسية والمحاسبية للنظام',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                   const SizedBox(height: 14),
                   _pillarRow(
                     Icons.security_rounded,
@@ -104,20 +78,14 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-            // Device Compatibility
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: const Row(
-                children: [
-                  Icon(Icons.phone_android_rounded,
-                      color: AppColors.primary, size: 28),
+          // Device Compatibility
+          AppCard(
+            child: Row(
+              children: [
+                Icon(Icons.phone_android_rounded,
+                    color: AppColors.royalBlue, size: 28),
                   SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -132,7 +100,7 @@ class AboutScreen extends StatelessWidget {
                         Text(
                           'متوافق مع Android 11 و 12 و 13 ومحرك SQLite 3.32.2 القياسي.',
                           style: TextStyle(
-                              fontSize: 12, color: AppColors.textSecondary),
+                              fontSize: 12, color: AppColors.textSecondaryOf(context)),
                         ),
                       ],
                     ),
@@ -140,40 +108,45 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-          ],
-        ),
+          const SizedBox(height: 24),
+        ],
       ),
     );
   }
 
   Widget _pillarRow(IconData icon, String title, String desc) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: AppColors.primary),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
+    return Builder(
+      builder: (context) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: AppColors.primaryActionOf(context)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                desc,
-                style: const TextStyle(
-                    fontSize: 12, color: AppColors.textSecondary, height: 1.3),
-              ),
-            ],
+                    color: AppColors.textPrimaryOf(context),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  desc,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondaryOf(context),
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

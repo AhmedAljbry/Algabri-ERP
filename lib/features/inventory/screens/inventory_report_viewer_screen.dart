@@ -347,7 +347,6 @@ class _InventoryReportViewerScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(widget.reportTitle),
           actions: [
@@ -367,7 +366,7 @@ class _InventoryReportViewerScreenState
             // Filter Header
             Container(
               padding: const EdgeInsets.all(12),
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               child: Row(
                 children: [
                   Expanded(
@@ -414,9 +413,9 @@ class _InventoryReportViewerScreenState
                             scrollDirection: Axis.horizontal,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                                 boxShadow: AppTheme.cardShadow,
                               ),
                               child: DataTable(
@@ -427,9 +426,9 @@ class _InventoryReportViewerScreenState
                                     .map((h) => DataColumn(
                                           label: Text(
                                             h,
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontWeight: FontWeight.bold,
-                                              color: AppColors.darkNavy,
+                                              color: AppColors.textPrimaryOf(context),
                                             ),
                                           ),
                                         ))

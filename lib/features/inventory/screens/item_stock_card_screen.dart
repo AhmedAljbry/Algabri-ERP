@@ -87,7 +87,6 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text('كارت الصنف: ${widget.item.nameAr}'),
           actions: [
@@ -104,9 +103,9 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: AppColors.surfaceOf(context),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: AppColors.borderOf(context)),
                 boxShadow: AppTheme.cardShadow,
               ),
               child: Column(
@@ -120,18 +119,18 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
                         children: [
                           Text(
                             widget.item.nameAr,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'كود الصنف: ${widget.item.itemCode} • الوحدة: ${widget.item.baseUnitSymbol ?? widget.item.baseUnitNameAr ?? ""}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -173,7 +172,7 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
                       _buildSummaryItem(
                         title: 'إجمالي قيمة المخزون',
                         value: (totalValue / 100.0).toStringAsFixed(2),
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ],
                   ),
@@ -241,9 +240,9 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
                               margin: const EdgeInsets.only(bottom: 10),
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,9 +260,9 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
                                       ),
                                       Text(
                                         m['movement_date'] as String,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 12,
-                                          color: AppColors.textSecondary,
+                                          color: AppColors.textSecondaryOf(context),
                                         ),
                                       ),
                                     ],
@@ -312,9 +311,9 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
                                     children: [
                                       Text(
                                         'تكلفة الوحدة: ${(cost / 100.0).toStringAsFixed(2)}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 12,
-                                          color: AppColors.textSecondary,
+                                          color: AppColors.textSecondaryOf(context),
                                         ),
                                       ),
                                       Text(
@@ -357,7 +356,7 @@ class _ItemStockCardScreenState extends State<ItemStockCardScreen> {
         const SizedBox(height: 2),
         Text(
           title,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
         ),
       ],
     );

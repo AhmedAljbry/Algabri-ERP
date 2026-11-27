@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/financial_colors.dart';
+import '../../../core/widgets/app_card.dart';
 
 /// Quick action shortcuts for frequent accounting workflows.
 class QuickActionsSection extends StatelessWidget {
@@ -22,113 +25,94 @@ class QuickActionsSection extends StatelessWidget {
               width: 4,
               height: 18,
               decoration: BoxDecoration(
-                color: AppColors.secondary,
+                color: AppColors.accentOf(context),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
             const SizedBox(width: 8),
-            const Text(
-              'إجراءات سريعة',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: AppColors.darkNavy,
-              ),
+            Text(
+              AppStrings.quickActions(context),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           ],
         ),
         const SizedBox(height: 12),
-        Container(
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
-            boxShadow: AppTheme.cardShadow,
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
+        AppCard(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
           child: Column(
             children: [
-              // Row 1
               Row(
                 children: [
                   Expanded(
                     child: _ActionItem(
-                      title: 'قيد يومية',
+                      title: AppStrings.t(context, 'قيد يومية', 'Journal'),
                       icon: Icons.post_add_rounded,
-                      iconColor: const Color(0xFF2563EB),
-                      bgColor: const Color(0xFFEFF6FF),
+                      iconColor: FinancialColors.information,
                       onTap: () => onActionTap('قيد يومية جديد'),
                     ),
                   ),
                   Expanded(
                     child: _ActionItem(
-                      title: 'فاتورة جديدة',
+                      title: AppStrings.t(context, 'فاتورة جديدة', 'New Sale'),
                       icon: Icons.point_of_sale_rounded,
-                      iconColor: const Color(0xFF0284C7),
-                      bgColor: const Color(0xFFF0F9FF),
+                      iconColor: AppColors.royalBlue,
                       onTap: () => onActionTap('فاتورة مبيعات'),
                     ),
                   ),
                   Expanded(
                     child: _ActionItem(
-                      title: 'تسجيل دفعة',
+                      title: AppStrings.t(context, 'تسجيل دفعة', 'Receipt'),
                       icon: Icons.payments_rounded,
-                      iconColor: const Color(0xFF059669),
-                      bgColor: const Color(0xFFECFDF5),
+                      iconColor: FinancialColors.success,
                       onTap: () => onActionTap('تسجيل دفعة'),
                     ),
                   ),
                   Expanded(
                     child: _ActionItem(
-                      title: 'إضافة حساب',
+                      title: AppStrings.t(context, 'إضافة حساب', 'Add Account'),
                       icon: Icons.account_tree_rounded,
                       iconColor: const Color(0xFF7C3AED),
-                      bgColor: const Color(0xFFF5F3FF),
                       onTap: () => onActionTap('إضافة حساب'),
                     ),
                   ),
                 ],
               ),
               const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: Divider(height: 1, color: AppColors.border),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Divider(height: 1),
               ),
-              // Row 2
               Row(
                 children: [
                   Expanded(
                     child: _ActionItem(
-                      title: 'فاتورة مشتريات',
+                      title:
+                          AppStrings.t(context, 'فاتورة مشتريات', 'Purchase'),
                       icon: Icons.shopping_cart_checkout_rounded,
-                      iconColor: const Color(0xFFEA580C),
-                      bgColor: const Color(0xFFFFF7ED),
+                      iconColor: FinancialColors.pending,
                       onTap: () => onActionTap('فاتورة مشتريات'),
                     ),
                   ),
                   Expanded(
                     child: _ActionItem(
-                      title: 'سند صرف',
+                      title: AppStrings.t(context, 'سند صرف', 'Payment'),
                       icon: Icons.call_made_rounded,
-                      iconColor: const Color(0xFFDC2626),
-                      bgColor: const Color(0xFFFEF2F2),
+                      iconColor: FinancialColors.expense,
                       onTap: () => onActionTap('سند صرف'),
                     ),
                   ),
                   Expanded(
                     child: _ActionItem(
-                      title: 'تحويل نقدي',
+                      title: AppStrings.t(context, 'تحويل نقدي', 'Transfer'),
                       icon: Icons.swap_horiz_rounded,
                       iconColor: const Color(0xFF0891B2),
-                      bgColor: const Color(0xFFECFEFF),
                       onTap: () => onActionTap('تحويل نقدي'),
                     ),
                   ),
                   Expanded(
                     child: _ActionItem(
-                      title: 'أرصدة افتتاحية',
+                      title: AppStrings.t(context, 'أرصدة افتتاحية', 'Opening'),
                       icon: Icons.account_balance_wallet_rounded,
-                      iconColor: const Color(0xFFD97706),
-                      bgColor: const Color(0xFFFFFBEB),
+                      iconColor: FinancialColors.warning,
                       onTap: () => onActionTap('أرصدة افتتاحية'),
                     ),
                   ),
@@ -146,22 +130,23 @@ class _ActionItem extends StatelessWidget {
   final String title;
   final IconData icon;
   final Color iconColor;
-  final Color bgColor;
   final VoidCallback onTap;
 
   const _ActionItem({
     required this.title,
     required this.icon,
     required this.iconColor,
-    required this.bgColor,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final fg = FinancialColors.foreground(context, iconColor);
+    final bg = FinancialColors.tint(context, iconColor);
+
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: AppRadius.mdAll,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
         child: Column(
@@ -171,29 +156,24 @@ class _ActionItem extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: bgColor,
-                borderRadius: BorderRadius.circular(12),
+                color: bg,
+                borderRadius: AppRadius.mdAll,
                 border: Border.all(
-                  color: iconColor.withValues(alpha: 0.15),
+                  color: fg.withValues(alpha: 0.2),
                   width: 1,
                 ),
               ),
-              child: Icon(
-                icon,
-                color: iconColor,
-                size: 22,
-              ),
+              child: Icon(icon, color: fg, size: 22),
             ),
             const SizedBox(height: 6),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppColors.textPrimaryOf(context),
+                      fontWeight: FontWeight.w600,
+                    ),
                 textAlign: TextAlign.center,
                 maxLines: 1,
               ),

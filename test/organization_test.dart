@@ -87,7 +87,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Ensure initially on Dashboard
-      expect(find.text('أبو علي'), findsWidgets);
+      expect(find.text('الجبري'), findsWidgets);
       expect(find.text('إجراءات سريعة'), findsOneWidget);
 
       // Tap on 'المؤسسات' navigation item

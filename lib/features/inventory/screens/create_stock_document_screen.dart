@@ -313,7 +313,6 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(_getTitle()),
           actions: [
@@ -325,7 +324,7 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
         ),
         bottomNavigationBar: Container(
           padding: const EdgeInsets.all(16),
-          color: AppColors.surface,
+          color: AppColors.surfaceOf(context),
           child: Row(
             children: [
               Expanded(
@@ -333,8 +332,8 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('الإجمالي التقديري:',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    Text('الإجمالي التقديري:',
+                        style: TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context))),
                     Text(
                       (_calculateTotalCost() / 100.0).toStringAsFixed(2),
                       style: const TextStyle(
@@ -386,12 +385,12 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             'بنود ومواد السند المخزني',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           TextButton.icon(
@@ -422,9 +421,9 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -592,9 +591,9 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

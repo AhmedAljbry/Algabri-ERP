@@ -15,7 +15,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // 1. Check Tab 0
-    expect(find.text('أبو علي'), findsOneWidget);
+    expect(find.text('الجبري'), findsOneWidget);
 
     // 2. Tap Tab 1: Organizations
     final orgTab = find.text('المؤسسات');
@@ -50,7 +50,7 @@ void main() {
     expect(homeTab, findsOneWidget);
     await tester.tap(homeTab);
     await tester.pumpAndSettle();
-    expect(find.text('أبو علي'), findsOneWidget);
+    expect(find.text('الجبري'), findsOneWidget);
   });
 
   testWidgets(
@@ -82,14 +82,19 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    // Tap 'حول تطبيق أبو علي للمحاسبة' to push AboutScreen
-    final aboutTile = find.text('حول تطبيق أبو علي للمحاسبة');
+    // Scroll to and tap 'حول تطبيق الجبري للمحاسبة' to push AboutScreen
+    final aboutTile = find.text('حول تطبيق الجبري للمحاسبة');
+    await tester.scrollUntilVisible(
+      aboutTile,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(aboutTile, findsOneWidget);
     await tester.tap(aboutTile);
     await tester.pumpAndSettle();
 
     // Verify About screen is pushed without hero collision crash
-    expect(find.text('حول التطبيق والنظام'), findsOneWidget);
+    expect(find.text('حول الجبري للمحاسبة'), findsOneWidget);
 
     // Pop back to settings
     final backBtn = find.byType(BackButton);

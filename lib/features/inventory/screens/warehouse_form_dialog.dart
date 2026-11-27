@@ -132,15 +132,15 @@ class _WarehouseFormDialogState extends State<WarehouseFormDialog> {
                     children: [
                       Text(
                         isEditing ? 'تعديل مستودع' : 'إضافة مستودع جديد',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.close, color: AppColors.textSecondary),
+                        icon: Icon(Icons.close, color: AppColors.textSecondaryOf(context)),
                       ),
                     ],
                   ),

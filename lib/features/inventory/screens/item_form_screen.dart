@@ -356,7 +356,6 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(isEditing ? 'تعديل الصنف' : 'إضافة صنف / مادة جديدة'),
           actions: [
@@ -580,12 +579,12 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             'وحدات التحويل الإضافية (كرتون، طرد، درزن...):',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           TextButton.icon(
@@ -601,11 +600,11 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                           decoration: BoxDecoration(
                             color: const Color(0xFFF8FAFC),
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                           ),
-                          child: const Text(
+                          child: Text(
                             'يتم التعامل بالوحدة الأساسية فقط. يمكنك إضافة وحدات كبرى مثل كرتون = 12 حبة.',
-                            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
                           ),
                         )
                       else
@@ -614,9 +613,9 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 8),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                               ),
                               child: Row(
                                 mainAxisAlignment:
@@ -718,10 +717,10 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkNavy,
+            color: AppColors.textPrimaryOf(context),
           ),
         ),
       ],

@@ -180,7 +180,6 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           leading: widget.onBackToDashboard != null
               ? IconButton(
@@ -191,20 +190,20 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'أسعار صرف العملات',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               if (_activeOrg != null)
                 Text(
                   '${_activeOrg!.name} • الأساس: ${_activeOrg!.baseCurrencyCode}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                 ),
             ],
@@ -254,20 +253,20 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text(
+                        Text(
                           'سجل أسعار الصرف المسجلة',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                         const Spacer(),
                         Text(
                           '${_rates.length} تسعيرة',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       ],
@@ -279,16 +278,16 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                       Container(
                         padding: const EdgeInsets.all(28),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
-                        child: const Column(
+                        child: Column(
                           children: [
                             Icon(
                               Icons.currency_exchange_rounded,
                               size: 40,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                             SizedBox(height: 10),
                             Text(
@@ -296,7 +295,7 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                             SizedBox(height: 4),
@@ -305,7 +304,7 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 12.5,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -317,9 +316,9 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                             boxShadow: AppTheme.cardShadow,
                           ),
                           child: Row(
@@ -346,17 +345,17 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                                       children: [
                                         Text(
                                           '1 ${rate.fromCurrencyCode}',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 14.5,
                                             fontWeight: FontWeight.bold,
-                                            color: AppColors.darkNavy,
+                                            color: AppColors.textPrimaryOf(context),
                                           ),
                                         ),
                                         const SizedBox(width: 6),
-                                        const Icon(
+                                        Icon(
                                           Icons.arrow_forward_rounded,
                                           size: 14,
-                                          color: AppColors.textSecondary,
+                                          color: AppColors.textSecondaryOf(context),
                                         ),
                                         const SizedBox(width: 6),
                                         Text(
@@ -372,9 +371,9 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                                     const SizedBox(height: 3),
                                     Text(
                                       'تاريخ التطبيق: ${rate.rateDate}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11.5,
-                                        color: AppColors.textSecondary,
+                                        color: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                   ],
@@ -404,15 +403,15 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(Icons.calculate_outlined,
                   color: AppColors.primary, size: 20),
@@ -422,7 +421,7 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
             ],
@@ -469,10 +468,10 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                   },
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6),
                 child: Icon(Icons.arrow_forward_rounded,
-                    size: 16, color: AppColors.textSecondary),
+                    size: 16, color: AppColors.textSecondaryOf(context)),
               ),
               // To currency
               Expanded(
@@ -503,9 +502,9 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: AppColors.backgroundOf(context),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.borderOf(context)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -519,15 +518,15 @@ class _ExchangeRatesScreenState extends State<ExchangeRatesScreen> {
                     fontWeight: FontWeight.bold,
                     color: _calcAppliedRate > 0
                         ? AppColors.primary
-                        : AppColors.textSecondary,
+                        : AppColors.textSecondaryOf(context),
                   ),
                 ),
                 if (_calcAppliedRate > 0)
                   Text(
                     'السعر: ${_calcAppliedRate.toStringAsFixed(2)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: AppColors.textSecondary,
+                      color: AppColors.textSecondaryOf(context),
                     ),
                   ),
               ],

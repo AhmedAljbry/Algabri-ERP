@@ -6,7 +6,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
-        android:label="أبو علي"
+        android:label="الجبري"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -133,7 +133,6 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('ميزان المراجعة',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -181,10 +180,10 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                         const SizedBox(width: 8),
                         Text(
                           'أرصدة ومجاميع الحسابات (${(_data?['accounts'] as List?)?.length ?? 0})',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                       ],
@@ -195,15 +194,15 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                       Container(
                         padding: const EdgeInsets.all(28),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'لا توجد حركات محاسبية مرحّلة حتى هذا التاريخ',
                             style: TextStyle(
-                                fontSize: 13.5, color: AppColors.textSecondary),
+                                fontSize: 13.5, color: AppColors.textSecondaryOf(context)),
                           ),
                         ),
                       )
@@ -219,9 +218,9 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                           ),
                           child: Row(
                             children: [
@@ -231,18 +230,18 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                                   children: [
                                     Text(
                                       acc['account_name_ar'] as String,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
-                                        color: AppColors.darkNavy,
+                                        color: AppColors.textPrimaryOf(context),
                                       ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       '${acc['account_code']} • مجاميع: مدين ${_formatMoney(acc['total_debit'])} / دائن ${_formatMoney(acc['total_credit'])}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11.5,
-                                        color: AppColors.textSecondary,
+                                        color: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                   ],
@@ -264,9 +263,9 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                                   ),
                                   Text(
                                     hasNetDebit ? 'رصيد مدين' : 'رصيد دائن',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 11,
-                                        color: AppColors.textSecondary),
+                                        color: AppColors.textSecondaryOf(context)),
                                   ),
                                 ],
                               ),
@@ -285,14 +284,14 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(Icons.calendar_today_rounded,
                   size: 18, color: AppColors.primary),
@@ -302,7 +301,7 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
             ],
@@ -354,7 +353,7 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isBalanced
@@ -406,7 +405,7 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: AppColors.backgroundOf(context),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -414,15 +413,15 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('مجموع المدين (الحركات):',
+                    Text('مجموع المدين (الحركات):',
                         style: TextStyle(
-                            fontSize: 12.5, color: AppColors.textSecondary)),
+                            fontSize: 12.5, color: AppColors.textSecondaryOf(context))),
                     Text(
                       '${_formatMoney(totalDebit)} ${widget.baseCurrencyCode}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy),
+                          color: AppColors.textPrimaryOf(context)),
                     ),
                   ],
                 ),
@@ -430,15 +429,15 @@ class _TrialBalanceScreenState extends State<TrialBalanceScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('مجموع الدائن (الحركات):',
+                    Text('مجموع الدائن (الحركات):',
                         style: TextStyle(
-                            fontSize: 12.5, color: AppColors.textSecondary)),
+                            fontSize: 12.5, color: AppColors.textSecondaryOf(context))),
                     Text(
                       '${_formatMoney(totalCredit)} ${widget.baseCurrencyCode}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy),
+                          color: AppColors.textPrimaryOf(context)),
                     ),
                   ],
                 ),

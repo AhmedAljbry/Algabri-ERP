@@ -17,7 +17,6 @@ class InventoryReportsHubScreen extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('تقارير المخزون والمستودعات'),
         ),
@@ -142,7 +141,8 @@ class InventoryReportsHubScreen extends StatelessWidget {
     required String subtitle,
     required IconData icon,
   }) {
-    return Row(
+    return Builder(
+      builder: (context) => Row(
       children: [
         Container(
           width: 36,
@@ -160,23 +160,24 @@ class InventoryReportsHubScreen extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               Text(
                 subtitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryOf(context),
                 ),
               ),
             ],
           ),
         ),
       ],
+      ),
     );
   }
 
@@ -191,9 +192,9 @@ class InventoryReportsHubScreen extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: ListTile(
@@ -222,22 +223,22 @@ class InventoryReportsHubScreen extends StatelessWidget {
         ),
         title: Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 14.5,
-            color: AppColors.darkNavy,
+            color: AppColors.textPrimaryOf(context),
           ),
         ),
         subtitle: Text(
           desc,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
-            color: AppColors.textSecondary,
+            color: AppColors.textSecondaryOf(context),
           ),
         ),
-        trailing: const Icon(
+        trailing: Icon(
           Icons.chevron_left_rounded,
-          color: AppColors.textSecondary,
+          color: AppColors.textSecondaryOf(context),
         ),
       ),
     );

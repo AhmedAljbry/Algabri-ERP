@@ -436,7 +436,6 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(
             isEditing
@@ -479,9 +478,9 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -517,10 +516,10 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
             children: [
               Text(
                 isReceipt ? 'المستلم منه (العميل) *' : 'المدفوع له (المورد) *',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               TextButton.icon(
@@ -755,10 +754,10 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
         decoration: BoxDecoration(
           color: isSelected
               ? activeColor.withValues(alpha: 0.1)
-              : AppColors.background,
+              : AppColors.backgroundOf(context),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? activeColor : AppColors.border,
+            color: isSelected ? activeColor : AppColors.borderOf(context),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -768,7 +767,7 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
             Icon(
               icon,
               size: 18,
-              color: isSelected ? activeColor : AppColors.textSecondary,
+              color: isSelected ? activeColor : AppColors.textSecondaryOf(context),
             ),
             const SizedBox(width: 6),
             Text(
@@ -776,7 +775,7 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? activeColor : AppColors.textSecondary,
+                color: isSelected ? activeColor : AppColors.textSecondaryOf(context),
               ),
             ),
           ],
@@ -789,9 +788,9 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -811,12 +810,12 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Text(
+                  Text(
                     'تخصيص السداد للفواتير المستحقة',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
+                      color: AppColors.textPrimaryOf(context),
                     ),
                   ),
                 ],
@@ -845,20 +844,20 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               alignment: Alignment.center,
-              child: const Text(
+              child: Text(
                 'اختر الطرف أعلاه لعرض الفواتير المستحقة وتخصيص السداد لها',
                 style:
-                    TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                    TextStyle(fontSize: 12.5, color: AppColors.textSecondaryOf(context)),
               ),
             )
           else if (_allocations.isEmpty)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: AppColors.backgroundOf(context),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(Icons.check_circle_outline_rounded,
                       color: AppColors.success, size: 22),
@@ -869,7 +868,7 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
                       style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.darkNavy),
+                          color: AppColors.textPrimaryOf(context)),
                     ),
                   ),
                 ],
@@ -882,9 +881,9 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.background,
+                  color: AppColors.backgroundOf(context),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: AppColors.borderOf(context)),
                 ),
                 child: Row(
                   children: [
@@ -904,9 +903,9 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
                           const SizedBox(height: 2),
                           Text(
                             'المتبقي: ${(a.remainingAmount / 100.0).toStringAsFixed(2)} $_currencyCode',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ],
@@ -955,8 +954,8 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: const Border(top: BorderSide(color: AppColors.border)),
+        color: AppColors.surfaceOf(context),
+        border: Border(top: BorderSide(color: AppColors.borderOf(context))),
         boxShadow: AppTheme.cardShadow,
       ),
       child: SafeArea(
@@ -966,10 +965,10 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'المخصص للفواتير:',
                   style:
-                      TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                      TextStyle(fontSize: 12.5, color: AppColors.textSecondaryOf(context)),
                 ),
                 Text(
                   '${(allocatedMinor / 100.0).toStringAsFixed(2)} $_currencyCode',
@@ -1003,10 +1002,10 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
               children: [
                 Text(
                   isReceipt ? 'إجمالي المقبوض:' : 'إجمالي المصروف:',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy,
+                    color: AppColors.textPrimaryOf(context),
                   ),
                 ),
                 Text(

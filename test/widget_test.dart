@@ -10,19 +10,19 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify Header
-    expect(find.text('أبو علي'), findsWidgets);
+    expect(find.text('الجبري'), findsWidgets);
     expect(find.text('مرحباً بك'), findsOneWidget);
-    expect(find.text('إدارة حساباتك بكل سهولة'), findsOneWidget);
+    expect(find.text('الجبري للمحاسبة وإدارة الأعمال'), findsOneWidget);
 
     // Verify Organization selector
     expect(find.text('إدارة'), findsOneWidget);
 
     // Verify Financial Summary
-    expect(find.text('المؤشرات المالية'), findsOneWidget);
+    expect(find.text('الملخص المالي'), findsOneWidget);
     expect(find.text('إجمالي الأصول'), findsOneWidget);
     expect(find.text('إجمالي الالتزامات'), findsOneWidget);
-    expect(find.text('الإيرادات'), findsOneWidget);
-    expect(find.text('المصروفات'), findsOneWidget);
+    expect(find.text('إجمالي الإيرادات'), findsOneWidget);
+    expect(find.text('إجمالي المصروفات'), findsOneWidget);
 
     // Verify Quick Actions
     expect(find.text('إجراءات سريعة'), findsOneWidget);

@@ -40,9 +40,9 @@ class PaymentCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Material(
@@ -87,19 +87,19 @@ class PaymentCard extends StatelessWidget {
                           children: [
                             Text(
                               payment.paymentNumber,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                                 fontFamily: 'monospace',
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               '${payment.typeLabel} • ${payment.paymentDate}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -131,30 +131,30 @@ class PaymentCard extends StatelessWidget {
                 // Party & Cash Account
                 Row(
                   children: [
-                    const Icon(Icons.person_outline_rounded,
-                        size: 16, color: AppColors.textSecondary),
+                    Icon(Icons.person_outline_rounded,
+                        size: 16, color: AppColors.textSecondaryOf(context)),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         payment.partyNameAr ?? 'الطرف المحاسبي',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     Row(
                       children: [
-                        const Icon(Icons.account_balance_wallet_outlined,
-                            size: 15, color: AppColors.textSecondary),
+                        Icon(Icons.account_balance_wallet_outlined,
+                            size: 15, color: AppColors.textSecondaryOf(context)),
                         const SizedBox(width: 4),
                         Text(
                           payment.cashBankAccountNameAr ?? payment.methodLabel,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       ],
@@ -162,7 +162,7 @@ class PaymentCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.borderOf(context)),
                 const SizedBox(height: 10),
 
                 // Amount row
@@ -171,9 +171,9 @@ class PaymentCard extends StatelessWidget {
                   children: [
                     Text(
                       'طريقة الدفع: ${payment.methodLabel}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                       ),
                     ),
                     Row(
@@ -191,9 +191,9 @@ class PaymentCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           payment.currencyCode,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       ],

@@ -22,7 +22,7 @@ class AccountCard extends StatelessWidget {
     required this.onDelete,
   });
 
-  Color get _typeColor {
+  Color _typeColor(BuildContext context) {
     switch (account.accountType) {
       case 'ASSET':
         return AppColors.primary;
@@ -35,11 +35,11 @@ class AccountCard extends StatelessWidget {
       case 'EXPENSE':
         return AppColors.danger;
       default:
-        return AppColors.textSecondary;
+        return AppColors.textSecondaryOf(context);
     }
   }
 
-  Color get _typeBgColor {
+  Color _typeBgColor(BuildContext context) {
     switch (account.accountType) {
       case 'ASSET':
         return AppColors.primaryLight;
@@ -52,7 +52,7 @@ class AccountCard extends StatelessWidget {
       case 'EXPENSE':
         return AppColors.dangerLight;
       default:
-        return AppColors.background;
+        return AppColors.backgroundOf(context);
     }
   }
 
@@ -71,12 +71,12 @@ class AccountCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppColors.surfaceOf(context),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: account.isActive
-                  ? AppColors.border
-                  : AppColors.border.withValues(alpha: 0.5),
+                  ? AppColors.borderOf(context)
+                  : AppColors.borderOf(context).withValues(alpha: 0.5),
             ),
             boxShadow: AppTheme.cardShadow,
           ),
@@ -87,7 +87,7 @@ class AccountCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
-                  color: _typeBgColor,
+                  color: _typeBgColor(context),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -95,7 +95,7 @@ class AccountCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: _typeColor,
+                    color: _typeColor(context),
                   ),
                 ),
               ),
@@ -117,7 +117,7 @@ class AccountCard extends StatelessWidget {
                                   ? FontWeight.bold
                                   : FontWeight.w600,
                               color: account.isActive
-                                  ? AppColors.darkNavy
+                                  ? AppColors.textPrimaryOf(context)
                                   : AppColors.textMuted,
                             ),
                             maxLines: 1,
@@ -143,11 +143,11 @@ class AccountCard extends StatelessWidget {
                               color: const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Text(
+                            child: Text(
                               'معطل',
                               style: TextStyle(
                                 fontSize: 10,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ),
@@ -159,9 +159,9 @@ class AccountCard extends StatelessWidget {
                       children: [
                         Text(
                           '${account.typeNameAr} • ${account.natureNameAr}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                         if (account.currencyCode != null) ...[
@@ -193,7 +193,7 @@ class AccountCard extends StatelessWidget {
                       color: isNegative
                           ? AppColors.danger
                           : (hasBalance
-                              ? AppColors.darkNavy
+                              ? AppColors.textPrimaryOf(context)
                               : AppColors.textMuted),
                     ),
                   ),
@@ -211,10 +211,10 @@ class AccountCard extends StatelessWidget {
 
               // Action button
               PopupMenuButton<String>(
-                icon: const Icon(
+                icon: Icon(
                   Icons.more_vert_rounded,
                   size: 18,
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryOf(context),
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
+import '../../../core/theme/app_branding.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/algabri_logo.dart';
 import '../services/security_service.dart';
 
 /// App Lock PIN Screen displaying numeric keypad and 4-digit code prompt.
@@ -80,30 +82,11 @@ class _AppLockScreenState extends State<AppLockScreen> {
             children: [
               const Spacer(),
               // App Logo / Title
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.4),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.lock_rounded,
-                  color: Colors.white,
-                  size: 38,
-                ),
-              ),
+              const AlgabriLogoMark(size: 72, darkBackground: true),
               const SizedBox(height: 16),
-              const Text(
-                'أبو علي للمحاسبة',
-                style: TextStyle(
+              Text(
+                AppBranding.productName(context),
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,

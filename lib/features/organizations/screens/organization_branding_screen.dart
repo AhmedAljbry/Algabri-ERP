@@ -224,7 +224,6 @@ class _OrganizationBrandingScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(
             'هوية ومستندات: ${widget.organization.name}',
@@ -260,7 +259,7 @@ class _OrganizationBrandingScreenState
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.borderOf(context)),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(16),
@@ -289,9 +288,9 @@ class _OrganizationBrandingScreenState
                                   width: 84,
                                   height: 84,
                                   decoration: BoxDecoration(
-                                    color: AppColors.background,
+                                    color: AppColors.backgroundOf(context),
                                     borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(color: AppColors.border),
+                                    border: Border.all(color: AppColors.borderOf(context)),
                                   ),
                                   child: _logoPath != null &&
                                           File(_logoPath!).existsSync()
@@ -335,9 +334,9 @@ class _OrganizationBrandingScreenState
                                       const SizedBox(height: 4),
                                       Text(
                                         _logoPath ?? 'المسار: غير محدد',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 11,
-                                            color: AppColors.textSecondary),
+                                            color: AppColors.textSecondaryOf(context)),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -396,7 +395,7 @@ class _OrganizationBrandingScreenState
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.borderOf(context)),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(16),
@@ -478,7 +477,7 @@ class _OrganizationBrandingScreenState
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.borderOf(context)),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(16),

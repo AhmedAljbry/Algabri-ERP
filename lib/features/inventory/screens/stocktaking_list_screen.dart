@@ -174,7 +174,6 @@ class _StocktakingListScreenState extends State<StocktakingListScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('الجرد الدوري والمطابقة الفعلية'),
           actions: [
@@ -206,9 +205,9 @@ class _StocktakingListScreenState extends State<StocktakingListScreen> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                           boxShadow: AppTheme.cardShadow,
                         ),
                         child: ListTile(
@@ -281,16 +280,16 @@ class _StocktakingListScreenState extends State<StocktakingListScreen> {
                               const SizedBox(height: 2),
                               Text(
                                 'الأصناف المجرودة: ${s.countedItems} من ${s.totalItems}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondaryOf(context),
                                 ),
                               ),
                             ],
                           ),
-                          trailing: const Icon(
+                          trailing: Icon(
                             Icons.chevron_left_rounded,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       );

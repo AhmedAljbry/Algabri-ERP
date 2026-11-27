@@ -115,7 +115,6 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
     final isNegative = _account.baseBalance < 0;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text('${_account.accountCode} - ${_account.accountNameAr}'),
         actions: [
@@ -144,9 +143,9 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                     // Balance & Nature Highlight Card
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       padding: const EdgeInsets.all(18),
@@ -158,11 +157,11 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
+                                  Text(
                                     'الرصيد المحاسبي الصافي',
                                     style: TextStyle(
                                       fontSize: 13,
-                                      color: AppColors.textSecondary,
+                                      color: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -173,7 +172,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                       fontWeight: FontWeight.bold,
                                       color: isNegative
                                           ? AppColors.danger
-                                          : AppColors.darkNavy,
+                                          : AppColors.textPrimaryOf(context),
                                     ),
                                   ),
                                 ],
@@ -196,7 +195,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                     fontWeight: FontWeight.bold,
                                     color: _account.isActive
                                         ? AppColors.success
-                                        : AppColors.textSecondary,
+                                        : AppColors.textSecondaryOf(context),
                                   ),
                                 ),
                               ),
@@ -221,7 +220,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                               _metricBox(
                                 'طبيعة الرصيد',
                                 _account.natureNameAr,
-                                AppColors.darkNavy,
+                                AppColors.textPrimaryOf(context),
                               ),
                             ],
                           ),
@@ -231,20 +230,20 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                     const SizedBox(height: 18),
 
                     // Specification Card
-                    const Text(
+                    Text(
                       'خصائص وتصنيف الحساب',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       padding: const EdgeInsets.all(16),
@@ -279,20 +278,20 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                     const SizedBox(height: 18),
 
                     // Actions Card
-                    const Text(
+                    Text(
                       'الإجراءات',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.surfaceOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         boxShadow: AppTheme.cardShadow,
                       ),
                       child: Column(
@@ -358,12 +357,12 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            const Text(
+                            Text(
                               'كشف حركات الحساب (سجل الأستاذ)',
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                           ],
@@ -391,16 +390,16 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                       Container(
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'لا توجد حركات أو قيود مرحّلة على هذا الحساب بعد',
                             style: TextStyle(
                               fontSize: 13,
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                             ),
                           ),
                         ),
@@ -419,9 +418,9 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: InkWell(
@@ -464,19 +463,19 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                     const SizedBox(width: 8),
                     Text(
                       entry.entryNumber,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                   ],
                 ),
                 Text(
                   entry.entryDate,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                   ),
                 ),
               ],
@@ -487,9 +486,9 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                 entry.partyNameAr != null
                     ? '${entry.partyNameAr!} • ${entry.narration}'
                     : entry.narration,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: AppColors.textPrimary,
+                  color: AppColors.textPrimaryOf(context),
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -525,10 +524,10 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                 ),
                 Text(
                   'الرصيد: ${entry.runningBalanceDouble.toStringAsFixed(2)} ر.ي',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy,
+                    color: AppColors.textPrimaryOf(context),
                   ),
                 ),
               ],
@@ -544,7 +543,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
       children: [
         Text(
           title,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
         ),
         const SizedBox(height: 3),
         Text(
@@ -565,17 +564,17 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
-            color: AppColors.textSecondary,
+            color: AppColors.textSecondaryOf(context),
           ),
         ),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13.5,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkNavy,
+            color: AppColors.textPrimaryOf(context),
           ),
         ),
       ],

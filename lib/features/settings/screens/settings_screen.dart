@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_settings_controller.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../auth/screens/login_screen.dart';
 import '../../auth/services/auth_service.dart';
 import '../../exchange_rates/screens/exchange_rates_screen.dart';
@@ -97,7 +99,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           leading: widget.onBackToDashboard != null
               ? IconButton(
@@ -105,12 +106,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onPressed: widget.onBackToDashboard,
                 )
               : null,
-          title: const Text(
+          title: Text(
             'الإعدادات والنظام',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           actions: [
@@ -136,30 +137,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   children: [
                     // 1. Active Organization Overview Card
-                    Container(
-                      padding: const EdgeInsets.only(
-                        left: 16,
-                        right: 16,
-                        top: 16,
-                        bottom: 96,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
-                        boxShadow: AppTheme.cardShadow,
-                      ),
+                    AppCard(
+                      padding: const EdgeInsets.all(16),
                       child: Row(
                         children: [
                           Container(
                             width: 48,
                             height: 48,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryLight,
+                              color: AppColors.primaryActionOf(context)
+                                  .withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(Icons.domain_rounded,
-                                color: AppColors.primary, size: 26),
+                            child: Icon(Icons.domain_rounded,
+                                color: AppColors.primaryActionOf(context),
+                                size: 26),
                           ),
                           const SizedBox(width: 14),
                           Expanded(
@@ -168,18 +160,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               children: [
                                 Text(
                                   _activeOrg?.name ?? 'المؤسسة النشطة',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 15.5,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.darkNavy,
+                                    color: AppColors.textPrimaryOf(context),
                                   ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   'العملة الأساسية: ${_activeOrg?.currencyLabel ?? "ريال يمني (YER)"}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.textSecondaryOf(context),
                                   ),
                                 ),
                               ],
@@ -204,6 +196,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ],
                       ),
                     ),
+                    const SizedBox(height: 20),
+
+                    // Section: Appearance & Language
+                    _buildSectionHeader(
+                      AppStrings.appearance(context),
+                      AppColors.primaryActionOf(context),
+                    ),
+                    const SizedBox(height: 10),
+                    _buildAppearanceCard(context),
                     const SizedBox(height: 20),
 
                     // Section: Accounting Operations
@@ -331,7 +332,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 10),
 
                     _buildSettingCard(
-                      title: 'حول تطبيق أبو علي للمحاسبة',
+                      title: 'حول تطبيق الجبري للمحاسبة',
                       subtitle:
                           'معايير النظام المحاسبي، الترخيص، والتوافق مع Android',
                       icon: Icons.info_outline_rounded,
@@ -514,6 +515,83 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Widget _buildAppearanceCard(BuildContext context) {
+    final controller = AppSettingsController.instance;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.palette_outlined,
+                  size: 18, color: AppColors.primaryActionOf(context)),
+              const SizedBox(width: 8),
+              Text(
+                AppStrings.themeMode(context),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SegmentedButton<ThemeMode>(
+            segments: [
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: const Icon(Icons.light_mode_outlined, size: 16),
+                label: Text(AppStrings.lightMode(context)),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: const Icon(Icons.dark_mode_outlined, size: 16),
+                label: Text(AppStrings.darkMode(context)),
+              ),
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: const Icon(Icons.brightness_auto_outlined, size: 16),
+                label: Text(AppStrings.systemMode(context)),
+              ),
+            ],
+            selected: {controller.themeMode},
+            onSelectionChanged: (set) {
+              if (set.isNotEmpty) controller.setThemeMode(set.first);
+            },
+          ),
+          const Divider(height: 22),
+          Row(
+            children: [
+              Icon(Icons.translate_rounded,
+                  size: 18, color: AppColors.primaryActionOf(context)),
+              const SizedBox(width: 8),
+              Text(
+                AppStrings.language(context),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const Spacer(),
+              SegmentedButton<String>(
+                segments: [
+                  ButtonSegment(
+                    value: 'ar',
+                    label: Text(AppStrings.arabicLang(context)),
+                  ),
+                  ButtonSegment(
+                    value: 'en',
+                    label: Text(AppStrings.englishLang(context)),
+                  ),
+                ],
+                selected: {controller.locale.languageCode},
+                onSelectionChanged: (set) {
+                  if (set.isNotEmpty) {
+                    controller.setLocale(Locale(set.first));
+                  }
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSectionHeader(String title, Color barColor) {
     return Row(
       children: [
@@ -528,11 +606,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 15.5,
-            fontWeight: FontWeight.bold,
-            color: AppColors.darkNavy,
-          ),
+          style: Theme.of(context).textTheme.titleMedium,
         ),
       ],
     );
@@ -548,20 +622,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Color? badgeColor,
     required VoidCallback onTap,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-        boxShadow: AppTheme.cardShadow,
-      ),
+    final isDark = AppColors.isDark(context);
+    return AppCard(
+      padding: EdgeInsets.zero,
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: Container(
           width: 44,
           height: 44,
           decoration: BoxDecoration(
-            color: bgColor,
+            color: isDark ? color.withValues(alpha: 0.16) : bgColor,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(icon, color: color, size: 24),
@@ -571,11 +641,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
-                ),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
               ),
             ),
             if (badgeText != null) ...[
@@ -602,12 +670,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           padding: const EdgeInsets.only(top: 4),
           child: Text(
             subtitle,
-            style: const TextStyle(
-                fontSize: 12, color: AppColors.textSecondary, height: 1.3),
+            style: TextStyle(
+                fontSize: 12, color: AppColors.textSecondaryOf(context), height: 1.3),
           ),
         ),
-        trailing: const Icon(Icons.arrow_forward_ios_rounded,
-            size: 16, color: AppColors.textSecondary),
+        trailing: Icon(Icons.arrow_forward_ios_rounded,
+            size: 16, color: AppColors.textSecondaryOf(context)),
         onTap: onTap,
       ),
     );

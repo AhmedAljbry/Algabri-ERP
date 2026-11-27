@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_branding.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/widgets/algabri_logo.dart';
 
-/// Top header widget displaying the application name, user greeting,
-/// notification bell, and user profile avatar.
+/// Top header widget displaying the Algabri brand mark, greeting,
+/// notification bell, and user profile action.
 class DashboardHeader extends StatelessWidget {
   final VoidCallback onNotificationTap;
   final VoidCallback onProfileTap;
@@ -15,42 +19,19 @@ class DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primaryAction = AppColors.primaryActionOf(context);
+    final surface = AppColors.surfaceOf(context);
+    final border = AppColors.borderOf(context);
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Avatar icon
-        GestureDetector(
+        InkWell(
           onTap: onProfileTap,
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.secondary],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(15),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.25),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: const Center(
-              child: Icon(
-                Icons.person_rounded,
-                color: Colors.white,
-                size: 26,
-              ),
-            ),
-          ),
+          borderRadius: AppRadius.lgAll,
+          child: const AlgabriLogoMark(size: 46),
         ),
-        const SizedBox(width: 14),
-
-        // Greeting and Subtitle
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,13 +39,12 @@ class DashboardHeader extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Text(
-                    'مرحباً بك',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  Text(
+                    AppStrings.welcome(context),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondaryOf(context),
+                          fontWeight: FontWeight.w500,
+                        ),
                   ),
                   const SizedBox(width: 6),
                   Container(
@@ -73,69 +53,50 @@ class DashboardHeader extends StatelessWidget {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
-                      borderRadius: BorderRadius.circular(6),
+                      color: primaryAction.withValues(alpha: 0.12),
+                      borderRadius: AppRadius.xsAll,
                     ),
-                    child: const Text(
-                      'أبو علي',
+                    child: Text(
+                      AppBranding.brandName(context),
                       style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: primaryAction,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 3),
-              const Text(
-                'إدارة حساباتك بكل سهولة',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
-                  letterSpacing: -0.3,
-                ),
+              const SizedBox(height: 2),
+              Text(
+                AppBranding.productName(context),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
         ),
-
-        // Notification Bell Icon with unread badge
-        InkWell(
-          onTap: onNotificationTap,
-          borderRadius: BorderRadius.circular(14),
-          child: Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                const Icon(
-                  Icons.notifications_outlined,
-                  color: AppColors.darkNavy,
-                  size: 22,
-                ),
-                Positioned(
-                  top: 10,
-                  right: 11,
-                  child: Container(
-                    width: 8,
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      color: AppColors.danger,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-              ],
+        const SizedBox(width: 8),
+        Material(
+          color: surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.mdAll,
+            side: BorderSide(color: border),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onNotificationTap,
+            child: SizedBox(
+              width: 42,
+              height: 42,
+              child: Icon(
+                Icons.notifications_outlined,
+                color: AppColors.textPrimaryOf(context),
+                size: 22,
+              ),
             ),
           ),
         ),

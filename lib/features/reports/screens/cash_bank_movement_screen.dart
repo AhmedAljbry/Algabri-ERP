@@ -129,7 +129,6 @@ class _CashBankMovementScreenState extends State<CashBankMovementScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('حركة الصندوق والبنوك',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -213,10 +212,10 @@ class _CashBankMovementScreenState extends State<CashBankMovementScreen> {
                         const SizedBox(width: 8),
                         Text(
                           'صناديق وحسابات البنوك (${_accounts.length})',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                       ],
@@ -227,15 +226,15 @@ class _CashBankMovementScreenState extends State<CashBankMovementScreen> {
                       Container(
                         padding: const EdgeInsets.all(28),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'لم يتم تحديد أي حساب كصندوق أو بنك في دليل الحسابات بعد',
                             style: TextStyle(
-                                fontSize: 13.5, color: AppColors.textSecondary),
+                                fontSize: 13.5, color: AppColors.textSecondaryOf(context)),
                           ),
                         ),
                       )
@@ -249,9 +248,9 @@ class _CashBankMovementScreenState extends State<CashBankMovementScreen> {
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                             boxShadow: AppTheme.cardShadow,
                           ),
                           child: Column(
@@ -280,17 +279,17 @@ class _CashBankMovementScreenState extends State<CashBankMovementScreen> {
                                       children: [
                                         Text(
                                           acc['account_name_ar'] as String,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 14.5,
                                             fontWeight: FontWeight.bold,
-                                            color: AppColors.darkNavy,
+                                            color: AppColors.textPrimaryOf(context),
                                           ),
                                         ),
                                         Text(
                                           '${acc['account_code']} • العملة: ${acc['currency_code'] ?? widget.baseCurrencyCode}',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11.5,
-                                            color: AppColors.textSecondary,
+                                            color: AppColors.textSecondaryOf(context),
                                           ),
                                         ),
                                       ],
@@ -311,9 +310,9 @@ class _CashBankMovementScreenState extends State<CashBankMovementScreen> {
                                       ),
                                       Text(
                                         widget.baseCurrencyCode,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 11,
-                                            color: AppColors.textSecondary),
+                                            color: AppColors.textSecondaryOf(context)),
                                       ),
                                     ],
                                   ),

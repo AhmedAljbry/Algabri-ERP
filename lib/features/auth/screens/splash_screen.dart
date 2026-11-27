@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/database_constants.dart';
 import '../../../core/database/database_helper.dart';
+import '../../../core/theme/app_branding.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/algabri_logo.dart';
 import '../../dashboard/screens/dashboard_screen.dart';
 import '../../organizations/data/organization_repository.dart';
 import '../services/auth_service.dart';
@@ -82,8 +84,8 @@ class _SplashScreenState extends State<SplashScreen>
         // Fallback gracefully so startup is never blocked
       }
 
-      // 2. Allow splash animation to display smoothly (minimum 800ms)
-      await Future.delayed(const Duration(milliseconds: 600));
+      // 2. Allow splash animation to display smoothly without artificial delay
+      await Future.delayed(const Duration(milliseconds: 350));
 
       // 3. Check authentication status
       final auth = AuthService.instance;
@@ -119,75 +121,47 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: AppColors.darkNavy,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FadeTransition(
-                  opacity: _fadeAnimation,
-                  child: Column(
-                    children: [
-                      // App Emblem / Logo
-                      Container(
-                        width: 104,
-                        height: 104,
-                        decoration: BoxDecoration(
-                          color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(28),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.25),
-                              blurRadius: 24,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(28),
-                          child: Image.asset(
-                            'assets/images/app_logo.png',
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Icon(
-                              Icons.account_balance_rounded,
-                              size: 56,
-                              color: AppColors.primary,
-                            ),
-                          ),
+    return Scaffold(
+      backgroundColor: AppColors.primaryNavy,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FadeTransition(
+                opacity: _fadeAnimation,
+                child: Column(
+                  children: [
+                    const AlgabriBrandLockup(
+                      markSize: 88,
+                      darkBackground: true,
+                      showSlogan: true,
+                    ),
+                    const SizedBox(height: 14),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: AppColors.accentEmerald.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: AppColors.accentEmerald.withValues(alpha: 0.35),
                         ),
                       ),
-                      const SizedBox(height: 24),
-
-                      // App Name
-                      const Text(
-                        'أبو علي',
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          letterSpacing: 1.2,
+                      child: Text(
+                        AppBranding.productName(context),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.darkAccent,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 8),
-
-                      // Subtitle
-                      Text(
-                        'نظام المحاسبة المالية المتكامل • أوفلاين',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white.withValues(alpha: 0.75),
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 48),
+              ),
+              const SizedBox(height: 44),
 
                 // Loading Indicator or Error Recovery
                 if (_initError == null)
@@ -251,7 +225,6 @@ class _SplashScreenState extends State<SplashScreen>
             ),
           ),
         ),
-      ),
     );
   }
 }

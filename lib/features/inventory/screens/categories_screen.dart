@@ -254,7 +254,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('تصنيفات الأصناف والمواد'),
           actions: [
@@ -288,12 +287,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           right: isSub ? 20 : 0,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surfaceOf(context),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: isSub
                                 ? AppColors.secondary.withValues(alpha: 0.3)
-                                : AppColors.border,
+                                : AppColors.borderOf(context),
                           ),
                           boxShadow: AppTheme.cardShadow,
                         ),

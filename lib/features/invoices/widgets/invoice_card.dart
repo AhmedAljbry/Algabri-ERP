@@ -40,9 +40,9 @@ class InvoiceCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Material(
@@ -87,19 +87,19 @@ class InvoiceCard extends StatelessWidget {
                           children: [
                             Text(
                               invoice.invoiceNumber,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                                 fontFamily: 'monospace',
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               '${invoice.typeLabel} • ${invoice.issueDate}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -131,21 +131,21 @@ class InvoiceCard extends StatelessWidget {
                 // Party Name
                 Row(
                   children: [
-                    const Icon(Icons.person_outline_rounded,
-                        size: 16, color: AppColors.textSecondary),
+                    Icon(Icons.person_outline_rounded,
+                        size: 16, color: AppColors.textSecondaryOf(context)),
                     const SizedBox(width: 6),
                     Text(
                       invoice.partyNameAr ?? 'الطرف المحاسبي',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.borderOf(context)),
                 const SizedBox(height: 10),
 
                 // Amount row
@@ -159,34 +159,34 @@ class InvoiceCard extends StatelessWidget {
                         fontSize: 12,
                         color: invoice.isPosted
                             ? AppColors.success
-                            : AppColors.textSecondary,
+                            : AppColors.textSecondaryOf(context),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     // Total Amount
                     Row(
                       children: [
-                        const Text(
+                        Text(
                           'المبلغ: ',
                           style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                         Text(
                           _formatMoney(invoice.totalAmount),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           invoice.currencyCode,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                           ),
                         ),
                       ],
@@ -200,9 +200,9 @@ class InvoiceCard extends StatelessWidget {
                     children: [
                       Text(
                         'المسدد: ${_formatMoney(invoice.paidAmount)} • المتبقي: ${_formatMoney(invoice.remainingAmount)} ${invoice.currencyCode}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),

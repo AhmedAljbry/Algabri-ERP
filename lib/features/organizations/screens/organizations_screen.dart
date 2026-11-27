@@ -283,7 +283,6 @@ class _OrganizationsScreenState extends State<OrganizationsScreen> {
     final list = _filteredOrganizations;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text('المؤسسات والشركات'),
         leading: widget.onBackToDashboard != null
@@ -415,10 +414,10 @@ class _OrganizationsScreenState extends State<OrganizationsScreen> {
             isFiltered
                 ? 'لا توجد مؤسسات مطابقة للفلتر'
                 : 'لا توجد مؤسسات مسجلة بعد',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           const SizedBox(height: 8),
@@ -427,9 +426,9 @@ class _OrganizationsScreenState extends State<OrganizationsScreen> {
                 ? 'جرّب تغيير خيار التصفية لعرض باقي المؤسسات.'
                 : 'ابدأ بإضافة مؤسستك التجارية الأولى لإنشاء دفاتر الحسابات ودليل شجرة الحسابات.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
-              color: AppColors.textSecondary,
+              color: AppColors.textSecondaryOf(context),
               height: 1.4,
             ),
           ),
@@ -475,10 +474,10 @@ class _FilterChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surface,
+          color: isSelected ? AppColors.primary : AppColors.surfaceOf(context),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -486,7 +485,7 @@ class _FilterChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),

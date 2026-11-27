@@ -112,7 +112,6 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('إدارة المخزون والمستودعات'),
           leading: widget.onBackToDashboard != null
@@ -162,12 +161,12 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
                           const SizedBox(height: 24),
 
                           // 3. Main Sections List
-                          const Text(
+                          Text(
                             'الأقسام والوحدات المخزنية',
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -323,9 +322,9 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -336,9 +335,9 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryOf(context),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -370,20 +369,20 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'عمليات مخزنية سريعة',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           const SizedBox(height: 12),
@@ -481,9 +480,9 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: ListTile(
@@ -502,10 +501,10 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
-                color: AppColors.darkNavy,
+                color: AppColors.textPrimaryOf(context),
               ),
             ),
             if (badge != null) ...[
@@ -530,11 +529,11 @@ class _InventoryHubScreenState extends State<InventoryHubScreen> {
         ),
         subtitle: Text(
           subtitle,
-          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 12, color: AppColors.textSecondaryOf(context)),
         ),
-        trailing: const Icon(
+        trailing: Icon(
           Icons.chevron_left_rounded,
-          color: AppColors.textSecondary,
+          color: AppColors.textSecondaryOf(context),
         ),
       ),
     );

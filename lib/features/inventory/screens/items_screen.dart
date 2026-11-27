@@ -117,7 +117,6 @@ class _ItemsScreenState extends State<ItemsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('دليل الأصناف والمواد'),
           actions: [
@@ -147,7 +146,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
             // Search and Category Filter Bar
             Container(
               padding: const EdgeInsets.all(12),
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               child: Column(
                 children: [
                   TextField(
@@ -155,7 +154,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
                       hintText: 'بحث باسم الصنف، الرمز، أو الباركود...',
                       prefixIcon: const Icon(Icons.search_rounded),
                       filled: true,
-                      fillColor: AppColors.background,
+                      fillColor: AppColors.backgroundOf(context),
                       contentPadding: const EdgeInsets.symmetric(vertical: 10),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -178,7 +177,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
                             contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 8),
                             filled: true,
-                            fillColor: AppColors.background,
+                            fillColor: AppColors.backgroundOf(context),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
                               borderSide: BorderSide.none,
@@ -211,7 +210,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
                           fontSize: 12,
                           color: _lowStockOnly
                               ? AppColors.danger
-                              : AppColors.textSecondary,
+                              : AppColors.textSecondaryOf(context),
                           fontWeight: _lowStockOnly
                               ? FontWeight.bold
                               : FontWeight.normal,
@@ -247,9 +246,9 @@ class _ItemsScreenState extends State<ItemsScreen> {
                             return Container(
                               margin: const EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                                 boxShadow: AppTheme.cardShadow,
                               ),
                               child: Padding(
@@ -270,11 +269,11 @@ class _ItemsScreenState extends State<ItemsScreen> {
                                                 children: [
                                                   Text(
                                                     it.nameAr,
-                                                    style: const TextStyle(
+                                                    style: TextStyle(
                                                       fontSize: 16,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      color: AppColors.darkNavy,
+                                                      color: AppColors.textPrimaryOf(context),
                                                     ),
                                                   ),
                                                   const SizedBox(width: 8),
@@ -305,10 +304,10 @@ class _ItemsScreenState extends State<ItemsScreen> {
                                               const SizedBox(height: 4),
                                               Text(
                                                 '${it.categoryNameAr ?? "غير مصنف"} • ${it.itemTypeLabelAr}',
-                                                style: const TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 12,
                                                   color:
-                                                      AppColors.textSecondary,
+                                                      AppColors.textSecondaryOf(context),
                                                 ),
                                               ),
                                             ],
@@ -327,7 +326,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
                                           value:
                                               '${stock.toStringAsFixed(1)} ${it.baseUnitSymbol ?? it.baseUnitNameAr ?? ""}',
                                           color: it.currentStock > 0
-                                              ? AppColors.darkNavy
+                                              ? AppColors.textPrimaryOf(context)
                                               : AppColors.danger,
                                         ),
                                         _buildPriceColumn(
@@ -489,7 +488,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
         ),
         const SizedBox(height: 2),
         Text(

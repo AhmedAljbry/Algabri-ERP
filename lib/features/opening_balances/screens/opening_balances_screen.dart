@@ -453,7 +453,6 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text(
             'الأرصدة الافتتاحية',
@@ -491,7 +490,7 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
                             const Icon(Icons.verified_rounded,
                                 color: AppColors.success, size: 24),
                             const SizedBox(width: 12),
-                            const Expanded(
+                            Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -508,7 +507,7 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
                                     'الأرصدة مقيدة ومحمية ضد التعديل في الدفاتر المحاسبية الرسمية',
                                     style: TextStyle(
                                         fontSize: 12,
-                                        color: AppColors.textSecondary),
+                                        color: AppColors.textSecondaryOf(context)),
                                   ),
                                 ],
                               ),
@@ -567,12 +566,12 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            const Text(
+                            Text(
                               'بنود الحسابات والأرصدة',
                               style: TextStyle(
                                 fontSize: 15.5,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                           ],
@@ -654,9 +653,9 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -667,10 +666,10 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
             children: [
               Text(
                 _currentOrg?.name ?? 'المؤسسة',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy),
+                    color: AppColors.textPrimaryOf(context)),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -715,7 +714,7 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
             color: _isBalanced ? AppColors.success : AppColors.warning),
@@ -790,8 +789,8 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
     return Column(
       children: [
         Text(title,
-            style: const TextStyle(
-                fontSize: 11.5, color: AppColors.textSecondary)),
+            style: TextStyle(
+                fontSize: 11.5, color: AppColors.textSecondaryOf(context))),
         const SizedBox(height: 4),
         Text(
           value,
@@ -818,9 +817,9 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
@@ -831,10 +830,10 @@ class _OpeningBalancesScreenState extends State<OpeningBalancesScreen> {
             children: [
               Text(
                 'السطر رقم ${index + 1}',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy),
+                    color: AppColors.textPrimaryOf(context)),
               ),
               if (!isPosted && _lines.length > 1)
                 IconButton(

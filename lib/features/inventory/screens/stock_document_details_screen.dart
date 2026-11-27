@@ -186,7 +186,6 @@ class _StockDocumentDetailsScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text('${d.documentTypeLabelAr}: ${d.documentNumber}'),
           actions: [
@@ -200,7 +199,7 @@ class _StockDocumentDetailsScreenState
         bottomNavigationBar: d.isDraft
             ? Container(
                 padding: const EdgeInsets.all(16),
-                color: AppColors.surface,
+                color: AppColors.surfaceOf(context),
                 child: Row(
                   children: [
                     Expanded(
@@ -256,9 +255,9 @@ class _StockDocumentDetailsScreenState
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: AppColors.surfaceOf(context),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: AppColors.borderOf(context)),
                 ),
                 child: Column(
                   children: [
@@ -270,18 +269,18 @@ class _StockDocumentDetailsScreenState
                           children: [
                             Text(
                               d.documentNumber,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.darkNavy,
+                                color: AppColors.textPrimaryOf(context),
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               'التاريخ: ${d.documentDate}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                               ),
                             ),
                           ],
@@ -329,12 +328,12 @@ class _StockDocumentDetailsScreenState
               ),
 
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'بنود السند والمواد المسجلة',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkNavy,
+                  color: AppColors.textPrimaryOf(context),
                 ),
               ),
               const SizedBox(height: 8),
@@ -342,9 +341,9 @@ class _StockDocumentDetailsScreenState
               // Lines Table
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: AppColors.surfaceOf(context),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: AppColors.borderOf(context)),
                 ),
                 child: Column(
                   children: [
@@ -355,9 +354,9 @@ class _StockDocumentDetailsScreenState
 
                       return Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           border: Border(
-                            bottom: BorderSide(color: AppColors.border),
+                            bottom: BorderSide(color: AppColors.borderOf(context)),
                           ),
                         ),
                         child: Row(
@@ -389,9 +388,9 @@ class _StockDocumentDetailsScreenState
                                   const SizedBox(height: 2),
                                   Text(
                                     '${l.itemCode ?? ""} • ${l.unitNameAr ?? ""}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12,
-                                      color: AppColors.textSecondary,
+                                      color: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                 ],
@@ -426,12 +425,12 @@ class _StockDocumentDetailsScreenState
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             'الإجمالي العام للسند:',
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.darkNavy,
+                              color: AppColors.textPrimaryOf(context),
                             ),
                           ),
                           Text(
@@ -463,7 +462,7 @@ class _StockDocumentDetailsScreenState
         children: [
           Text(label,
               style:
-                  const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context))),
           Text(value,
               style:
                   const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),

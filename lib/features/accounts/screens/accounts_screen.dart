@@ -293,7 +293,6 @@ class _AccountsScreenState extends State<AccountsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,8 +302,8 @@ class _AccountsScreenState extends State<AccountsScreen> {
             if (_activeOrg != null)
               Text(
                 'المؤسسة: ${_activeOrg!.name}',
-                style: const TextStyle(
-                    fontSize: 12, color: AppColors.textSecondary),
+                style: TextStyle(
+                    fontSize: 12, color: AppColors.textSecondaryOf(context)),
               ),
           ],
         ),
@@ -362,20 +361,20 @@ class _AccountsScreenState extends State<AccountsScreen> {
                   // Search Box
                   Container(
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.surfaceOf(context),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: TextField(
                       textDirection: TextDirection.rtl,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         hintText: 'البحث برقم الحساب أو الاسم...',
                         hintStyle:
                             TextStyle(fontSize: 13, color: AppColors.textMuted),
                         border: InputBorder.none,
                         icon: Icon(Icons.search_rounded,
-                            color: AppColors.textSecondary),
+                            color: AppColors.textSecondaryOf(context)),
                       ),
                       onChanged: (val) => setState(() => _searchQuery = val),
                     ),
@@ -521,10 +520,10 @@ class _AccountsScreenState extends State<AccountsScreen> {
             hasNoAccountsAtAll
                 ? 'دليل الحسابات فارغ حالياً'
                 : 'لا توجد حسابات مطابقة لمعايير البحث',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16.5,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkNavy,
+              color: AppColors.textPrimaryOf(context),
             ),
           ),
           const SizedBox(height: 8),
@@ -534,7 +533,7 @@ class _AccountsScreenState extends State<AccountsScreen> {
                 : 'جرّب البحث باسم آخر أو إزالة التصفية.',
             textAlign: TextAlign.center,
             style:
-                const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                TextStyle(fontSize: 13, color: AppColors.textSecondaryOf(context)),
           ),
           const SizedBox(height: 20),
           if (hasNoAccountsAtAll && _activeOrg != null) ...[
@@ -585,10 +584,10 @@ class _CategoryChip extends StatelessWidget {
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.darkNavy : AppColors.surface,
+          color: isSelected ? AppColors.textPrimaryOf(context) : AppColors.surfaceOf(context),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: isSelected ? AppColors.darkNavy : AppColors.border,
+            color: isSelected ? AppColors.textPrimaryOf(context) : AppColors.borderOf(context),
           ),
         ),
         child: Text(
@@ -596,7 +595,7 @@ class _CategoryChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textSecondary,
+            color: isSelected ? Colors.white : AppColors.textSecondaryOf(context),
           ),
         ),
       ),

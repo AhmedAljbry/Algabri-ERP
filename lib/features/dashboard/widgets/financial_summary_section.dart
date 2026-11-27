@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/financial_colors.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/financial_kpi_card.dart';
+import '../../../core/widgets/responsive_layout.dart';
 
-/// Financial metrics summary section showing Assets, Liabilities, Revenue, and Expenses
-/// computed directly from the active organization's posted General Ledger in SQLite.
+/// Financial metrics summary section showing Assets, Liabilities, Revenue,
+/// Expenses, and Net Profit computed directly from SQLite General Ledger data.
 class FinancialSummarySection extends StatelessWidget {
   final int totalAssets;
   final int totalLiabilities;
@@ -27,18 +30,49 @@ class FinancialSummarySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final assetsText = isLoading
+    final netProfit = totalRevenue - totalExpense;
+
+    String fmt(int v) => isLoading
         ? '...'
-        : AppFormatters.formatMinorUnits(totalAssets);
-    final liabilitiesText = isLoading
-        ? '...'
-        : AppFormatters.formatMinorUnits(totalLiabilities);
-    final revenueText = isLoading
-        ? '...'
-        : AppFormatters.formatMinorUnits(totalRevenue);
-    final expenseText = isLoading
-        ? '...'
-        : AppFormatters.formatMinorUnits(totalExpense);
+        : '${AppFormatters.formatMinorUnits(v)} $currencySymbol';
+
+    final cards = [
+      FinancialKpiCard(
+        title: AppStrings.t(context, 'إجمالي الأصول', 'Total Assets'),
+        value: fmt(totalAssets),
+        icon: Icons.account_balance_rounded,
+        accentColor: FinancialColors.information,
+        onTap: onCardTap,
+      ),
+      FinancialKpiCard(
+        title: AppStrings.t(context, 'إجمالي الالتزامات', 'Liabilities'),
+        value: fmt(totalLiabilities),
+        icon: Icons.assignment_late_outlined,
+        accentColor: FinancialColors.warning,
+        onTap: onCardTap,
+      ),
+      FinancialKpiCard(
+        title: AppStrings.totalRevenue(context),
+        value: fmt(totalRevenue),
+        icon: Icons.trending_up_rounded,
+        accentColor: FinancialColors.revenue,
+        onTap: onCardTap,
+      ),
+      FinancialKpiCard(
+        title: AppStrings.totalExpenses(context),
+        value: fmt(totalExpense),
+        icon: Icons.trending_down_rounded,
+        accentColor: FinancialColors.expense,
+        onTap: onCardTap,
+      ),
+    ];
+
+    final columns = ResponsiveLayout.gridColumns(
+      context,
+      mobile: 2,
+      tablet: 2,
+      desktop: 4,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,194 +86,87 @@ class FinancialSummarySection extends StatelessWidget {
                   width: 4,
                   height: 18,
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
+                    color: AppColors.primaryActionOf(context),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'المؤشرات المالية',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.darkNavy,
-                  ),
+                Text(
+                  AppStrings.financialOverview(context),
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ],
             ),
             if (isLoading)
-              const SizedBox(
+              SizedBox(
                 width: 14,
                 height: 14,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AppColors.primary,
+                  color: AppColors.primaryActionOf(context),
+                ),
+              )
+            else
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: FinancialColors.tint(
+                    context,
+                    netProfit >= 0
+                        ? FinancialColors.profit
+                        : FinancialColors.loss,
+                  ),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      netProfit >= 0
+                          ? Icons.arrow_upward_rounded
+                          : Icons.arrow_downward_rounded,
+                      size: 13,
+                      color: FinancialColors.foreground(
+                        context,
+                        netProfit >= 0
+                            ? FinancialColors.profit
+                            : FinancialColors.loss,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${AppStrings.netProfit(context)}: ${fmt(netProfit)}',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: FinancialColors.foreground(
+                          context,
+                          netProfit >= 0
+                              ? FinancialColors.profit
+                              : FinancialColors.loss,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
           ],
         ),
         const SizedBox(height: 12),
-
-        // Row 1: Assets & Liabilities
-        Row(
-          children: [
-            Expanded(
-              child: _MetricCard(
-                title: 'إجمالي الأصول',
-                amount: assetsText,
-                currency: currencySymbol,
-                icon: Icons.account_balance_rounded,
-                accentColor: AppColors.primary,
-                backgroundColor: AppColors.primaryLight,
-                onTap: onCardTap,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _MetricCard(
-                title: 'إجمالي الالتزامات',
-                amount: liabilitiesText,
-                currency: currencySymbol,
-                icon: Icons.assignment_late_rounded,
-                accentColor: AppColors.warning,
-                backgroundColor: AppColors.warningLight,
-                onTap: onCardTap,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // Row 2: Revenue & Expenses
-        Row(
-          children: [
-            Expanded(
-              child: _MetricCard(
-                title: 'الإيرادات',
-                amount: revenueText,
-                currency: currencySymbol,
-                icon: Icons.trending_up_rounded,
-                accentColor: AppColors.success,
-                backgroundColor: AppColors.successLight,
-                onTap: onCardTap,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _MetricCard(
-                title: 'المصروفات',
-                amount: expenseText,
-                currency: currencySymbol,
-                icon: Icons.trending_down_rounded,
-                accentColor: AppColors.danger,
-                backgroundColor: AppColors.dangerLight,
-                onTap: onCardTap,
-              ),
-            ),
-          ],
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: cards.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            mainAxisExtent: 104,
+          ),
+          itemBuilder: (_, index) => cards[index],
         ),
       ],
-    );
-  }
-}
-
-class _MetricCard extends StatelessWidget {
-  final String title;
-  final String amount;
-  final String currency;
-  final IconData icon;
-  final Color accentColor;
-  final Color backgroundColor;
-  final VoidCallback? onTap;
-
-  const _MetricCard({
-    required this.title,
-    required this.amount,
-    required this.currency,
-    required this.icon,
-    required this.accentColor,
-    required this.backgroundColor,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-          boxShadow: AppTheme.cardShadow,
-        ),
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textSecondary,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: backgroundColor,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    icon,
-                    size: 18,
-                    color: accentColor,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    amount,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.darkNavy,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    currency,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

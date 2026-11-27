@@ -186,8 +186,8 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + bottomInset),
@@ -205,7 +205,7 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: AppColors.borderOf(context),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -236,18 +236,18 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                     const SizedBox(width: 10),
                     Text(
                       isEditing ? 'تعديل بيانات المؤسسة' : 'إضافة مؤسسة جديدة',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkNavy,
+                        color: AppColors.textPrimaryOf(context),
                       ),
                     ),
                   ],
                 ),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close_rounded,
-                      color: AppColors.textSecondary),
+                  icon: Icon(Icons.close_rounded,
+                      color: AppColors.textSecondaryOf(context)),
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -270,9 +270,9 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                         padding: const EdgeInsets.all(12),
                         margin: const EdgeInsets.only(bottom: 16),
                         decoration: BoxDecoration(
-                          color: AppColors.background,
+                          color: AppColors.backgroundOf(context),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         child: Row(
                           children: [
@@ -280,9 +280,9 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                               width: 60,
                               height: 60,
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                               ),
                               child: _logoPath != null &&
                                       File(_logoPath!).existsSync()
@@ -313,18 +313,18 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                                     _logoPath != null
                                         ? 'تم اختيار شعار المنشأة'
                                         : 'شعار المنشأة (اختياري)',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 13,
-                                      color: AppColors.darkNavy,
+                                      color: AppColors.textPrimaryOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
-                                  const Text(
+                                  Text(
                                     'يظهر في المستندات والفواتير والتقارير',
                                     style: TextStyle(
                                       fontSize: 11,
-                                      color: AppColors.textSecondary,
+                                      color: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 6),
@@ -377,12 +377,12 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                       ),
 
                       // 1. Organization Name (Required)
-                      const Text(
+                      Text(
                         'اسم المؤسسة أو الشركة *',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -403,12 +403,12 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                       const SizedBox(height: 16),
 
                       // 2. Organization Code (Required & Unique)
-                      const Text(
+                      Text(
                         'رمز المؤسسة (كود فريد) *',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -429,20 +429,20 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                       const SizedBox(height: 16),
 
                       // 3. Base Currency (Segmented selector)
-                      const Text(
+                      Text(
                         'العملة الأساسية للحسابات *',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
                       Container(
                         decoration: BoxDecoration(
-                          color: AppColors.background,
+                          color: AppColors.backgroundOf(context),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         padding: const EdgeInsets.all(4),
                         child: Row(
@@ -491,12 +491,12 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                       const SizedBox(height: 16),
 
                       // 4. Business Type
-                      const Text(
+                      Text(
                         'نوع النشاط التجاري',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -517,8 +517,7 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                             label: Text(type,
                                 style: const TextStyle(fontSize: 11)),
                             visualDensity: VisualDensity.compact,
-                            backgroundColor: AppColors.background,
-                            side: const BorderSide(color: AppColors.border),
+                            side: BorderSide(color: AppColors.borderOf(context)),
                             onPressed: () {
                               setState(() {
                                 _businessTypeController.text = type;
@@ -536,12 +535,12 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'رقم الهاتف',
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.darkNavy,
+                                    color: AppColors.textPrimaryOf(context),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -561,12 +560,12 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'العنوان / المقر',
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.darkNavy,
+                                    color: AppColors.textPrimaryOf(context),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -585,12 +584,12 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                       const SizedBox(height: 16),
 
                       // 6. Notes (Optional)
-                      const Text(
+                      Text(
                         'ملاحظات إضافية',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.darkNavy,
+                          color: AppColors.textPrimaryOf(context),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -620,17 +619,17 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
                     onPressed: _isLoading ? null : () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 13),
-                      side: const BorderSide(color: AppColors.border),
+                      side: BorderSide(color: AppColors.borderOf(context)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
+                    child: Text(
                       'إلغاء',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                       ),
                     ),
                   ),
@@ -682,17 +681,17 @@ class _OrganizationFormSheetState extends State<OrganizationFormSheet> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
-      prefixIcon: Icon(icon, size: 19, color: AppColors.textSecondary),
+      prefixIcon: Icon(icon, size: 19, color: AppColors.textSecondaryOf(context)),
       filled: true,
-      fillColor: AppColors.background,
+      fillColor: AppColors.backgroundOf(context),
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: AppColors.borderOf(context)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: AppColors.borderOf(context)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -728,7 +727,7 @@ class _CurrencyOption extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.surface : Colors.transparent,
+            color: isSelected ? AppColors.surfaceOf(context) : Colors.transparent,
             borderRadius: BorderRadius.circular(9),
             boxShadow: isSelected
                 ? [
@@ -746,7 +745,7 @@ class _CurrencyOption extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-              color: isSelected ? AppColors.primary : AppColors.textSecondary,
+              color: isSelected ? AppColors.primary : AppColors.textSecondaryOf(context),
             ),
           ),
         ),

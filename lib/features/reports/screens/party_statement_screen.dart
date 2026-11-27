@@ -221,7 +221,6 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title:
               Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -247,7 +246,7 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
                       widget.isCustomer
                           ? 'لا يوجد عملاء مسجلين حالياً'
                           : 'لا يوجد موردين مسجلين حالياً',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColors.textSecondaryOf(context)),
                     ),
                   )
                 : RefreshIndicator(
@@ -289,9 +288,9 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         children: [
@@ -330,9 +329,9 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         children: [
@@ -354,9 +353,9 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('من تاريخ',
+                  Text('من تاريخ',
                       style: TextStyle(
-                          fontSize: 11, color: AppColors.textSecondary)),
+                          fontSize: 11, color: AppColors.textSecondaryOf(context))),
                   const SizedBox(height: 4),
                   Row(
                     children: [
@@ -372,7 +371,7 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
               ),
             ),
           ),
-          Container(height: 30, width: 1, color: AppColors.border),
+          Container(height: 30, width: 1, color: AppColors.borderOf(context)),
           const SizedBox(width: 12),
           Expanded(
             child: InkWell(
@@ -392,9 +391,9 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('إلى تاريخ',
+                  Text('إلى تاريخ',
                       style: TextStyle(
-                          fontSize: 11, color: AppColors.textSecondary)),
+                          fontSize: 11, color: AppColors.textSecondaryOf(context))),
                   const SizedBox(height: 4),
                   Row(
                     children: [
@@ -424,9 +423,9 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -487,15 +486,15 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(
-                  fontSize: 11, color: AppColors.textSecondary)),
+              style: TextStyle(
+                  fontSize: 11, color: AppColors.textSecondaryOf(context))),
           const SizedBox(height: 4),
           Text(
             _formatMoney(amountMinor),
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 13,
-              color: color ?? AppColors.textPrimary,
+              color: color ?? AppColors.textPrimaryOf(context),
             ),
           ),
         ],
@@ -510,9 +509,9 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
       return Container(
         padding: const EdgeInsets.all(32),
         alignment: Alignment.center,
-        child: const Text(
+        child: Text(
           'لا توجد حركات مسجلة لهذا الطرف خلال الفترة المحددة',
-          style: TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColors.textSecondaryOf(context)),
         ),
       );
     }
@@ -542,7 +541,7 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
             margin: const EdgeInsets.only(bottom: 10),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.borderOf(context)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -559,8 +558,8 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
                       ),
                       Text(
                         map['entry_date']?.toString() ?? '',
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.textSecondary),
+                        style: TextStyle(
+                            fontSize: 12, color: AppColors.textSecondaryOf(context)),
                       ),
                     ],
                   ),
@@ -569,8 +568,8 @@ class _PartyStatementScreenState extends State<PartyStatementScreen> {
                     const SizedBox(height: 4),
                     Text(
                       map['description'].toString(),
-                      style: const TextStyle(
-                          fontSize: 12, color: AppColors.textPrimary),
+                      style: TextStyle(
+                          fontSize: 12, color: AppColors.textPrimaryOf(context)),
                     ),
                   ],
                   const Divider(height: 16),

@@ -68,7 +68,6 @@ class _StockDocumentsScreenState extends State<StockDocumentsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('العمليات والسندات المخزنية'),
           actions: [
@@ -103,7 +102,7 @@ class _StockDocumentsScreenState extends State<StockDocumentsScreen> {
             // Filters bar
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              color: AppColors.surface,
+              color: AppColors.surfaceOf(context),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -142,9 +141,9 @@ class _StockDocumentsScreenState extends State<StockDocumentsScreen> {
                             return Container(
                               margin: const EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.surfaceOf(context),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                                 boxShadow: AppTheme.cardShadow,
                               ),
                               child: ListTile(
@@ -216,9 +215,9 @@ class _StockDocumentsScreenState extends State<StockDocumentsScreen> {
                                     const SizedBox(height: 4),
                                     Text(
                                       '${doc.documentTypeLabelAr} • ${doc.documentDate}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12.5,
-                                        color: AppColors.textSecondary,
+                                        color: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                     if (doc.destinationWarehouseName != null)
@@ -259,7 +258,7 @@ class _StockDocumentsScreenState extends State<StockDocumentsScreen> {
       selected: isSelected,
       selectedColor: AppColors.primary,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.white : AppColors.darkNavy,
+        color: isSelected ? Colors.white : AppColors.textPrimaryOf(context),
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
         fontSize: 12.5,
       ),

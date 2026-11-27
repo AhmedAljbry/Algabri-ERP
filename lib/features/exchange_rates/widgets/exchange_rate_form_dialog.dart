@@ -151,10 +151,10 @@ class _ExchangeRateFormDialogState extends State<ExchangeRateFormDialog> {
                         },
                       ),
                     ),
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8),
                       child: Icon(Icons.arrow_forward_rounded,
-                          color: AppColors.textSecondary),
+                          color: AppColors.textSecondaryOf(context)),
                     ),
                     Expanded(
                       child: DropdownButtonFormField<String>(

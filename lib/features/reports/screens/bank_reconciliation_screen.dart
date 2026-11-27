@@ -174,7 +174,6 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text(
             'مذكرة التسوية البنكية (Reconciliation)',
@@ -194,7 +193,7 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
                   // Filter header
                   Container(
                     padding: const EdgeInsets.all(16),
-                    color: AppColors.surface,
+                    color: AppColors.surfaceOf(context),
                     child: Column(
                       children: [
                         Row(
@@ -329,11 +328,11 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
                             children: [
                               Text(
                                 'إيداعات معلقة بالطريق: ${AppFormatters.formatCurrency(_unclearedDepositsMinor, currencySymbol: widget.baseCurrencyCode)}',
-                                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
                               ),
                               Text(
                                 'شيكات لم تصرف بعد: ${AppFormatters.formatCurrency(_unclearedChecksMinor, currencySymbol: widget.baseCurrencyCode)}',
-                                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
                               ),
                             ],
                           ),
@@ -350,10 +349,10 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
                       children: [
                         Text(
                           'حركات الحساب (${_items.length} حركة مسجلة)',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.darkNavy,
+                            color: AppColors.textPrimaryOf(context),
                           ),
                         ),
                         TextButton(
@@ -380,7 +379,7 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
                         ? Center(
                             child: Text(
                               'لا توجد حركات مسجلة لهذا الحساب حتى تاريخ $_asOfDate',
-                              style: const TextStyle(color: AppColors.textSecondary),
+                              style: TextStyle(color: AppColors.textSecondaryOf(context)),
                             ),
                           )
                         : ListView.separated(
@@ -396,12 +395,12 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                   side: BorderSide(
-                                    color: item.isCleared ? AppColors.primary.withValues(alpha: 0.4) : AppColors.border,
+                                    color: item.isCleared ? AppColors.primary.withValues(alpha: 0.4) : AppColors.borderOf(context),
                                     width: item.isCleared ? 1.2 : 1,
                                   ),
                                 ),
                                 elevation: 0,
-                                color: item.isCleared ? AppColors.surface : AppColors.background,
+                                color: item.isCleared ? AppColors.surfaceOf(context) : AppColors.backgroundOf(context),
                                 child: CheckboxListTile(
                                   value: item.isCleared,
                                   onChanged: (val) {
@@ -436,13 +435,13 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
                                         Expanded(
                                           child: Text(
                                             item.description,
-                                            style: const TextStyle(fontSize: 11.5, color: AppColors.textSecondary),
+                                            style: TextStyle(fontSize: 11.5, color: AppColors.textSecondaryOf(context)),
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
                                         Text(
                                           item.entryDate,
-                                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
                                         ),
                                       ],
                                     ),
@@ -460,7 +459,7 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
 
   Widget _buildMetric(String label, int minorAmount,
       {bool isHighlight = false, bool isError = false}) {
-    Color color = AppColors.darkNavy;
+    Color color = AppColors.textPrimaryOf(context);
     if (isHighlight) {
       color = isError ? AppColors.danger : AppColors.success;
     }
@@ -469,7 +468,7 @@ class _BankReconciliationScreenState extends State<BankReconciliationScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondaryOf(context)),
         ),
         const SizedBox(height: 2),
         Text(

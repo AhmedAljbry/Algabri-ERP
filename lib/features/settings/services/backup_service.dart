@@ -82,7 +82,7 @@ class BackupService {
     // 6. Gather primary statistics for manifest verification
     final stats = await _settingsRepo.getDatabaseStats(organizationId);
     final manifest = {
-      'app_name': 'Abu-Ali Accounting',
+      'app_name': 'Algabri ERP',
       'app_version': '2.0.0',
       'database_schema_version': DatabaseConstants.databaseVersion,
       'created_at': now.toUtc().toIso8601String(),

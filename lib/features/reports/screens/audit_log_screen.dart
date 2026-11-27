@@ -46,7 +46,6 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         appBar: AppBar(
           title: const Text('سجل التدقيق والرقابة',
               style: TextStyle(fontWeight: FontWeight.bold)),
@@ -91,9 +90,9 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.surfaceOf(context),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: AppColors.border),
+                            border: Border.all(color: AppColors.borderOf(context)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,9 +138,9 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                                         .split('.')
                                         .first
                                         .replaceAll('T', ' '),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 11,
-                                        color: AppColors.textSecondary),
+                                        color: AppColors.textSecondaryOf(context)),
                                   ),
                                 ],
                               ),
@@ -150,9 +149,9 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                                 const SizedBox(height: 6),
                                 Text(
                                   newValues,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 12.5,
-                                      color: AppColors.textPrimary),
+                                      color: AppColors.textPrimaryOf(context)),
                                 ),
                               ],
                             ],
