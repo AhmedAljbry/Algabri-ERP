@@ -1,191 +1,172 @@
-# 🏢 الجبري للمحاسبة وإدارة الأعمال — Algabri ERP
+<div align="center">
+
+# 🏛️ Algabri ERP — الجبري للمحاسبة وإدارة الأعمال
+
+**Smart Accounting. Better Business. • محاسبة ذكية، أعمال أفضل.**
+
+*An enterprise-grade, offline-first Accounting, Finance, Inventory & ERP platform built with Flutter & SQLite.*  
+*منصة متكاملة للمحاسبة والإدارة المالية والمخزون وتعدد المؤسسات، مصممة بمعايير احترافية وتعمل محلياً بالكامل (Offline-First).*
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.50%2B-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.6%2B-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Database](https://img.shields.io/badge/SQLite-Offline--First-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org)
+[![Design](https://img.shields.io/badge/Material%203-Light%20%26%20Dark-10B981)](#)
+[![Tests](https://img.shields.io/badge/Automated%20Tests-142%20Passing-059669)](#)
+
+[العربية](#-العربية) • [English](#-english) • [Architecture](#-architecture--هيكلية-المشروع) • [Getting Started](#-getting-started--التثبيت-والتشغيل)
+
+</div>
+
+---
 
 <p align="center">
   <img src="screenshots/dashboard.jpg" alt="Algabri ERP Dashboard" width="48%" />
   <img src="screenshots/accounting.jpg" alt="Algabri ERP Accounting" width="48%" />
 </p>
 
-<p align="center">
-  <b>محاسبة ذكية، أعمال أفضل • Smart Accounting. Better Business.</b><br>
-  <b>نظام محاسبي وإدارة مخزون متكامل مبني بتقنية Flutter للأجهزة الذكية</b><br>
-  <b>Comprehensive Accounting, Finance, Inventory & ERP Software Built with Flutter</b>
-</p>
-
 ---
 
-## 🌐 اللغات / Languages
-- [العربية](#-عربي)
-- [English](#-english)
+<a name="-العربية"></a>
+## 🇸🇦 العربية
 
----
+### 📖 نبذة عن المنصة
+**الجبري للمحاسبة وإدارة الأعمال (Algabri ERP)** هو نظام محاسبي وإداري متكامل موجه للشركات والمؤسسات الصغيرة والمتوسطة. يجمع النظام بين **الصرامة المحاسبية** (القيد المزدوج، الدقة الرقمية بنظام الوحدات الصغرى، وعزل بيانات المؤسسات) وبين **تجربة مستخدم عصرية** تدعم الوضعين الفاتح والليلي (Light & Dark Mode) واللغتين العربية والإنجليزية.
 
-<a name="-عربي"></a>
-## 🇸🇦 عربي
+يعمل التطبيق **محلياً بالكامل بدون الحاجة إلى اتصال بالإنترنت (Offline-First)** عبر قاعدة بيانات SQLite مهيكلة، مع نظام أمان محلي ونسخ احتياطي موثق بتجزئة SHA-256.
 
-### 📖 نبذة عن المشروع
-**الجبري للمحاسبة وإدارة الأعمال (Algabri ERP)** هو تطبيق محاسبي وإداري متكامل مصمم للشركات والمؤسسات المتوسطة والصغيرة. يتميز النظام بالعمل بالكامل محلياً (Offline-First) مع قاعدة بيانات SQLite مشفرة ومؤمنة، ويدعم تعدد المؤسسات المستقلة، شجرة الحسابات، قيود اليومية، الفواتير، سندات القبض والصرف، إدارة المخزون، والتقارير المالية الختامية وتوليد تقارير PDF باللغة العربية.
-
-### 📸 واجهات التطبيق
-| شاشة تسجيل الدخول واللوحة الرئيسية | دليل الحسابات والتقارير المالية |
-|:---:|:---:|
-| ![الرئيسية](screenshots/dashboard.jpg) | ![الحسابات والتقارير](screenshots/accounting.jpg) |
-
-### 🚀 أبرز المميزات المدعومة
-- **إدارة مؤسسات متعددة:** إنشاء مؤسسات مستقلة، حفظ الشعارات، والتبديل السلس بينها مع عزل تام للبيانات.
-- **شجرة حسابات احترافية:** تصنيف هرمي (أصول، خصوم، حقوق ملكية، إيرادات، مصروفات) مع أرصدة افتتاحية.
-- **العمليات المالية والمحاسبية:**
-  - قيود يومية مزدوجة مع التحقق التلقائي من التوازن (مدين = دائن).
-  - سندات قبض وسندات صرف نقدية وبنكية وربطها بالفواتير.
-  - تحويلات نقدية وبنكية بين الخزائن والحسابات.
-- **المبيعات والمشتريات:** فواتير مبيعات وفواتير مشتريات مع معاينة وتصدير PDF باللغة العربية.
-- **إدارة المخزون والمستودعات:** تصنيفات، وحدات قياس، حركات المخزون (وارد / صادر / جرد) وتكلفة متوسط مرجح.
-- **التقارير المالية الختامية:**
-  - ميزان المراجعة (Trial Balance).
-  - دفتر الأستاذ العام (General Ledger).
-  - قائمة الدخل والأرباح والخسائر (Income Statement).
-  - الميزانية العمومية والمركز المالي (Balance Sheet).
-  - حركة النقدية والبنوك ومطابقة الحسابات.
-- **الأمان والنسخ الاحتياطي:** قفل التطبيق بكلمة مرور، رمز استرداد الحساب، والنسخ الاحتياطي المضغوط لقاعدة البيانات مع إمكانية الاستعادة.
-
-### 🛠️ البنية التقنية (Tech Stack)
-- **Framework:** Flutter (Channel stable, 3.24+)
-- **Language:** Dart 3.5+
-- **Database:** SQLite (`sqflite`) with schema migration support (V1 -> V4)
-- **State Management & Architecture:** Layered Architecture (Clean Architecture - Data / Models / Repositories / Screens)
-- **PDF Engine:** Custom RTL/Arabic PDF reporting engine using `pdf` & `printing` with Arabic fonts (`NotoNaskhArabic`, `tahoma`).
+### ✨ أبرز المميزات
+- **🏢 تعدد المؤسسات مع عزل تام للبيانات (Multi-Tenancy):** إنشاء وإدارة شركات متعددة، تخصيص الشعار والترويسة والرقم الضريبي لكل مؤسسة، والتبديل السريع بينها دون أي تداخل في الدفاتر.
+- **📊 شجرة حسابات وقيود مزدوجة صارمة:** دليل حسابات هرمي من 4 مستويات (أصول، خصوم، حقوق ملكية، إيرادات، مصروفات)، أرصدة افتتاحية، وقيود يومية لا تُرحّل إلا بتوازن تام (مدين = دائن).
+- **🧾 المبيعات والمشتريات والسندات:** فواتير مبيعات ومشتريات مع الضرائب والخصومات، إدارة العملاء والموردين، وسندات القبض والصرف المرتبطة بالفواتير.
+- **📦 إدارة المخزون والمستودعات:** تصنيفات الأصناف، وحدات القياس، مستودعات متعددة، حركات الوارد والصادر والجرد الفعلي، وتقييم المخزون بالمتوسط المرجح.
+- **🏦 النقدية والبنوك وأسعار الصرف:** إدارة الصناديق والحسابات البنكية، التحويلات النقدية، المطابقة البنكية، وفروق العملات الأجنبية المحققة.
+- **📑 التقارير المالية الختامية ومحرك PDF عربي:** ميزان المراجعة، الأستاذ العام، قائمة الدخل، الميزانية العمومية، كشوفات الحسابات، وتقارير المستودعات مع تصدير PDF احترافي داعم للغة العربية RTL.
+- **🔐 الأمان والنسخ الاحتياطي:** تسجيل دخول محلي مشفر بـ SHA-256 مع رمز استرداد (`ALGABRI-XXXX-XXXX`)، قفل التطبيق برمز PIN، سجل التدقيق (Audit Trail)، ونسخ احتياطي واستعادة آمنة لقاعدة البيانات.
+- **🎨 واجهة Material 3 متكيفة:** تصميم مالي احترافي بهوية **Algabri**، يدعم الوضع الفاتح والوضع الليلي والنظام التلقائي، مع تخطيط متجاوب للهواتف والأجهزة اللوحية.
 
 ---
 
 <a name="-english"></a>
 ## 🇬🇧 English
 
-### 📖 Overview
-**Algabri ERP** is a professional, offline-first accounting, finance, inventory, and ERP solution tailored for small and medium enterprises. Built from the ground up using Flutter, it features full multi-tenancy (multi-organization), standard double-entry bookkeeping, invoicing, inventory tracking, financial statements, and native Arabic PDF generation.
+### 📖 Executive Overview
+**Algabri ERP** is a commercial-grade, offline-first Accounting, Finance, Inventory, and ERP application built with Flutter for small and medium-sized enterprises. It combines strict **double-entry bookkeeping** and **fixed-point financial precision** with a modern Material 3 interface inspired by leading enterprise FinTech platforms.
 
-### 🌟 Key Capabilities & Feature Matrix
+Designed to operate **100% offline**, Algabri ERP stores all ledgers locally in SQLite with multi-organization data isolation, SHA-256 credential & backup verification, and native Arabic/English RTL/LTR support.
 
-| Category | Feature | Description | Implementation Status |
-|----------|---------|-------------|:---------------------:|
-| **Organization** | Multi-Organization | Create, switch, and manage independent companies | **WORKING** |
-| **Organization** | Data Isolation | Complete partition of financial data per company | **WORKING** |
-| **Accounting** | Chart of Accounts | 4-level hierarchical account tree | **WORKING** |
-| **Accounting** | Journal Entries | Double-entry journals with validation | **WORKING** |
-| **Accounting** | Cash & Bank | Cash registers, bank accounts & transfers | **WORKING** |
-| **Accounting** | Opening Balances | Fiscal opening balance configuration | **WORKING** |
-| **Invoicing** | Sales & Purchases | Invoices with line items, tax, and discounts | **WORKING** |
-| **Invoicing** | Payments & Receipts | Cash/bank vouchers linked to invoices | **WORKING** |
-| **Invoicing** | PDF Export | High-quality Arabic PDF invoices | **WORKING** |
-| **Inventory** | Products & Units | Item directory, categories, and measurement units | **WORKING** |
-| **Inventory** | Warehouses & Stock | Stock movements, inward/outward, stock count | **WORKING** |
-| **Reports** | Trial Balance | Real-time debit/credit verification | **WORKING** |
-| **Reports** | General Ledger | Comprehensive account transaction history | **WORKING** |
-| **Reports** | Income Statement | Revenue, expenses, and net profit/loss | **WORKING** |
-| **Reports** | Balance Sheet | Assets, liabilities, and equity structure | **WORKING** |
-| **Reports** | Cash & Bank Flow | Cash flow statements and bank reconciliation | **WORKING** |
-| **Security** | Authentication | Password authentication, recovery code, app lock | **WORKING** |
-| **Backup** | Local Backup | Compressed encrypted database backup & restore | **WORKING** |
+### 🌟 Core Capabilities
+
+| Module | Capabilities | Status |
+|---|---|---:|
+| **Multi-Organization** | Independent companies, custom logos/headers, strict foreign-key data isolation | **Production Ready** |
+| **General Ledger** | 4-level hierarchical Chart of Accounts, opening balances, balanced double-entry journals | **Production Ready** |
+| **Invoicing & Parties** | Sales & purchase invoices, tax & discounts, customers, suppliers, aging & statements | **Production Ready** |
+| **Cash & Banking** | Cash registers, bank accounts, inter-account transfers, bank reconciliation, multi-currency forex | **Production Ready** |
+| **Inventory & WMS** | Items, categories, units of measure, multi-warehouse stock movements, stocktaking, weighted average cost | **Production Ready** |
+| **Financial Statements** | Trial Balance, General Ledger, Income Statement, Balance Sheet, Cash Flow, 12 Inventory Reports | **Production Ready** |
+| **PDF & Reporting** | Native Arabic RTL PDF engine (`NotoNaskhArabic` / `Tahoma`) + printable HTML reports | **Production Ready** |
+| **Security & Backup** | Salted SHA-256 auth, offline recovery codes (`ALGABRI-XXXX-XXXX`), PIN lock, audit log, SHA-256 backups | **Production Ready** |
+| **Design System** | Centralized Material 3 tokens (`AppTheme`, `FinancialColors`), Light & Dark modes, responsive tablet/mobile layout | **Production Ready** |
 
 ---
 
-## 📂 Project Architecture / هيكلية المشروع
+<a name="-architecture--هيكلية-المشروع"></a>
+## 📂 Architecture / هيكلية المشروع
 
 ```text
-abu_ali/
-├── android/                 # Android native platform code
-├── assets/                  # Arabic typography fonts & graphic assets
-│   ├── fonts/               # NotoNaskhArabic, Tahoma for PDF rendering
-│   └── images/              # App branding and icons
-├── lib/                     # Application source code
-│   ├── core/                # Core utilities, theme, and SQLite DB migrations
-│   │   ├── constants/       # App colors, database contracts & tables
-│   │   ├── database/        # DatabaseHelper, migrations v1 to v4
-│   │   ├── services/        # Native share & platform services
-│   │   ├── theme/           # Design system & Arabic typography
-│   │   └── utils/           # Currency, date, and number formatters
-│   ├── features/            # Feature-driven modular structure
-│   │   ├── accounts/        # Chart of accounts, banks, transfers
-│   │   ├── auth/            # Login, security code, lock screen
-│   │   ├── dashboard/       # Executive summary & quick actions
-│   │   ├── inventory/       # Products, categories, warehouses, stock count
+Algbri ERP/
+├── android/                 # Android native configuration, Adaptive Icons & Built-in Kotlin (AGP 9.3.1)
+├── assets/                  # Bundled offline Arabic fonts (NotoNaskhArabic, Tahoma) & brand assets
+├── lib/
+│   ├── core/
+│   │   ├── constants/       # Database contract (30 tables, fixed-point scale factors)
+│   │   ├── database/        # SQLite helper & schema migrations (V1 -> V4)
+│   │   ├── localization/    # Bilingual Arabic/English dictionary (AppStrings)
+│   │   ├── services/        # Native platform & share services
+│   │   ├── theme/           # Algabri Design System (AppBranding, AppColors, FinancialColors, AppTheme, Typography)
+│   │   ├── utils/           # Tabular currency & number formatters
+│   │   └── widgets/         # Reusable enterprise components (AppCard, FinancialKpiCard, StatusBadge, AlgabriLogo)
+│   ├── features/            # Modular feature-first architecture (12 ERP modules)
+│   │   ├── accounts/        # Chart of accounts, cash/bank & transfers
+│   │   ├── auth/            # Splash, login, first-time setup & offline recovery
+│   │   ├── dashboard/       # Executive KPIs, quick actions, recent entries & adaptive nav
+│   │   ├── exchange_rates/  # Multi-currency exchange rates & converter
+│   │   ├── fixed_assets/    # Fixed assets registry
+│   │   ├── inventory/       # Items, categories, units, warehouses, stocktaking & 12 reports
 │   │   ├── invoices/        # Sales & purchase invoicing
 │   │   ├── journal/         # Double-entry manual journal entries
-│   │   ├── organization/    # Multi-tenant organization manager
-│   │   ├── parties/         # Customers and suppliers management
-│   │   ├── payments/        # Receipt & payment vouchers
-│   │   ├── reports/         # Financial statements & Arabic PDF generator
-│   │   └── settings/        # Audit logs, backup/restore, security settings
-│   └── main.dart            # App bootstrap & service initialization
-├── screenshots/             # Application visual previews
-├── test/                    # Comprehensive unit & widget test suite (136 tests)
-├── pubspec.yaml             # Flutter dependencies declaration
-└── README.md                # Documentation & Getting Started guide
+│   │   ├── opening_balances/# Fiscal opening balances
+│   │   ├── organizations/   # Multi-tenant company & document branding management
+│   │   ├── parties/         # Customers & suppliers directory
+│   │   ├── payments/        # Receipt & payment vouchers with invoice allocation
+│   │   ├── reports/         # Financial statements, audit log & Arabic PDF engine
+│   │   └── settings/        # Appearance, security, PIN lock, fiscal periods & backup/restore
+│   └── main.dart            # Application bootstrap, theme & locale controller, app-lock lifecycle
+├── test/                    # 142 automated unit, database, PDF, and widget tests
+└── pubspec.yaml             # Dependencies & asset declarations
 ```
 
 ---
 
-## ⚡ Getting Started & Installation / التثبيت والتشغيل
+<a name="-getting-started--التثبيت-والتشغيل"></a>
+## ⚡ Getting Started / التثبيت والتشغيل
 
 ### Prerequisites / المتطلبات
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) (version 3.24 or newer)
-- Android SDK (API 34 / Android 14 recommended)
-- Java Development Kit (JDK 17)
+- **Flutter SDK:** `3.50.1+` (Stable channel)
+- **Android SDK:** API 36 / Gradle `9.5.0` / AGP `9.3.1`
+- **JDK:** Java 17
 
-### Step-by-Step Setup / خطوات الإعداد
+### Setup & Verification / خطوات التشغيل والفحص
 
 1. **Clone the repository / استنساخ المستودع:**
    ```bash
-   git clone https://github.com/ENG-Ebraheem/abu-ali-erp.git
-   cd abu-ali-erp
+   git clone https://github.com/AhmedAljbry/Algabri-ERP.git
+   cd Algabri-ERP
    ```
 
-2. **Install Flutter packages / تثبيت الحزم:**
+2. **Install dependencies / تثبيت الحزم:**
    ```bash
    flutter pub get
    ```
 
-3. **Verify environment / فحص البيئة:**
-   ```bash
-   flutter doctor
-   ```
-
-4. **Run static analysis / فحص جودة الكود:**
+3. **Run static analysis / فحص جودة الكود:**
    ```bash
    flutter analyze
    ```
 
-5. **Run test suite / تشغيل الاختبارات:**
+4. **Run automated test suite / تشغيل الاختبارات (142 اختباراً):**
    ```bash
    flutter test
    ```
-   *(All 136 automated tests should pass)*
 
-6. **Run on Device or Emulator / تشغيل التطبيق:**
+5. **Run on device or emulator / تشغيل التطبيق:**
    ```bash
    flutter run
    ```
 
-7. **Build Release APK / بناء حزمة الإنتاج:**
+6. **Build Release APK / بناء حزمة الإنتاج:**
    ```bash
    flutter build apk --release
    ```
-   The generated APK will be available at:
-   `build/app/outputs/flutter-apk/app-release.apk`
+   Output: `build/app/outputs/flutter-apk/app-release.apk`
 
 ---
 
-## 🔒 Security & Exclusions Notice / إشعار الأمان والاستثناءات
-
-This repository is curated to maintain clean open-source standards:
-- Generated build directories (`build/`, `.dart_tool/`) are strictly excluded.
-- User data, real transactions, and active SQLite database files (`*.sqlite`, `*.db`) are excluded.
-- Private keystores, passwords, and sensitive API credentials are not committed.
+## 🔒 Security & Data Integrity / الأمان وسلامة البيانات
+- **Fixed-Point Financial Math:** Monetary values are stored as scaled integer minor units (`INTEGER`)—eliminating floating-point rounding drift.
+- **Double-Entry Validation:** Unbalanced entries cannot be posted to the General Ledger.
+- **Offline Privacy:** Zero mandatory cloud dependencies; user databases (`*.db`, `*.sqlite`), keystores, and credentials are excluded from version control.
 
 ---
 
 ## 📄 License / الترخيص
-
-This project is proprietary software developed for business operations. Please consult the repository owner for licensing terms, permissions, and commercial usage.
+This project is proprietary software developed for commercial and enterprise accounting operations. Please contact the repository owner for licensing terms and usage permissions.
 
 ---
 
-**تم التطوير من قبل Eng. Ahmed Algabri • Developed by Eng. Ahmed Algabri**
+<div align="center">
+
+**تم التطوير من قبل Eng. Ahmed Algabri**  
+**Developed by Eng. Ahmed Algabri**
+
+</div>
