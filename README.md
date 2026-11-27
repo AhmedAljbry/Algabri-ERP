@@ -1,5 +1,18 @@
 <div align="center">
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="screenshots/mockups/cinematic-app-icon.png"><img src="screenshots/mockups/cinematic-app-icon.png" width="420" alt="أيقونة الجبري ERP ثلاثية الأبعاد على قاعدة حجرية / 3D Algabri ERP app icon on stone" /></a>
+      <br /><strong>أيقونة الجبري ERP</strong><br />Algabri ERP App Icon
+    </td>
+    <td align="center" width="50%">
+      <a href="screenshots/mockups/cinematic-phone.png"><img src="screenshots/mockups/cinematic-phone.png" width="420" alt="شعار الجبري ERP على هاتف بإضاءة سينمائية / Algabri ERP logo on a cinematically lit phone" /></a>
+      <br /><strong>الجبري ERP على الهاتف</strong><br />Algabri ERP on Mobile
+    </td>
+  </tr>
+</table>
+
 # 🏛️ Algabri ERP — الجبري للمحاسبة وإدارة الأعمال
 
 ### **Smart Accounting. Better Business. • محاسبة ذكية، أعمال أفضل.**
@@ -26,16 +39,6 @@
 ## موكابات التطبيق / App Mockups
 
 <table>
-  <tr>
-    <td align="center" width="50%">
-      <a href="screenshots/mockups/cinematic-app-icon.png"><img src="screenshots/mockups/cinematic-app-icon.png" width="420" alt="أيقونة الجبري ERP ثلاثية الأبعاد على قاعدة حجرية / 3D Algabri ERP app icon on stone" /></a>
-      <br /><strong>أيقونة الجبري ERP</strong><br />Algabri ERP App Icon
-    </td>
-    <td align="center" width="50%">
-      <a href="screenshots/mockups/cinematic-phone.png"><img src="screenshots/mockups/cinematic-phone.png" width="420" alt="شعار الجبري ERP على هاتف بإضاءة سينمائية / Algabri ERP logo on a cinematically lit phone" /></a>
-      <br /><strong>الجبري ERP على الهاتف</strong><br />Algabri ERP on Mobile
-    </td>
-  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="screenshots/mockups/financial-reports.png"><img src="screenshots/mockups/financial-reports.png" width="420" alt="موكاب التقارير والقوائم المالية / Financial Reports Mockup" /></a>
