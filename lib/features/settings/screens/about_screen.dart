@@ -108,6 +108,37 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
+          const SizedBox(height: 16),
+
+          // Developer Attribution
+          AppCard(
+            child: Row(
+              children: [
+                Icon(Icons.code_rounded,
+                    color: AppColors.accentOf(context), size: 28),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'تطوير النظام',
+                        style: TextStyle(
+                            fontSize: 13.5, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'تم التطوير من قبل Eng. Ahmed Algabri',
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            color: AppColors.textSecondaryOf(context)),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 24),
         ],
       ),

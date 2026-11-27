@@ -188,4 +188,4 @@ This project is proprietary software developed for business operations. Please c
 
 ---
 
-**Developed with ❤️ by Eng. Ebraheem**
+**تم التطوير من قبل Eng. Ahmed Algabri • Developed by Eng. Ahmed Algabri**
