@@ -2,7 +2,7 @@
 
 توضح لقطات تطبيق Android مسار العمل من تسجيل الدخول واختيار المؤسسة إلى إعداد الحسابات وقراءة التقارير المالية. اضغط على أي لقطة لعرضها بالحجم الكامل.
 
-[صفحة المشروع](../README.md) · [إصدارات Android على GitHub](https://github.com/AhmedAljbry/Algabri-ERP/releases)
+[صفحة المشروع](../README.md) · [موكابات التطبيق](../README.md#app-mockups) · [إصدارات Android على GitHub](https://github.com/AhmedAljbry/Algabri-ERP/releases)
 
 [تسجيل الدخول ولوحة التحكم](#dashboard) · [المؤسسات والشركات](#organizations) · [دليل الحسابات](#accounts) · [مركز التقارير](#reports) · [أمثلة من القوائم المالية والبنوك](#report-examples) · [الإعدادات والأمان](#settings)
 

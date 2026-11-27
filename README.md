@@ -21,6 +21,23 @@
 
 ---
 
+<a name="app-mockups"></a>
+
+## موكابات التطبيق / App Mockups
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="screenshots/mockups/financial-reports.png"><img src="screenshots/mockups/financial-reports.png" width="420" alt="موكاب التقارير والقوائم المالية / Financial Reports Mockup" /></a>
+      <br /><strong>التقارير والقوائم المالية</strong><br />Financial Reports
+    </td>
+    <td align="center" width="50%">
+      <a href="screenshots/mockups/dashboard.png"><img src="screenshots/mockups/dashboard.png" width="420" alt="موكاب لوحة التحكم والملخص المالي / Dashboard Mockup" /></a>
+      <br /><strong>لوحة التحكم والملخص المالي</strong><br />Dashboard
+    </td>
+  </tr>
+</table>
+
 ## شاشات التطبيق / Android Screenshots
 
 <table>
