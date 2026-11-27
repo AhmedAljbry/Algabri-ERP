@@ -15,16 +15,32 @@
   <img src="https://img.shields.io/badge/Tests-142%20Passing-059669?style=for-the-badge" alt="Tests" />
 </p>
 
-[🇸🇦 العربية](#-العربية) • [🇬🇧 English](#-english) • [🎨 Design System](#-design-system--نظام-التصميم) • [🛡️ Engineering Guarantees](#️-engineering--accounting-guarantees) • [📂 Architecture](#-architecture--هيكلية-المشروع) • [⚡ Setup](#-getting-started--التثبيت-والتشغيل)
+[🇸🇦 العربية](#-العربية) • [🇬🇧 English](#-english) • [معرض الشاشات](screenshots/README.md) • [🎨 Design System](#-design-system--نظام-التصميم) • [🛡️ Engineering Guarantees](#️-engineering--accounting-guarantees) • [📂 Architecture](#-architecture--هيكلية-المشروع) • [⚡ Setup](#-getting-started--التثبيت-والتشغيل)
 
 </div>
 
 ---
 
-<p align="center">
-  <img src="screenshots/dashboard.jpg" alt="Algabri ERP Executive Dashboard" width="48%" />
-  <img src="screenshots/accounting.jpg" alt="Algabri ERP Accounting & Reports" width="48%" />
-</p>
+## شاشات التطبيق / Android Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="screenshots/android/reports-overview.jpg"><img src="screenshots/android/reports-overview.jpg" width="180" alt="التقارير والقوائم المالية / Financial Reports" /></a>
+      <br /><strong>التقارير المالية</strong><br />Financial Reports
+    </td>
+    <td align="center" width="33%">
+      <a href="screenshots/android/accounts-tree.jpg"><img src="screenshots/android/accounts-tree.jpg" width="180" alt="شجرة الحسابات / Chart of Accounts" /></a>
+      <br /><strong>شجرة الحسابات</strong><br />Chart of Accounts
+    </td>
+    <td align="center" width="33%">
+      <a href="screenshots/android/dashboard.jpg"><img src="screenshots/android/dashboard.jpg" width="180" alt="لوحة التحكم والملخص المالي / Dashboard" /></a>
+      <br /><strong>لوحة التحكم</strong><br />Dashboard
+    </td>
+  </tr>
+</table>
+
+[معرض شاشات التطبيق مع الشرح العربي](screenshots/README.md) · [نسخة Android التجريبية / Android Beta](https://github.com/AhmedAljbry/Algabri-ERP/releases/tag/v1.0.0-beta.1)
 
 ---
 
@@ -164,7 +180,7 @@ flutter test
 # 5. Launch on connected device or emulator
 flutter run
 
-# 6. Build production Release APK
+# 6. Build a release-mode APK for local testing
 flutter build apk --release
 ```
 
