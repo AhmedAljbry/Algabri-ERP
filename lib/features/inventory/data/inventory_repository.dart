@@ -1235,10 +1235,16 @@ class InventoryRepository {
     // 6. Execute atomic transaction
     await db.transaction((txn) async {
       // A. Post journal entry if generated
-      if (journalEntry != null && glLines.isNotEmpty) {
+      final je = journalEntry;
+      if (je != null && glLines.isNotEmpty) {
+        // Insert as DRAFT, add lines, then promote to POSTED (the DB trigger
+        // forbids adding lines to an already POSTED entry).
+        final headerMap = je.toMap();
+        headerMap['status'] = JournalEntryStatus.draft;
+        headerMap['posted_at'] = null;
         await txn.insert(
           DatabaseConstants.tableJournalEntries,
-          journalEntry.toMap(),
+          headerMap,
         );
         for (final l in glLines) {
           await txn.insert(
@@ -1246,6 +1252,16 @@ class InventoryRepository {
             l.toMap(),
           );
         }
+        await txn.update(
+          DatabaseConstants.tableJournalEntries,
+          {
+            'status': JournalEntryStatus.posted,
+            'posted_at': now,
+            'updated_at': now,
+          },
+          where: 'id = ? AND organization_id = ?',
+          whereArgs: [je.id, je.organizationId],
+        );
       }
 
       // B. Insert stock movements
@@ -1377,7 +1393,7 @@ class InventoryRepository {
           'total_cost': finalTotalCost,
           'journal_entry_id': journalEntry?.id,
           'posted_at': now,
-          'posted_by': 'abu-ali',
+          'posted_by': 'algabri',
         },
         where: 'id = ? AND organization_id = ?',
         whereArgs: [doc.id, organizationId],
@@ -1392,7 +1408,7 @@ class InventoryRepository {
           'record_id': doc.id,
           'action': 'POST',
           'new_values': 'ترحيل ${doc.documentTypeLabelAr} رقم ${doc.documentNumber}',
-          'user_id': 'abu-ali',
+          'user_id': 'algabri',
           'created_at': now,
         },
       );
@@ -1534,6 +1550,17 @@ class InventoryRepository {
 
     final trackableItems = items.where((i) => i.trackInventory && !i.isService).toList();
 
+    // Capture system quantities and costs BEFORE opening the transaction:
+    // these helpers use the main connection and would deadlock if awaited
+    // inside db.transaction().
+    final snapshots = <String, List<int>>{};
+    for (final it in trackableItems) {
+      final sysQty =
+          await getItemStock(it.id, organizationId, warehouseId: warehouseId);
+      final avgCost = await getItemWeightedAverageCost(it.id, organizationId);
+      snapshots[it.id] = [sysQty, avgCost];
+    }
+
     await db.transaction((txn) async {
       await txn.insert(
         DatabaseConstants.tableStocktakingSessions,
@@ -1551,9 +1578,8 @@ class InventoryRepository {
       );
 
       for (final it in trackableItems) {
-        final sysQty = await getItemStock(it.id, organizationId,
-            warehouseId: warehouseId);
-        final avgCost = await getItemWeightedAverageCost(it.id, organizationId);
+        final sysQty = snapshots[it.id]![0];
+        final avgCost = snapshots[it.id]![1];
 
         await txn.insert(
           DatabaseConstants.tableStocktakingLines,

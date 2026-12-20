@@ -344,16 +344,20 @@ class JournalRepository {
     final postedAt = autoPost ? now : entry.postedAt;
 
     await db.transaction((txn) async {
-      // 1. Insert or update header
+      // 1. Insert or update header.
+      // The header is ALWAYS written as DRAFT first: the database trigger
+      // trg_journal_entry_lines_prevent_insert_posted forbids adding lines to
+      // a POSTED entry, so the status is switched to POSTED only after the
+      // lines are in place (step 3b), inside the same transaction.
       final headerMap = entry
           .copyWith(
-            status: status,
+            status: 'DRAFT',
             totalBaseDebit: totalBaseDebit,
             totalBaseCredit: totalBaseCredit,
-            postedAt: postedAt,
             updatedAt: now,
           )
           .toMap();
+      headerMap['posted_at'] = null;
 
       if (headerMap['created_at'] == null ||
           (headerMap['created_at'] as String).isEmpty) {
@@ -387,6 +391,16 @@ class JournalRepository {
           DatabaseConstants.tableJournalEntryLines,
           lineMap,
           conflictAlgorithm: ConflictAlgorithm.abort,
+        );
+      }
+
+      // 3b. Promote to the final status now that all lines exist.
+      if (status != 'DRAFT') {
+        await txn.update(
+          DatabaseConstants.tableJournalEntries,
+          {'status': status, 'posted_at': postedAt, 'updated_at': now},
+          where: 'id = ? AND organization_id = ?',
+          whereArgs: [entry.id, entry.organizationId],
         );
       }
 
@@ -499,12 +513,11 @@ class JournalRepository {
           'fiscal_period_id': entry.fiscalPeriodId,
           'entry_date': DateTime.now().toIso8601String().split('T').first,
           'entry_type': entry.entryType,
-          'status': 'POSTED',
+          'status': 'DRAFT', // promoted to POSTED after its lines (step 3b)
           'reference': entry.entryNumber,
           'narration': 'قيد عكسي للقيد رقم ${entry.entryNumber}: $reason',
           'total_base_debit': entry.totalBaseCredit,
           'total_base_credit': entry.totalBaseDebit,
-          'posted_at': now,
           'created_at': now,
           'updated_at': now,
         },
@@ -533,6 +546,18 @@ class JournalRepository {
           },
         );
       }
+
+      // 3b. Finalise the reversal entry. The original entry was marked
+      //     VOIDED (excluded from every report), so the reversal must be
+      //     VOIDED too: if it were POSTED the amount would be removed twice
+      //     from the ledger. Both records stay in the audit trail and net to
+      //     zero.
+      await txn.update(
+        DatabaseConstants.tableJournalEntries,
+        {'status': 'VOIDED', 'posted_at': now, 'updated_at': now},
+        where: 'id = ? AND organization_id = ?',
+        whereArgs: [revId, organizationId],
+      );
 
       // 4. Audit log
       await txn.insert(

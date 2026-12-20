@@ -7,6 +7,7 @@ import 'migrations/migration_v2_to_v3.dart';
 import 'migrations/migration_v3_to_v4.dart';
 
 class DatabaseHelper {
+  static String? databaseNameOverride;
   DatabaseHelper._();
 
   static final DatabaseHelper instance = DatabaseHelper._();
@@ -25,7 +26,8 @@ class DatabaseHelper {
 
   Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
-    final path = p.join(databasePath, DatabaseConstants.databaseName);
+    final path = p.join(
+        databasePath, databaseNameOverride ?? DatabaseConstants.databaseName);
 
     final db = await openDatabase(
       path,
