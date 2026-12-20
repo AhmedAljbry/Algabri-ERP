@@ -42,6 +42,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final JournalRepository _journalRepo = JournalRepository();
 
   int _currentNavIndex = 0;
+
+  /// Bumped every time the user opens the Chart of Accounts tab so the screen
+  /// reloads its balances (tabs live in an IndexedStack and are otherwise
+  /// loaded only once, which showed stale balances after posting).
+  int _accountsReloadToken = 0;
   Organization? _activeOrg;
   String _selectedOrganization = 'جارِ التحميل...';
   String _selectedCurrency = 'ريال يمني (YER)';
@@ -365,12 +370,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _onBottomNavTapped(int index) {
-    setState(() => _currentNavIndex = index);
+    setState(() {
+      if (index == 2 && _currentNavIndex != 2) _accountsReloadToken++;
+      _currentNavIndex = index;
+    });
   }
 
   Future<void> _handleQuickAction(String actionTitle) async {
     if (actionTitle == 'إضافة حساب') {
-      setState(() => _currentNavIndex = 2);
+      setState(() {
+        if (_currentNavIndex != 2) _accountsReloadToken++;
+        _currentNavIndex = 2;
+      });
       return;
     }
 
@@ -495,7 +506,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         // Index 2: Chart of Accounts
         AccountsScreen(
-          key: ValueKey('accounts_$activeId'),
+          key: ValueKey('accounts_${activeId}_$_accountsReloadToken'),
           organizationId: _activeOrg?.id,
           onBackToDashboard: () => setState(() => _currentNavIndex = 0),
         ),
