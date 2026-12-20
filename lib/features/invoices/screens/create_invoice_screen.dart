@@ -209,22 +209,31 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
     line.taxController.addListener(() => setState(() {}));
   }
 
-  void _addLine() {
-    String? defaultAccId;
-    if (_isSalesKind) {
-      defaultAccId = _accounts
-          .where((a) => a.accountCode == '4101' || a.accountType == 'REVENUE')
-          .map((a) => a.id)
-          .firstOrNull;
-    } else {
-      defaultAccId = _accounts
-          .where((a) => a.accountCode == '5101' || a.accountType == 'EXPENSE')
-          .map((a) => a.id)
-          .firstOrNull;
-    }
-    defaultAccId ??= _accounts.firstOrNull?.id;
+  /// Accounts that have sub-accounts are "header" accounts: the journal
+  /// refuses to post to them, so they must not be offered or pre-selected.
+  Set<String> get _parentAccountIds =>
+      _accounts.map((a) => a.parentId).whereType<String>().toSet();
 
-    final line = _InvoiceLineDraft(accountId: defaultAccId);
+  bool _isPostableAccount(AccountModel a) => !_parentAccountIds.contains(a.id);
+
+  String? _defaultLineAccountId() {
+    final postable = _accounts.where(_isPostableAccount).toList();
+    final wantedType = _isSalesKind ? 'REVENUE' : 'EXPENSE';
+    final wantedCode = _isSalesKind ? '4101' : '5101';
+    return postable
+            .where((a) => a.accountCode == wantedCode)
+            .map((a) => a.id)
+            .firstOrNull ??
+        postable
+            .where((a) => a.accountType == wantedType)
+            .map((a) => a.id)
+            .firstOrNull ??
+        postable.firstOrNull?.id ??
+        _accounts.firstOrNull?.id;
+  }
+
+  void _addLine() {
+    final line = _InvoiceLineDraft(accountId: _defaultLineAccountId());
     _bindLineListeners(line);
     setState(() => _lines.add(line));
   }
@@ -342,18 +351,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
         });
 
         if (_lines.isNotEmpty && _lines.first.accountId == null) {
-          final defaultAccId = _isSalesKind
-              ? _accounts
-                  .where((a) =>
-                      a.accountCode == '4101' || a.accountType == 'REVENUE')
-                  .map((a) => a.id)
-                  .firstOrNull
-              : _accounts
-                  .where((a) =>
-                      a.accountCode == '5101' || a.accountType == 'EXPENSE')
-                  .map((a) => a.id)
-                  .firstOrNull;
-          _lines.first.accountId = defaultAccId ?? _accounts.firstOrNull?.id;
+          _lines.first.accountId = _defaultLineAccountId();
         }
 
         ScaffoldMessenger.of(context).showSnackBar(
@@ -465,9 +463,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
         taxAmount: _totalTaxMinor,
         discountAmount: _totalDiscountMinor,
         totalAmount: _totalFinalMinor,
-        status: autoPost ? 'POSTED' : 'DRAFT',
-        paymentStatus: _isCash && autoPost ? 'PAID' : 'UNPAID',
-        paidAmount: _isCash && autoPost ? _totalFinalMinor : 0,
+        // Always saved as a draft first: postInvoice() rejects an invoice that
+        // is already POSTED, and it sets status / payment itself when posting.
+        status: 'DRAFT',
+        paymentStatus: 'UNPAID',
+        paidAmount: 0,
         notes: _notesController.text.trim().isEmpty
             ? null
             : _notesController.text.trim(),
@@ -1068,9 +1068,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   : 'حساب المصروف أو الأصل أو المشتريات *',
             ),
             items: _accounts
-                .where((a) => _isSalesKind
-                    ? a.accountType == 'REVENUE'
-                    : (a.accountType == 'EXPENSE' || a.accountType == 'ASSET'))
+                .where((a) =>
+                    (_isSalesKind
+                        ? a.accountType == 'REVENUE'
+                        : (a.accountType == 'EXPENSE' ||
+                            a.accountType == 'ASSET')) &&
+                    (_isPostableAccount(a) || a.id == line.accountId))
                 .map((a) => DropdownMenuItem(
                       value: a.id,
                       child: Text('${a.accountCode} - ${a.accountNameAr}'),
