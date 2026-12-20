@@ -13,6 +13,7 @@ import 'about_screen.dart';
 import 'accountant_profile_screen.dart';
 import 'audit_trail_screen.dart';
 import 'backup_restore_screen.dart';
+import '../../maintenance/screens/orphan_postings_screen.dart';
 import 'fiscal_periods_screen.dart';
 import 'notifications_screen.dart';
 import 'security_settings_screen.dart';
@@ -314,6 +315,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             builder: (_) => BackupRestoreScreen(
                               organizationId: _activeOrg?.id,
                             ),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 10),
+
+                    _buildSettingCard(
+                      title: 'إصلاح العمليات بلا قيد محاسبي',
+                      subtitle:
+                          'يعرض فواتير وسندات مرحّلة لكن بلا قيد، ويُصلح الآمن منها بعد تأكيدك',
+                      icon: Icons.build_circle_rounded,
+                      color: const Color(0xFF7C3AED),
+                      bgColor: const Color(0xFFF5F3FF),
+                      onTap: () {
+                        final orgId = _activeOrg?.id;
+                        if (orgId == null) return;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                OrphanPostingsScreen(organizationId: orgId),
                           ),
                         );
                       },
