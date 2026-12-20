@@ -432,6 +432,7 @@ class _CreateStockDocumentScreenState extends State<CreateStockDocumentScreen> {
             children: [
               Expanded(
                 child: DropdownButtonFormField<String>(
+                  isExpanded: true,
                   value: _documentType,
                   decoration: const InputDecoration(labelText: 'نوع السند *'),
                   items: const [

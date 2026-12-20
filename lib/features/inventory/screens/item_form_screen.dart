@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:abu_ali/core/constants/app_colors.dart';
-import 'package:abu_ali/core/constants/database_constants.dart';
+import 'package:algabri_erp/core/constants/app_colors.dart';
+import 'package:algabri_erp/core/constants/database_constants.dart';
 import '../data/inventory_repository.dart';
 import '../models/item_category_model.dart';
 import '../models/item_model.dart';
@@ -441,6 +441,7 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<String?>(
+                              isExpanded: true,
                               value: _selectedCategoryId,
                               decoration: const InputDecoration(labelText: 'التصنيف'),
                               items: [
@@ -460,6 +461,7 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<String>(
+                              isExpanded: true,
                               value: _selectedItemType,
                               decoration: const InputDecoration(labelText: 'نوع الصنف *'),
                               items: const [
@@ -506,6 +508,7 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<String>(
+                              isExpanded: true,
                               value: _selectedBaseUnitId,
                               decoration: const InputDecoration(
                                 labelText: 'الوحدة الأساسية الصغرى *',
@@ -525,6 +528,7 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<String>(
+                              isExpanded: true,
                               value: _selectedDefaultWarehouseId,
                               decoration: const InputDecoration(
                                 labelText: 'المستودع الافتراضي',
@@ -579,12 +583,14 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'وحدات التحويل الإضافية (كرتون، طرد، درزن...):',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textPrimaryOf(context),
+                          Expanded(
+                            child: Text(
+                              'وحدات التحويل الإضافية (كرتون، طرد، درزن...):',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textPrimaryOf(context),
+                              ),
                             ),
                           ),
                           TextButton.icon(

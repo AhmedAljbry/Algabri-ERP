@@ -1385,14 +1385,13 @@ class InventoryRepository {
       await txn.insert(
         DatabaseConstants.tableAuditLogs,
         {
-          'id': 'audit_stk_${doc.id}_$now',
           'organization_id': organizationId,
-          'entity_name': DatabaseConstants.tableStockDocuments,
-          'entity_id': doc.id,
+          'table_name': DatabaseConstants.tableStockDocuments,
+          'record_id': doc.id,
           'action': 'POST',
-          'performed_by': 'abu-ali',
-          'performed_at': now,
-          'details': 'ترحيل ${doc.documentTypeLabelAr} رقم ${doc.documentNumber}',
+          'new_values': 'ترحيل ${doc.documentTypeLabelAr} رقم ${doc.documentNumber}',
+          'user_id': 'abu-ali',
+          'created_at': now,
         },
       );
     });
