@@ -811,16 +811,17 @@ class PaymentRepository {
     final db = await _db;
     final now = DateTime.now().toIso8601String();
 
-    await db.transaction((txn) async {
-      // 1. Reverse GL Entry with immutable reversal audit
-      if (pay.journalEntryId != null) {
-        await _journalRepo.reverseJournalEntry(
-          id: pay.journalEntryId!,
-          organizationId: organizationId,
-          reason: 'إلغاء السند ${pay.paymentNumber}: $reason',
-        );
-      }
+    // 1. Reverse GL Entry first (atomic on its own; must NOT be nested in
+    //    db.transaction() because it uses the main connection -> deadlock).
+    if (pay.journalEntryId != null) {
+      await _journalRepo.reverseJournalEntry(
+        id: pay.journalEntryId!,
+        organizationId: organizationId,
+        reason: 'إلغاء السند ${pay.paymentNumber}: $reason',
+      );
+    }
 
+    await db.transaction((txn) async {
       // 2. Rollback invoice allocations
       for (final alloc in pay.allocations) {
         final invRes = await txn.query(

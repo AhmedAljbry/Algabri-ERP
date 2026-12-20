@@ -966,16 +966,18 @@ class InvoiceRepository {
     final db = await _db;
     final now = DateTime.now().toIso8601String();
 
-    await db.transaction((txn) async {
-      if (inv.isPosted && inv.journalEntryId != null) {
-        // Reverse GL Entry with immutable reversal audit
-        await _journalRepo.reverseJournalEntry(
-          id: inv.journalEntryId!,
-          organizationId: organizationId,
-          reason: 'إلغاء الفاتورة ${inv.invoiceNumber}: $reason',
-        );
-      }
+    // Reverse the GL entry first. reverseJournalEntry is atomic on its own and
+    // uses the main connection, so it must NOT run inside db.transaction()
+    // (that deadlocks SQLite).
+    if (inv.isPosted && inv.journalEntryId != null) {
+      await _journalRepo.reverseJournalEntry(
+        id: inv.journalEntryId!,
+        organizationId: organizationId,
+        reason: 'إلغاء الفاتورة ${inv.invoiceNumber}: $reason',
+      );
+    }
 
+    await db.transaction((txn) async {
       await txn.update(
         DatabaseConstants.tableInvoices,
         {
