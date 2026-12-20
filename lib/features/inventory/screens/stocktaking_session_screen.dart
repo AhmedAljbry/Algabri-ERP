@@ -91,6 +91,9 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
         }
       }
       await _loadSession();
+      // Re-enable the action buttons: without this they stayed disabled
+      // after a successful save and the session could never be completed.
+      if (mounted) setState(() => _isSaving = false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -167,6 +170,7 @@ class _StocktakingSessionScreenState extends State<StocktakingSessionScreen> {
       final adjDoc = await _repo.postStocktakingAdjustment(
           widget.sessionId, widget.organizationId);
       await _loadSession();
+      if (mounted) setState(() => _isSaving = false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

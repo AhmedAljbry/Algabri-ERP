@@ -464,7 +464,9 @@ class InventoryRepository {
     String whFilter = '';
     if (warehouseId != null && warehouseId.isNotEmpty && warehouseId != 'ALL') {
       whFilter = 'AND sm.warehouse_id = ?';
-      args.add(warehouseId);
+      // This placeholder sits in the JOIN, i.e. BEFORE every WHERE placeholder
+      // in the SQL text, so its value must come first in the argument list.
+      args.insert(0, warehouseId);
     }
 
     final sql = '''
@@ -1650,58 +1652,91 @@ class InventoryRepository {
     }
 
     final today = DateTime.now().toIso8601String().split('T').first;
-    final docNum = await getNextStockDocumentNumber(
-        organizationId, StockDocumentType.adjustment);
-    final docId = 'doc_adj_stk_$sessionId';
+    final db = await _db;
 
-    // Separate surplus and deficit or create balanced adjustment document
-    int totalAdjVal = 0;
-    final docLines = <StockDocumentLineModel>[];
+    // Real base unit of every counted item (stock_document_lines.unit_id has
+    // a foreign key to units_of_measure, so the literal 'base' is invalid).
+    final unitRows = await db.query(
+      DatabaseConstants.tableItems,
+      columns: ['id', 'base_unit_id'],
+      where: 'organization_id = ?',
+      whereArgs: [organizationId],
+    );
+    final baseUnitByItem = {
+      for (final r in unitRows) r['id'] as String: r['base_unit_id'] as String,
+    };
 
-    for (int i = 0; i < linesWithVariance.length; i++) {
-      final l = linesWithVariance[i];
-      final absQty = (l.differenceQuantity ?? 0).abs();
-      final lineCost = (l.differenceValue ?? 0).abs();
-      totalAdjVal += lineCost;
+    // An adjustment document is either all surplus or all deficit (its
+    // direction comes from the warehouse side), so a session that has both
+    // gets one document for each direction.
+    final surplusLines =
+        linesWithVariance.where((l) => (l.differenceQuantity ?? 0) > 0).toList();
+    final deficitLines =
+        linesWithVariance.where((l) => (l.differenceQuantity ?? 0) < 0).toList();
 
-      docLines.add(StockDocumentLineModel(
-        id: 'line_${docId}_${i + 1}',
+    final groups = <MapEntry<bool, List<StocktakingLineModel>>>[
+      if (deficitLines.isNotEmpty) MapEntry(false, deficitLines),
+      if (surplusLines.isNotEmpty) MapEntry(true, surplusLines),
+    ];
+
+    String? firstDocId;
+    for (var g = 0; g < groups.length; g++) {
+      final isSurplus = groups[g].key;
+      final lines = groups[g].value;
+      final docId =
+          g == 0 ? 'doc_adj_stk_$sessionId' : 'doc_adj_stk_${sessionId}_2';
+      firstDocId ??= docId;
+      final docNum = await getNextStockDocumentNumber(
+          organizationId, StockDocumentType.adjustment);
+
+      int totalAdjVal = 0;
+      final docLines = <StockDocumentLineModel>[];
+      for (int i = 0; i < lines.length; i++) {
+        final l = lines[i];
+        final absQty = (l.differenceQuantity ?? 0).abs();
+        final lineCost = (l.differenceValue ?? 0).abs();
+        totalAdjVal += lineCost;
+        final unitId = baseUnitByItem[l.itemId];
+        if (unitId == null) {
+          throw Exception('الصنف (${l.itemId}) غير موجود.');
+        }
+        docLines.add(StockDocumentLineModel(
+          id: 'line_${docId}_${i + 1}',
+          organizationId: organizationId,
+          documentId: docId,
+          lineNumber: i + 1,
+          itemId: l.itemId,
+          unitId: unitId,
+          quantity: absQty,
+          conversionFactor: 1000,
+          baseQuantity: absQty,
+          unitCost: l.unitCost,
+          totalCost: lineCost,
+          notes: isSurplus ? 'فائض جرد فعلي' : 'عجز وتلف جرد فعلي',
+        ));
+      }
+
+      final adjDoc = StockDocumentModel(
+        id: docId,
         organizationId: organizationId,
-        documentId: docId,
-        lineNumber: i + 1,
-        itemId: l.itemId,
-        unitId: 'base', // Base unit
-        quantity: absQty,
-        conversionFactor: 1000,
-        baseQuantity: absQty,
-        unitCost: l.unitCost,
-        totalCost: lineCost,
-        notes: (l.differenceQuantity ?? 0) > 0 ? 'فائض جرد فعلي' : 'عجز وتلف جرد فعلي',
-      ));
+        documentNumber: docNum,
+        documentType: StockDocumentType.adjustment,
+        documentDate: today,
+        sourceWarehouseId: isSurplus ? null : session.warehouseId,
+        destinationWarehouseId: isSurplus ? session.warehouseId : null,
+        status: StockDocumentStatus.draft,
+        notes: 'تسوية آلية ناتجة عن جلسة الجرد رقم ${session.sessionNumber}',
+        totalCost: totalAdjVal,
+        createdAt: DateTime.now().toUtc().toIso8601String(),
+      );
+
+      await saveStockDocument(document: adjDoc, lines: docLines);
+      await postStockDocument(docId, organizationId);
     }
 
-    final bool isNetSurplus = (session.totalDifferenceValue >= 0);
-
-    final adjDoc = StockDocumentModel(
-      id: docId,
-      organizationId: organizationId,
-      documentNumber: docNum,
-      documentType: StockDocumentType.adjustment,
-      documentDate: today,
-      sourceWarehouseId: isNetSurplus ? null : session.warehouseId,
-      destinationWarehouseId: isNetSurplus ? session.warehouseId : null,
-      status: StockDocumentStatus.draft,
-      notes: 'تسوية آلية ناتجة عن جلسة الجرد رقم ${session.sessionNumber}',
-      totalCost: totalAdjVal,
-      createdAt: DateTime.now().toUtc().toIso8601String(),
-    );
-
-    // Save and post document
-    await saveStockDocument(document: adjDoc, lines: docLines);
-    await postStockDocument(docId, organizationId);
+    final docId = firstDocId!;
 
     // Link adjustment document to session
-    final db = await _db;
     await db.update(
       DatabaseConstants.tableStocktakingSessions,
       {

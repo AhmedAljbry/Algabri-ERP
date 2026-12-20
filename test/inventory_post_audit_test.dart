@@ -95,5 +95,19 @@ void main() {
     );
     expect(rows, hasLength(1));
     expect(await repo.getItemStock('item_audit_1', orgId), 10000);
+
+    // Regression: filtering items by warehouse used to return nothing because
+    // the warehouse placeholder (in the JOIN) was bound to the wrong value.
+    final inWarehouse = await repo.getItems(
+        organizationId: orgId, warehouseId: warehouses.first.id);
+    expect(inWarehouse.map((i) => i.id), contains('item_audit_1'));
+    expect(
+        inWarehouse.firstWhere((i) => i.id == 'item_audit_1').currentStock,
+        10000);
+
+    // ...which made every stocktaking session start with zero items.
+    final session = await repo.startStocktakingSession(
+        organizationId: orgId, warehouseId: warehouses.first.id);
+    expect(session.lines.map((l) => l.itemId), contains('item_audit_1'));
   });
 }
