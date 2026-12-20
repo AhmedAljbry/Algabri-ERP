@@ -1,11 +1,11 @@
-import 'package:algabri_erp/core/constants/database_constants.dart';
-import 'package:algabri_erp/core/database/database_helper.dart';
-import 'package:algabri_erp/features/inventory/data/inventory_repository.dart';
-import 'package:algabri_erp/features/inventory/models/item_model.dart';
-import 'package:algabri_erp/features/inventory/models/stock_document_line_model.dart';
-import 'package:algabri_erp/features/inventory/models/stock_document_model.dart';
-import 'package:algabri_erp/features/organizations/data/organization_repository.dart';
-import 'package:algabri_erp/features/organizations/models/organization_model.dart';
+import 'package:abu_ali/core/constants/database_constants.dart';
+import 'package:abu_ali/core/database/database_helper.dart';
+import 'package:abu_ali/features/inventory/data/inventory_repository.dart';
+import 'package:abu_ali/features/inventory/models/item_model.dart';
+import 'package:abu_ali/features/inventory/models/stock_document_line_model.dart';
+import 'package:abu_ali/features/inventory/models/stock_document_model.dart';
+import 'package:abu_ali/features/organizations/data/organization_repository.dart';
+import 'package:abu_ali/features/organizations/models/organization_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:algabri_erp/core/constants/app_colors.dart';
-import 'package:algabri_erp/core/constants/database_constants.dart';
+import 'package:abu_ali/core/constants/app_colors.dart';
+import 'package:abu_ali/core/constants/database_constants.dart';
 import '../data/inventory_repository.dart';
 import '../models/item_category_model.dart';
 import '../models/item_model.dart';

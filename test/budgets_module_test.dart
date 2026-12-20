@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:algabri_erp/features/budgets/data/budget_repository.dart';
-import 'package:algabri_erp/features/budgets/models/budget_line_model.dart';
+import 'package:abu_ali/features/budgets/data/budget_repository.dart';
+import 'package:abu_ali/features/budgets/models/budget_line_model.dart';
 
 BudgetLineModel _line({
   required String type,
