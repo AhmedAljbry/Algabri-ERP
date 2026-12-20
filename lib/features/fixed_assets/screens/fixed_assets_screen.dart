@@ -60,10 +60,16 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
       _assets.fold(0, (sum, a) => sum + a.bookValue);
 
   Future<void> _openAddAssetDialog() async {
-    final assetAccounts =
-        _accounts.where((a) => a.accountType == 'ASSET').toList();
-    final expenseAccounts =
-        _accounts.where((a) => a.accountType == 'EXPENSE').toList();
+    // Header (parent) accounts cannot receive journal lines, so offering them
+    // made the depreciation entry fail later. Only postable accounts here.
+    final parentIds =
+        _accounts.map((a) => a.parentId).whereType<String>().toSet();
+    final assetAccounts = _accounts
+        .where((a) => a.accountType == 'ASSET' && !parentIds.contains(a.id))
+        .toList();
+    final expenseAccounts = _accounts
+        .where((a) => a.accountType == 'EXPENSE' && !parentIds.contains(a.id))
+        .toList();
 
     if (assetAccounts.isEmpty || expenseAccounts.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -86,9 +92,23 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
     final lifeMonthsController = TextEditingController(text: '60'); // 5 years
     String purchaseDate = DateTime.now().toIso8601String().split('T').first;
 
-    String selectedAssetAccId = assetAccounts.first.id;
-    String selectedExpAccId = expenseAccounts.first.id;
-    String selectedAccDepAccId = assetAccounts.first.id;
+    // Suggest sensible accounts by code / name; never guess a cash or bank
+    // account for depreciation. Without a match the field stays empty and the
+    // user must choose (validator below).
+    AccountModel? pick(List<AccountModel> list, bool Function(AccountModel) t) {
+      for (final a in list) {
+        if (t(a)) return a;
+      }
+      return null;
+    }
+
+    String? selectedAssetAccId = pick(assetAccounts,
+            (a) => a.accountCode.startsWith('12') && !a.accountNameAr.contains('مجمع'))
+        ?.id;
+    String? selectedExpAccId =
+        pick(expenseAccounts, (a) => a.accountNameAr.contains('إهلاك'))?.id;
+    String? selectedAccDepAccId =
+        pick(assetAccounts, (a) => a.accountNameAr.contains('مجمع'))?.id;
 
     if (!mounted) return;
 
@@ -165,6 +185,8 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                             child: Text('${a.accountCode} - ${a.accountNameAr}'),
                           );
                         }).toList(),
+                        validator: (v) =>
+                            v == null ? 'اختر حساباً قابلاً للترحيل' : null,
                         onChanged: (v) =>
                             setSheetState(() => selectedAssetAccId = v!),
                       ),
@@ -184,6 +206,8 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                             child: Text('${a.accountCode} - ${a.accountNameAr}'),
                           );
                         }).toList(),
+                        validator: (v) =>
+                            v == null ? 'اختر حساباً قابلاً للترحيل' : null,
                         onChanged: (v) =>
                             setSheetState(() => selectedExpAccId = v!),
                       ),
@@ -203,6 +227,8 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                             child: Text('${a.accountCode} - ${a.accountNameAr}'),
                           );
                         }).toList(),
+                        validator: (v) =>
+                            v == null ? 'اختر حساباً قابلاً للترحيل' : null,
                         onChanged: (v) =>
                             setSheetState(() => selectedAccDepAccId = v!),
                       ),
@@ -321,10 +347,10 @@ class _FixedAssetsScreenState extends State<FixedAssetsScreen> {
                             organizationId: widget.organizationId,
                             assetCode: code,
                             assetNameAr: nameController.text.trim(),
-                            assetAccountId: selectedAssetAccId,
-                            depreciationExpenseAccountId: selectedExpAccId,
+                            assetAccountId: selectedAssetAccId!,
+                            depreciationExpenseAccountId: selectedExpAccId!,
                             accumulatedDepreciationAccountId:
-                                selectedAccDepAccId,
+                                selectedAccDepAccId!,
                             purchaseDate: purchaseDate,
                             purchaseCost: costMinor,
                             salvageValue: salvageMinor,
