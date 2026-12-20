@@ -372,7 +372,9 @@ class _CreatePaymentScreenState extends State<CreatePaymentScreen> {
         referenceNumber: _refController.text.trim().isEmpty
             ? null
             : _refController.text.trim(),
-        status: autoPost ? 'POSTED' : 'DRAFT',
+        // Always saved as a draft first: postPayment() rejects a payment that
+        // is already POSTED and marks it POSTED itself when posting.
+        status: 'DRAFT',
         notes: _notesController.text.trim().isEmpty
             ? null
             : _notesController.text.trim(),
